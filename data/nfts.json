@@ -1,7 +1,7 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-07T04:41:32.884Z",
+ "updated": "2026-12-08T04:31:29.929Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
  "items": [
   {
@@ -1138,11 +1138,11 @@
    "standard": "ERC-721",
    "acquired": "2025-07-14",
    "thumb": "thumbs/17cb4b5c-19.webp",
-   "thumbSource": "https://arweave.net/mPXQa--_EyrmGq6P7qA6LzIXkcHZwFPdFphDPZYOKqc",
-   "image": "https://arweave.net/mPXQa--_EyrmGq6P7qA6LzIXkcHZwFPdFphDPZYOKqc",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x17cb4b5c8a9afe4e33e03712596c4bc941b673ca/53114873de4e605768f0851a741bf5/7253114873de4e605768f0851a741bf5.png",
+   "image": "https://i2c.seadn.io/ethereum/0x17cb4b5c8a9afe4e33e03712596c4bc941b673ca/53114873de4e605768f0851a741bf5/7253114873de4e605768f0851a741bf5.png",
    "animation": "",
-   "opensea": "",
-   "slug": "",
+   "opensea": "https://opensea.io/assets/ethereum/0x17cb4b5c8a9afe4e33e03712596c4bc941b673ca/19",
+   "slug": "lunatics-7",
    "note": "Lunatic"
   },
   {

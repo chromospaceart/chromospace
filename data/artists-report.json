@@ -410,10 +410,10 @@
  },
  "0x17cb4b5c8a9afe4e33e03712596c4bc941b673ca": {
   "collection": "Lunatics",
-  "opensea_collection": "",
-  "slug": "",
-  "owner": "",
-  "owner_username": "",
+  "opensea_collection": "Lunatics",
+  "slug": "lunatics-7",
+  "owner": "0x9b4b51c7e560ff625997c7cae4f9fe4ff94b5f12",
+  "owner_username": "Meeler",
   "artist_on_site": "Gavin Meeler",
   "works": 1,
   "examples": [
