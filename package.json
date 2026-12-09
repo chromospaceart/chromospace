@@ -1,0 +1,14 @@
+{
+  "name": "chromospace",
+  "private": true,
+  "type": "module",
+  "description": "chromospace.art: static site + the scripts that update its data",
+  "scripts": {
+    "check": "node scripts/check-data.mjs",
+    "daily": "node scripts/add-daily.mjs",
+    "week": "node scripts/add-week.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}

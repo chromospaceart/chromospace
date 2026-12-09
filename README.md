@@ -1,20 +1,26 @@
 # Chromospace
 
-Website of the Chromospace art collection: street art, prints, paintings, trading cards and NFTs.
-Live at https://chromospace.art (GitHub Pages, branch `main`, root folder).
+Site of a digital art collector: a weekly chart of what digital artists sell, a daily selection of sales, and the collection (NFTs and physical works).
 
-## How it works
+Live at https://chromospace.art (GitHub Pages, branch `main`, root folder). How the site is updated: see `CLAUDE.md`. What to drop where: see `inbox/README.md`.
 
-- `index.html` is the whole site: Home (piece of the day, selected NFTs, artists, latest acquisitions), Artists, one page per artist, Collection.
-- The site reads its content from `data/`:
-  - `data/physical.json`: physical works. Edit by hand. Entries with `"example": true` are placeholders.
-  - `data/nfts.json`: NFTs in wallet `0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea`. **Written automatically, do not edit.**
-  - `data/featured.json`: titles of the NFTs shown on the home page. Empty list = automatic pick.
-  - `data/artists.json`: collection name → artist name, for NFTs whose metadata doesn't name the artist.
-- `thumbs/`: small .webp images of the NFTs, made automatically so pages load fast.
+## Pages
 
-## Daily update
+- **Home:** opening words, weekly spend on digital art (tiles, chart, table), the daily selection of sales, earlier days.
+- **Collection:** piece of the day, all works grouped by artist or series, the artists and one page per artist.
+- **Info:** what the site is, how the data is made, contacts.
 
-`.github/workflows/update-nfts.yml` runs every night (and from the Actions tab → "Daily NFT update" → "Run workflow").
-It runs `scripts/update-nfts.mjs`, which reads the wallet from the public Blockscout API, records when each token arrived,
-makes thumbnails for new tokens and commits the changes. If Blockscout is down, nothing is changed.
+## Collection rules
+
+- Works are grouped by **artist**, not by NFT collection. `data/artists.json` decides, in this order: `tokens` → `contracts` → the NFT's own metadata → `collections`.
+- Anonymous ephemera have a `series` and no `artist` in `data/physical.json`. They are grouped in the collection but do not appear among the artists (Tickets de chaises, Au Bon Marché, Early generic cards, Cuban cigar labels, Calendars).
+- A real artist shown through a few works carries "(Selection)" in the name (Édouard de Beaumont, Beeple).
+- `data/exclude.json` hides NFTs: by contract, collection name or single token; `keep` shows single tokens of a hidden contract.
+- `data/featured.json` → `pieceOfTheDay` sets the piece of the day by hand for a date; other days are picked automatically.
+- When a photo is replaced under the same name, raise its `v` in `data/physical.json`.
+- The Beeple cards are published small and slightly blurred on purpose.
+
+## Automation
+
+- **Every night** the GitHub Action "Daily NFT update" (`.github/workflows/update-nfts.yml`) reads the wallet, refreshes `data/nfts.json` and the thumbnails, and archives full-size originals in the release `archive`.
+- **Daily sales and weekly data** are added from `inbox/` with the scripts in `scripts/` (run by Claude Code).

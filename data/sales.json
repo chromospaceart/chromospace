@@ -1,0 +1,38 @@
+{
+ "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
+ "days": [
+  {
+   "date": "2026-12-09",
+   "sales": [
+    {
+     "artist": "@RJ16848519",
+     "title": "The Dark Room",
+     "price": "15,000 tez",
+     "type": "primary",
+     "image": "sales/2026-12-09/01.webp"
+    },
+    {
+     "artist": "@BoredJosei",
+     "title": "Carrying My Self Portrait",
+     "price": "0.069 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-09/02.webp"
+    },
+    {
+     "artist": "@KristinaArtNFT",
+     "title": "Carmilla",
+     "price": "350 tez",
+     "type": "primary",
+     "image": "sales/2026-12-09/03.webp"
+    },
+    {
+     "artist": "@MoonaLuna_eth",
+     "title": "I Saved My Soul",
+     "price": "288 tez",
+     "type": "primary",
+     "image": "sales/2026-12-09/04.webp"
+    }
+   ]
+  }
+ ]
+}

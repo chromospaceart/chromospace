@@ -1,0 +1,22 @@
+{
+ "_readme": "Weekly sales (USD) of the artists followed by @0xChromospace, oldest week first. Written by scripts/add-week.mjs (see CLAUDE.md). primary + secondary = total.",
+ "sources": "objkt.com (Tezos), OpenSea (Ethereum, Base and other EVM chains). USD rates from CoinGecko. On-chain verified sales only.",
+ "weeks": [
+  {
+   "start": "2026-11-30",
+   "end": "2026-12-06",
+   "primary": 8023,
+   "secondary": 277903,
+   "total": 285927,
+   "sales": 1761,
+   "artists": 232,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape",
+    "Ink"
+   ]
+  }
+ ]
+}

@@ -4,178 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chromospace</title>
-<meta name="description" content="Chromospace: a personal collection of street art, prints, paintings, trading cards and NFTs, with a new piece every day.">
+<meta name="description" content="Chromospace: a digital art collector sharing artists' work and tracking the weekly sales of digital artists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: gallery wall. One dark room, the works carry the colour; each category owns one hue of the spectrum.
-   Home = piece of the day + a curated NFT selection + artists. Every artist has a page. */
+/* Layout: black and white, after the Chromogems site. White pages, black bands, hairlines.
+   The only colour is the data: gold = primary sales, blue = secondary sales, and the artworks themselves.
+   Three tabs: Home (words, weekly chart, daily sales) · Collection (works, artists) · Info. Single theme by choice. */
 :root{
-  --ink:#0c0e13;
-  --panel:#151821;
-  --line:#272b38;
-  --text:#ecebf1;
-  --muted:#8f94a6;
-  --c-nft:#8b6cff;
-  --c-street:#ff4d6d;
-  --c-prints:#2ec4f1;
-  --c-paintings:#ffb020;
-  --c-cards:#3ddc97;
-  --c-calendars:#e3b98a;
-  --spectrum:linear-gradient(90deg,var(--c-street),var(--c-paintings),var(--c-calendars),var(--c-cards),var(--c-prints),var(--c-nft));
+  --bg:#ffffff;
+  --ink:#0a0a0a;
+  --muted:#5c5c5c;
+  --line:#d4d4d4;
+  --panel:#f2f2f2;
+  --c-primary:#c98a00;    /* primary sales */
+  --c-secondary:#257de0;  /* secondary sales */
   --f-display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
-  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
   --gutter:clamp(16px,4vw,48px);
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--c-prints);outline-offset:3px;border-radius:4px}
-.spectrum-rule{height:3px;background:var(--spectrum)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.band :focus-visible, footer :focus-visible{outline-color:#fff}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
 .mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
+em.s{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 
 /* Header */
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0}
-.brand{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:baseline}
-.brand span{color:var(--muted);font-weight:400}
-nav.main{display:flex;gap:6px;flex-wrap:wrap}
-nav.main a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:6px 12px;border-radius:999px}
-nav.main a:hover{color:var(--text)}
-nav.main a[aria-current="page"]{color:var(--ink);background:var(--text)}
-.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);max-width:100%}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--c-paintings);flex:none}
-.status.ok i{background:var(--c-cards)}
+.topbar{border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:10}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:14px 0}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}
+.brand span{font-weight:400;color:var(--muted)}
+nav.main{display:flex;gap:4px}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:7px 14px;border:1px solid transparent}
+nav.main a:hover{border-color:var(--line)}
+nav.main a[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:28px 0 56px}
-.frame{position:relative;background:var(--panel);border-radius:6px;padding:clamp(14px,2.4vw,28px);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
-.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:#1b1f2a}
-.frame .bar{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:0 0 6px 6px;background:var(--cat,var(--spectrum))}
-.badge-new{position:absolute;top:26px;left:26px;background:var(--text);color:var(--ink);font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
-.eyebrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:14px}
-.eyebrow b{color:var(--text);font-weight:600}
-h1.title{font-family:var(--f-display);font-weight:650;font-size:clamp(36px,5.4vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance;overflow-wrap:anywhere}
-.byline{font-size:19px;margin:0 0 22px}
-.byline a{text-decoration-color:var(--line);text-underline-offset:4px}
-.byline a:hover{text-decoration-color:var(--text)}
+/* Shared type */
+section{padding:56px 0}
+.kicker{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h2{font-weight:700;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.035em;margin:0;line-height:1.02;text-wrap:balance}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.link-more{text-decoration:none;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:1px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--ink);background:var(--bg);padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--panel)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#2a2a2a}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Home: opening words */
+.intro{padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.intro h1{font-weight:800;font-size:clamp(44px,8.6vw,128px);line-height:.9;letter-spacing:-.05em;margin:0 0 clamp(28px,4vw,48px);text-wrap:balance}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.pillars div{padding:18px 24px 4px 0}
+.pillars div + div{border-left:1px solid var(--line);padding-left:24px}
+.pillars h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.pillars p{margin:0;color:var(--muted);max-width:36ch}
+
+/* Home: weekly market */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--ink);margin-bottom:28px}
+.tile{padding:16px 18px 14px;min-width:0;background:var(--bg)}
+.tile .l{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.tile .l i{width:10px;height:10px;flex:none;background:var(--sw,transparent)}
+.tile .n{font-size:clamp(22px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px;overflow-wrap:anywhere}
+.tile .d{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-top:2px}
+.tile.lead{background:var(--ink);color:#fff}
+.tile.lead .l,.tile.lead .d{color:#bdbdbd}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button,.seg a{all:unset;cursor:pointer;padding:6px 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.seg button + button,.seg a + a{border-left:1px solid var(--ink)}
+.seg [aria-pressed="true"],.seg [aria-current="page"]{background:var(--ink);color:#fff}
+.seg i{width:9px;height:9px;background:var(--sw);flex:none}
+.seg :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .grid-line{stroke:#e6e6e6;stroke-width:1}
+.chart .axis{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.chart .cap{fill:var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:500}
+.chart .slot{fill:transparent;cursor:pointer}
+.chart .slot:hover,.chart .slot.on{fill:rgba(10,10,10,.05)}
+.chart .slot:focus-visible{outline:2px solid var(--ink)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:10px 12px;font-size:13px;line-height:1.45;min-width:170px;z-index:2;transform:translate(-50%,-100%)}
+.tip b{display:block;margin-bottom:4px}
+.tip span{display:flex;justify-content:space-between;gap:16px;font-family:var(--f-mono);font-size:12px}
+.tip span i{font-style:normal}
+.chart-note{color:var(--muted);font-size:14px;margin:12px 0 0;max-width:80ch}
+details.table{margin-top:14px}
+details.table summary{cursor:pointer;font-weight:600;font-size:14px;width:max-content}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table.data{border-collapse:collapse;font-size:14px;min-width:520px}
+table.data th,table.data td{text-align:right;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{font-weight:600}
+
+/* Home: daily sales */
+.band{background:var(--ink);color:#fff}
+.band .kicker,.band .sec-head p{color:#a8a8a8}
+.sales-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.sale{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.sale a.pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#161616;padding:clamp(8px,1.4vw,18px)}
+.sale img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+.sale .who{font-weight:700;font-size:16px;text-decoration:none;overflow-wrap:anywhere}
+.sale .who:hover{text-decoration:underline;text-underline-offset:3px}
+.sale .t{font-family:var(--f-serif);font-style:italic;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
+.sale .p{font-family:var(--f-mono);font-size:12.5px;color:#bdbdbd}
+.earlier .day{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px}
+.earlier .day h3{margin:0;font-size:16px;font-weight:700}
+.earlier .sales-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.earlier .sale a.pic{background:var(--panel);padding:8px}
+.earlier .sale .who{font-size:14px}
+.earlier .sale .t{font-size:16px}
+.earlier .sale .p{color:var(--muted)}
+.more-row{display:flex;justify-content:center;padding:28px 0 0}
+
+/* Home: way into the collection */
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:48px 0 8px}
+.cta p{margin:0;font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;max-width:26ch;line-height:1.1}
+
+/* Collection */
+.page-head{padding:40px 0 18px}
+.page-head h1{font-weight:800;font-size:clamp(40px,6.4vw,92px);letter-spacing:-.045em;line-height:.92;margin:0 0 14px;text-wrap:balance;overflow-wrap:anywhere}
+.page-head .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.potd{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;border:1px solid var(--ink);padding:clamp(14px,2vw,24px);margin:8px 0 28px}
+.potd .frame{position:relative;background:var(--panel)}
+.potd .frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.badge-new{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-weight:600;font-size:11px;padding:4px 8px;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-family:var(--f-mono);font-size:12.5px;margin-bottom:10px}
+.eyebrow b{color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+h2.title{font-size:clamp(26px,3.4vw,44px);margin:0 0 8px;overflow-wrap:anywhere}
+.byline{font-size:18px;margin:0 0 14px}
+.byline a{text-underline-offset:4px;text-decoration-color:var(--line)}
+.byline a:hover{text-decoration-color:var(--ink)}
 .byline .muted{margin-left:6px}
-.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500;white-space:nowrap}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cat,var(--muted))}
-dl.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--ink);padding:2px 9px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:16px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 dl.facts dt{color:var(--muted);font-size:14px}
 dl.facts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
-.note{max-width:60ch;color:#c9cad4;margin:0 0 24px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:border-color .15s}
-.btn:hover{border-color:var(--muted)}
-.btn:disabled{opacity:.4;cursor:default}
-.btn.primary{background:var(--text);color:var(--ink);border-color:var(--text)}
+.note{max-width:60ch;color:#333;margin:0 0 18px}
+.potd .note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
-/* Sections */
-section{padding:44px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-h2{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.03em;margin:0;line-height:1.05}
-.page-head{padding:36px 0 8px}
-.page-head h1{font-family:var(--f-display);font-weight:650;font-size:clamp(40px,6vw,84px);letter-spacing:-.04em;line-height:.95;margin:0 0 12px;text-wrap:balance;overflow-wrap:anywhere}
-.link-more{color:var(--muted);text-decoration:none;font-weight:500}
-.link-more:hover{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(var(--stat-cols,6),minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--ink);margin:0 0 24px}
+.stat{all:unset;cursor:pointer;padding:14px 16px 12px;display:grid;gap:2px;min-width:0;background:var(--bg)}
+.stat:hover{background:var(--panel)}
+.stat:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.stat .n{font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat .l{color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto}
+.filters button{border:1px solid var(--line);background:transparent;padding:6px 12px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button:hover{border-color:var(--ink)}
+.filters button .c{color:var(--muted);font-family:var(--f-mono);font-size:12px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters button[aria-pressed="true"] .c{color:#bdbdbd}
+.field{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);padding:0 12px;background:var(--bg)}
+.field input,.field select{background:transparent;border:0;padding:8px 0;outline:none;min-width:0}
+.search{width:200px}
 
-/* Work cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 22px}
 .card{all:unset;cursor:pointer;display:grid;gap:10px;align-content:start}
-.card .img{position:relative;border-radius:4px;overflow:hidden;background:var(--panel)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.card .img{position:relative;overflow:hidden;background:var(--panel)}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .4s ease;background:var(--panel)}
 .card:hover img{transform:scale(1.03)}
-.card .img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cat)}
-.card .t{font-weight:600;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.card .t{font-weight:700;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
 .card .a{color:var(--muted);font-size:14px}
 .card .meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
-.tag{position:absolute;top:8px;right:8px;background:rgba(12,14,19,.75);backdrop-filter:blur(4px);font-size:11px;padding:3px 8px;border-radius:999px;color:var(--muted)}
-.group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
-.group-head a{font-family:var(--f-display);font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.tag{position:absolute;top:8px;right:8px;background:#fff;font-size:11px;padding:3px 8px;color:var(--muted)}
+.group-head{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:14px;margin-top:6px}
+.group-head a{font-size:24px;font-weight:700;letter-spacing:-.025em;text-decoration:none}
 .group-head a:hover{text-decoration:underline;text-underline-offset:4px}
-.more-row{display:flex;justify-content:center;padding:32px 0 0}
 .empty{color:var(--muted);padding:40px 0}
 
-/* Artist cards */
 .artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 22px}
 .artist{display:grid;gap:12px;text-decoration:none;align-content:start}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--panel)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:2px;overflow:hidden;aspect-ratio:1;background:var(--panel)}
 .mosaic img{width:100%;height:100%;object-fit:cover;background:var(--panel)}
 .mosaic.n1 img{grid-column:1/-1;grid-row:1/3}
 .mosaic.n2 img{grid-row:1/3}
 .mosaic.n3 img:first-child{grid-row:1/3}
-.artist:hover .mosaic{outline:1px solid var(--muted);outline-offset:3px}
-.artist .n{font-family:var(--f-display);font-weight:600;font-size:21px;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
-.artist .c{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px;flex-wrap:wrap}
-.dots{display:inline-flex;gap:4px}
-.dots i{width:8px;height:8px;border-radius:50%}
-.artist-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:20px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.artist:hover .mosaic{outline:1px solid var(--ink);outline-offset:3px}
+.artist .n{font-weight:700;font-size:21px;letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
+.artist .c{color:var(--muted);font-size:14px}
 
-/* Recent strip */
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
-.strip button{all:unset;cursor:pointer;display:grid;gap:8px;align-content:start}
-.strip img{aspect-ratio:1;object-fit:cover;border-radius:4px;width:100%;background:var(--panel)}
-.strip .t{font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-
-/* Stats + toolbar */
-.stats{display:grid;grid-template-columns:repeat(var(--stat-cols,6),minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:20px 0 28px}
-.stat{all:unset;cursor:pointer;background:var(--ink);padding:18px 18px 16px;display:grid;gap:4px;position:relative}
-.stat:hover{background:var(--panel)}
-.stat::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--cat,var(--spectrum))}
-.stat .n{font-family:var(--f-display);font-size:34px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
-.stat .l{color:var(--muted);font-size:14px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
-.filters button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.filters button .c{color:var(--muted);font-family:var(--f-mono);font-size:12px}
-.filters button[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
-.filters button[aria-pressed="true"] .c{color:var(--ink);opacity:.6}
-.filters button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cat,var(--spectrum))}
-.field{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--panel)}
-.field input,.field select{background:transparent;border:0;padding:8px 0;outline:none;min-width:0}
-.field select option{background:var(--panel)}
-.search{width:200px}
+/* Info */
+.info-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-bottom:24px}
+.info-grid h2{font-size:clamp(22px,2.4vw,30px);margin:0 0 10px}
+.info-grid p{margin:0 0 14px;max-width:62ch}
+.info-block + .info-block{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.contact{border:1px solid var(--ink);padding:24px;align-self:start}
+.contact dl{margin:0;display:grid;gap:18px}
+.contact dt{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.contact dd{margin:4px 0 0;font-size:clamp(17px,1.9vw,22px);font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.contact dd a{text-underline-offset:4px}
 
 /* Modal */
-.modal{position:fixed;inset:0;background:rgba(6,7,10,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:var(--gutter);z-index:20}
+.modal{position:fixed;inset:0;background:rgba(10,10,10,.72);display:none;align-items:center;justify-content:center;padding:var(--gutter);z-index:20}
 .modal.open{display:flex}
-.sheet{background:var(--panel);border:1px solid var(--line);border-radius:10px;max-width:1040px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
-.sheet .art{padding:24px;background:#10131a}
+.sheet{background:var(--bg);border:1px solid var(--ink);max-width:1040px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.sheet .art{padding:24px;background:var(--panel)}
 .sheet .art img{width:100%;aspect-ratio:4/5;object-fit:contain}
 .sheet .info{padding:28px 28px 32px}
-.sheet h3{font-family:var(--f-display);font-size:34px;letter-spacing:-.03em;line-height:1.05;margin:10px 0 8px;font-weight:650;text-wrap:balance;overflow-wrap:anywhere}
+.sheet h3{font-size:32px;letter-spacing:-.035em;line-height:1.05;margin:12px 0 8px;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:14px}
-.gallery button{all:unset;cursor:pointer;border-radius:3px;overflow:hidden;outline:1px solid transparent;outline-offset:2px}
-.gallery button[aria-current="true"]{outline-color:var(--text)}
+.gallery button{all:unset;cursor:pointer;overflow:hidden;outline:1px solid transparent;outline-offset:2px}
+.gallery button[aria-current="true"]{outline-color:var(--ink)}
 .gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .caption{font-size:13px;margin:10px 0 0}
-.close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--ink);cursor:pointer;font-size:20px;line-height:1;z-index:1}
+.close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid var(--ink);background:var(--bg);cursor:pointer;font-size:20px;line-height:1;z-index:1}
 
-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-.notice{border:1px dashed var(--line);border-radius:8px;padding:12px 16px;color:var(--muted);font-size:14px;margin-top:28px}
+footer{background:var(--ink);color:#fff;margin-top:64px;padding:36px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;align-items:baseline}
+footer .brand span{color:#a8a8a8}
+footer .links{display:flex;gap:6px 20px;flex-wrap:wrap;color:#bdbdbd;font-size:14px}
+footer .links a{text-underline-offset:3px}
+.notice{border:1px dashed var(--line);padding:12px 16px;color:var(--muted);font-size:14px;margin-top:28px}
 
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr}
+  .pillars{grid-template-columns:1fr}
+  .pillars div{padding:14px 0 12px}
+  .pillars div + div{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile.lead{grid-column:1/-1}
+  .potd{grid-template-columns:1fr}
+  .potd .frame{max-width:360px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sheet{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .earlier .day{grid-template-columns:1fr;gap:10px}
 }
-@media (max-width:440px){
+@media (max-width:560px){
+  section{padding:40px 0}
+  .sales-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .earlier .sales-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .toolbar .field{flex:1 1 100%}
   .search{width:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
   .artists{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
   .artist .n{font-size:17px}
+  nav.main a{padding:6px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -184,30 +264,99 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;disp
         async src="//gc.zgo.at/count.js" onload="window.__pendingView && window.goatcounter.count({path: window.__pendingView})"></script>
 </head>
 <body>
-<div class="spectrum-rule"></div>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#home">chromospace<span>.art</span></a>
-    <nav class="main" aria-label="Sections">
-      <a href="#home" data-view="home">Home</a>
-      <a href="#artists" data-view="artists">Artists</a>
-      <a href="#collection" data-view="collection">Collection</a>
-    </nav>
-    <div class="status" id="status"><i></i><span id="statusText">Loading the collection…</span></div>
-  </header>
+<div class="topbar">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#home">chromospace<span>.art</span></a>
+      <nav class="main" aria-label="Sections">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#collection" data-view="collection">Collection</a>
+        <a href="#info" data-view="info">Info</a>
+      </nav>
+    </header>
+  </div>
+</div>
 
-  <main>
-    <!-- HOME -->
-    <div id="view-home" class="view">
-      <article class="hero" aria-live="polite">
-        <div class="frame" id="heroFrame">
+<main>
+  <!-- HOME -->
+  <div id="view-home" class="view">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Digital art <em class="s">collector</em>.</h1>
+        <div class="pillars">
+          <div><h3>Collecting</h3><p>A personal collection of digital and physical art, open to browse.</p></div>
+          <div><h3>Sharing artists' work</h3><p>Every day, a selection of works that digital artists have just sold.</p></div>
+          <div><h3>Gathering data</h3><p>Every week, the primary and secondary sales of the digital artists I follow.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap" id="marketSection" hidden>
+      <section style="padding-top:24px">
+        <div class="sec-head">
+          <div>
+            <p class="kicker" id="marketKicker">Weekly report</p>
+            <h2>Weekly spend on <em class="s">digital art</em></h2>
+            <p id="marketSub"></p>
+          </div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+        <div class="chart-head">
+          <strong id="chartTitle"></strong>
+          <div class="seg" id="metricSeg" role="group" aria-label="Series shown in the chart"></div>
+        </div>
+        <div class="chart" id="chart"></div>
+        <p class="chart-note" id="chartNote"></p>
+        <details class="table"><summary>View as table</summary><div class="table-wrap"><table class="data" id="marketTable"></table></div></details>
+      </section>
+    </div>
+
+    <div class="band" id="salesSection" hidden>
+      <div class="wrap">
+        <section>
+          <div class="sec-head">
+            <div>
+              <p class="kicker" id="salesKicker">Daily selection</p>
+              <h2>Sold <em class="s">today</em></h2>
+              <p>Four works sold by digital artists, picked every day.</p>
+            </div>
+          </div>
+          <div class="sales-row" id="salesToday"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="earlier" id="earlierSection" hidden>
+        <div class="sec-head"><h2>Earlier days</h2></div>
+        <div id="earlier"></div>
+        <div class="more-row"><button class="btn" id="moreDays" type="button" hidden>Show earlier days</button></div>
+      </section>
+      <div class="cta">
+        <p>The collection: <span id="ctaCount">works</span> by <span id="ctaArtists">artists</span>.</p>
+        <a class="btn primary" href="#collection">Explore the collection →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLECTION: WORKS -->
+  <div id="view-collection" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>The <em class="s">collection</em></h1>
+        <div class="row">
+          <span class="muted mono" id="countLine">Loading the collection…</span>
+          <div class="seg" aria-label="Collection views"><a href="#collection" aria-current="page">Works</a><a href="#artists">Artists</a></div>
+        </div>
+      </div>
+      <article class="potd" aria-live="polite">
+        <div class="frame">
           <img id="heroImg" alt="">
           <span class="badge-new" id="heroNew" hidden>Acquired today</span>
-          <div class="bar"></div>
         </div>
         <div>
           <div class="eyebrow"><b>Piece of the day</b><span id="heroDate"></span></div>
-          <h1 class="title" id="heroTitle"></h1>
+          <h2 class="title" id="heroTitle"></h2>
           <p class="byline"><a id="heroArtist" href="#"></a><span class="muted" id="heroYear"></span></p>
           <span class="chip" id="heroCat"></span>
           <dl class="facts" id="heroFacts"></dl>
@@ -220,67 +369,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;disp
           </div>
         </div>
       </article>
-
-      <section>
-        <div class="sec-head">
-          <h2>Selected NFTs</h2>
-          <a class="link-more" href="#collection" data-filter="nft">All <span id="nftCount"></span> NFTs →</a>
-        </div>
-        <div class="grid" id="featured"></div>
-      </section>
-
-      <section>
-        <div class="sec-head">
-          <h2>Artists</h2>
-          <a class="link-more" href="#artists">All <span id="artistCount"></span> artists →</a>
-        </div>
-        <div class="artist-row" id="topArtists"></div>
-      </section>
-
-      <section id="recentSection">
-        <div class="sec-head">
-          <h2>Latest acquisitions</h2>
-        </div>
-        <div class="strip" id="recent"></div>
-      </section>
-    </div>
-
-    <!-- ARTISTS -->
-    <div id="view-artists" class="view" hidden>
-      <div class="page-head">
-        <h1>Artists</h1>
-        <p class="muted" id="artistsLine"></p>
-      </div>
-      <div class="toolbar">
-        <label class="field" for="artistQ"><span class="muted" aria-hidden="true">⌕</span><input id="artistQ" class="search" type="search" placeholder="Search artists"></label>
-        <label class="field" for="artistSort"><span class="muted">Sort</span>
-          <select id="artistSort">
-            <option value="count">Most works</option>
-            <option value="name">Name A–Z</option>
-          </select>
-        </label>
-      </div>
-      <div class="artists" id="artistGrid"></div>
-    </div>
-
-    <!-- ONE ARTIST -->
-    <div id="view-artist" class="view" hidden>
-      <div class="page-head">
-        <a class="link-more" href="#artists">← All artists</a>
-        <h1 id="artistName" style="margin-top:14px"></h1>
-        <p class="muted" id="artistLine"></p>
-      </div>
-      <section style="padding-top:20px">
-        <div class="grid" id="artistWorks"></div>
-      </section>
-    </div>
-
-    <!-- COLLECTION -->
-    <div id="view-collection" class="view" hidden>
-      <div class="page-head">
-        <h1>The collection</h1>
-        <p class="muted mono" id="countLine"></p>
-      </div>
       <div class="stats" id="stats"></div>
       <div class="toolbar">
         <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
@@ -296,15 +384,92 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;disp
       <div class="grid" id="grid"></div>
       <div class="more-row"><button class="btn" id="more" type="button" hidden>Show more</button></div>
     </div>
+  </div>
 
-    <p class="notice" id="exampleNotice" hidden></p>
-  </main>
+  <!-- COLLECTION: ARTISTS -->
+  <div id="view-artists" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <h1>The <em class="s">artists</em></h1>
+        <div class="row">
+          <span class="muted mono" id="artistsLine"></span>
+          <div class="seg" aria-label="Collection views"><a href="#collection">Works</a><a href="#artists" aria-current="page">Artists</a></div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="field" for="artistQ"><span class="muted" aria-hidden="true">⌕</span><input id="artistQ" class="search" type="search" placeholder="Search artists"></label>
+        <label class="field" for="artistSort"><span class="muted">Sort</span>
+          <select id="artistSort">
+            <option value="count">Most works</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="artists" id="artistGrid"></div>
+    </div>
+  </div>
 
-  <footer>
-    <span id="footLine">Chromospace · the piece of the day changes at midnight, Rome time</span>
-    <span class="mono"><a id="walletLink" href="#">wallet</a></span>
-  </footer>
-</div>
+  <!-- COLLECTION: ONE ARTIST -->
+  <div id="view-artist" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head">
+        <a class="link-more" href="#artists">← All artists</a>
+        <h1 id="artistName" style="margin-top:18px"></h1>
+        <span class="muted mono" id="artistLine"></span>
+      </div>
+      <div class="grid" id="artistWorks"></div>
+    </div>
+  </div>
+
+  <!-- INFO -->
+  <div id="view-info" class="view" hidden>
+    <div class="wrap">
+      <div class="page-head"><h1>Info <em class="s">&amp; contact</em></h1></div>
+      <div class="info-grid">
+        <div>
+          <div class="info-block">
+            <h2>What Chromospace is</h2>
+            <p>Chromospace is the page of a digital art collector. It does three things: it shows the collection, it shares the work of digital artists, and it gathers data on what those artists sell.</p>
+          </div>
+          <div class="info-block">
+            <h2>The daily selection</h2>
+            <p>Every day four recent sales by digital artists are posted on X and added to the home page, each with the artist, the title, the price and whether it was a primary or a secondary sale.</p>
+          </div>
+          <div class="info-block">
+            <h2>The weekly data</h2>
+            <p id="infoData">Every week the primary and secondary sales of the artists followed by @0xChromospace are added up in US dollars.</p>
+            <p class="muted" id="infoSources"></p>
+            <p class="muted">The figures are shared for information. They are not investment advice.</p>
+          </div>
+          <div class="info-block">
+            <h2>The collection</h2>
+            <p>The collection brings together NFTs and physical works: street art, paintings and drawings, trading cards and calendars. The NFT list is read from the collector's wallet every night.</p>
+            <p class="mono"><a id="walletLink" href="#">wallet</a></p>
+          </div>
+        </div>
+        <aside class="contact" aria-label="Contact">
+          <dl>
+            <div><dt>Email</dt><dd><a href="mailto:chromospace.art@gmail.com">chromospace.art@gmail.com</a></dd></div>
+            <div><dt>X</dt><dd><a href="https://x.com/0xChromospace" target="_blank" rel="noopener">@0xChromospace</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><p class="notice" id="exampleNotice" hidden></p></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#home">chromospace<span>.art</span></a>
+    <div class="links">
+      <a href="#home">Home</a><a href="#collection">Collection</a><a href="#info">Info</a>
+      <a href="mailto:chromospace.art@gmail.com">chromospace.art@gmail.com</a>
+      <a href="https://x.com/0xChromospace" target="_blank" rel="noopener">@0xChromospace</a>
+    </div>
+  </div>
+</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
@@ -327,13 +492,16 @@ const WALLET = '0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea';
 const TZ = 'Europe/Rome';
 const LOCALE = 'en-GB';
 const PAGE_SIZE = 36;
+const DAYS_PAGE = 7;      // earlier days of sales shown at a time
+const MAX_WEEKS = 26;     // weeks shown in the chart
+const MIN_SLOTS = 12;     // the chart keeps room for at least this many weeks
 const CATS = {
-  nft:       { label: 'NFT',           color: 'var(--c-nft)' },
-  street:    { label: 'Street art',    color: 'var(--c-street)' },
-  prints:    { label: 'Prints',        color: 'var(--c-prints)' },
-  paintings: { label: 'Paintings & drawings', color: 'var(--c-paintings)' },
-  cards:     { label: 'Trading cards', color: 'var(--c-cards)' },
-  calendars: { label: 'Calendars',     color: 'var(--c-calendars)' }
+  nft:       { label: 'NFT' },
+  street:    { label: 'Street art' },
+  prints:    { label: 'Prints' },
+  paintings: { label: 'Paintings & drawings' },
+  cards:     { label: 'Trading cards' },
+  calendars: { label: 'Calendars' }
 };
 
 /* ---------- Helpers ---------- */
@@ -350,6 +518,9 @@ function fmtDay(key, opts){ const [y,m,d] = key.slice(0,10).split('-').map(Numbe
 function fmtAcq(d, opts){ return /^\d{4}$/.test(String(d)) ? String(d) : fmtDay(d, opts); }
 const shortAddr = a => a ? a.slice(0,6) + '…' + a.slice(-4) : '';
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const num = n => Math.round(n).toLocaleString('en-US');
+const usd = n => '$' + num(n);
+function usdCompact(n){ if (n >= 1e6) return '$' + +(n/1e6).toFixed(1) + 'M'; if (n >= 1e3) return '$' + +(n/1e3).toFixed(1) + 'K'; return '$' + num(n); }
 async function loadJSON(path){ const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
 
 /* ---------- Placeholder tile (only while a real image is missing) ---------- */
@@ -358,8 +529,7 @@ function placeholderTile(item){
   const k = item.category + '|' + (item.collection || item.artist);
   if (tileCache.has(k)) return tileCache.get(k);
   const label = String(item.collection || item.artist || '').slice(0, 34).replace(/[&<>]/g, '');
-  const color = { nft:'#8b6cff', street:'#ff4d6d', prints:'#2ec4f1', paintings:'#ffb020', cards:'#3ddc97', calendars:'#e3b98a' }[item.category] || '#8f94a6';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#151821"/><rect x="0" y="494" width="400" height="6" fill="${color}" opacity=".5"/><text x="200" y="240" fill="#8f94a6" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle">${label}</text><text x="200" y="272" fill="#5c6172" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle">image coming soon</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="#f2f2f2"/><text x="200" y="240" fill="#5c5c5c" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="middle">${label}</text><text x="200" y="272" fill="#8a8a8a" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle">image coming soon</text></svg>`;
   const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   tileCache.set(k, url); return url;
 }
@@ -376,7 +546,8 @@ function setImg(img, item, opts){
 }
 
 /* ---------- Data ---------- */
-let ITEMS = [], ARTISTS = [], FEATURED = [], NFT_META = {}, ARCHIVE = { items: {} }, DAY_PICKS = {};
+let ITEMS = [], ARTISTS = [], NFT_META = {}, ARCHIVE = { items: {} }, DAY_PICKS = {};
+let MARKET = { weeks: [] }, SALES = { days: [] };
 function normalise(physical, nfts, artists, exclude){
   const lc = s => String(s || '').toLowerCase();
   const byContract = {}; Object.entries((artists && artists.contracts) || {}).forEach(([k,v]) => byContract[lc(k)] = v);
@@ -414,23 +585,147 @@ function buildArtists(){
     a.cats = [...new Set(a.works.map(w => w.category))];
   });
 }
-function pickFeatured(list){
-  const nfts = ITEMS.filter(i => i.category === 'nft');
-  const out = [];
-  (list || []).map(s => String(s).toLowerCase().trim()).filter(Boolean).forEach(w => {
-    const hit = nfts.find(n => n.title.toLowerCase() === w || (n.key && n.key.toLowerCase() === w));
-    if (hit && !out.includes(hit)) out.push(hit);
+
+/* ---------- Home: weekly market ---------- */
+const METRICS = {
+  total:     { label: 'Total',     color: 'var(--ink)' },
+  primary:   { label: 'Primary',   color: 'var(--c-primary)' },
+  secondary: { label: 'Secondary', color: 'var(--c-secondary)' }
+};
+let metric = 'total';
+const weekRange = w => {
+  const sameYear = w.start.slice(0,4) === w.end.slice(0,4);
+  return fmtDay(w.start, sameYear ? {day:'numeric',month:'short'} : {day:'numeric',month:'short',year:'numeric'}) + ' – ' + fmtDay(w.end, {day:'numeric',month:'short',year:'numeric'});
+};
+function axisTicks(max){
+  if (!(max > 0)) return [0, 1];
+  const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(x => x * p).find(x => x >= raw);
+  const out = []; for (let v = 0; v < max + step * 0.999; v += step) out.push(v);
+  return out;
+}
+function change(now, before){
+  if (!before || !(before > 0)) return '';
+  const pct = (now - before) / before * 100;
+  return (pct >= 0 ? '▲ +' : '▼ −') + Math.abs(pct).toFixed(Math.abs(pct) < 10 ? 1 : 0) + '% vs previous week';
+}
+function renderMarket(){
+  const weeks = (MARKET.weeks || []).slice().sort((a,b) => a.start.localeCompare(b.start));
+  $('marketSection').hidden = !weeks.length;
+  if (!weeks.length) return;
+  const last = weeks[weeks.length - 1], prev = weeks[weeks.length - 2];
+  $('marketKicker').textContent = 'Weekly report · ' + weekRange(last);
+  $('marketSub').textContent = `Primary and secondary sales of the ${last.artists ? num(last.artists) + ' ' : ''}digital artists I follow, in US dollars.`;
+  const tiles = [
+    ['Total', usd(last.total), change(last.total, prev && prev.total), '', 'lead'],
+    ['Primary sales', usd(last.primary), change(last.primary, prev && prev.primary), 'var(--c-primary)'],
+    ['Secondary sales', usd(last.secondary), change(last.secondary, prev && prev.secondary), 'var(--c-secondary)'],
+    last.sales != null ? ['Sales', num(last.sales), change(last.sales, prev && prev.sales)] : null,
+    last.artists != null ? ['Artists followed', num(last.artists), ''] : null
+  ].filter(Boolean);
+  $('tiles').innerHTML = tiles.map(([l, n, d, sw, cls]) => `<div class="tile ${cls || ''}"><div class="l">${sw ? `<i style="--sw:${sw}"></i>` : ''}${l}</div><div class="n">${n}</div>${d ? `<div class="d">${d}</div>` : ''}</div>`).join('');
+  $('metricSeg').innerHTML = Object.entries(METRICS).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === metric}">${k === 'total' ? '' : `<i style="--sw:${m.color}"></i>`}${m.label}</button>`).join('');
+  $('metricSeg').querySelectorAll('button').forEach(b => b.onclick = () => { metric = b.dataset.k; renderMarket(); });
+  $('chartTitle').textContent = `${METRICS[metric].label === 'Total' ? 'Total' : METRICS[metric].label} sales per week, USD`;
+  drawChart(weeks.slice(-MAX_WEEKS));
+  const notes = [];
+  if (weeks.length < MIN_SLOTS) notes.push(`Tracking began with the week of ${fmtDay(weeks[0].start, {day:'numeric',month:'long',year:'numeric'})}. One bar is added every week.`);
+  if (MARKET.sources) notes.push('Sources: ' + MARKET.sources);
+  $('chartNote').textContent = notes.join(' ');
+  $('marketTable').innerHTML = '<thead><tr><th>Week</th><th>Primary</th><th>Secondary</th><th>Total</th><th>Sales</th><th>Artists</th></tr></thead><tbody>' +
+    weeks.slice().reverse().map(w => `<tr><td>${esc(weekRange(w))}</td><td>${usd(w.primary)}</td><td>${usd(w.secondary)}</td><td>${usd(w.total)}</td><td>${w.sales != null ? num(w.sales) : ''}</td><td>${w.artists != null ? num(w.artists) : ''}</td></tr>`).join('') + '</tbody>';
+}
+function fillInfo(){
+  const weeks = (MARKET.weeks || []).slice().sort((a,b) => a.start.localeCompare(b.start)), last = weeks[weeks.length - 1];
+  $('infoSources').textContent = MARKET.sources ? 'Sources: ' + MARKET.sources : '';
+  if (last && last.chains && last.chains.length) $('infoData').textContent = `Every week the primary and secondary sales of the artists followed by @0xChromospace are added up in US dollars, across ${last.chains.join(', ')}.`;
+}
+function drawChart(weeks){
+  const box = $('chart');
+  const W = Math.max(280, box.clientWidth || 800), H = W < 520 ? 250 : 320;
+  const m = { l: 50, r: 12, t: 26, b: 30 };
+  const vals = weeks.map(w => +w[metric] || 0);
+  const ticks = axisTicks(Math.max(...vals)), top = ticks[ticks.length - 1];
+  const slots = Math.max(weeks.length, MIN_SLOTS), slotW = (W - m.l - m.r) / slots;
+  const barW = Math.max(4, Math.min(24, slotW - 2));
+  const y = v => m.t + (H - m.t - m.b) * (1 - v / top);
+  const cx = i => m.l + slotW * (i + .5);
+  const tickLabel = v => top >= 10000 ? (v ? usdCompact(v) : '$0') : usd(v);
+  const every = Math.max(1, Math.ceil(46 / slotW));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc($('chartTitle').textContent)}. ${weeks.length} week${weeks.length === 1 ? '' : 's'}; latest ${esc(weekRange(weeks[weeks.length-1]))}: ${usd(vals[vals.length-1])}.">`;
+  ticks.forEach(v => { s += `<line class="grid-line" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${tickLabel(v)}</text>`; });
+  weeks.forEach((w, i) => {
+    const v = vals[i], x0 = cx(i) - barW / 2, yt = y(v), yb = y(0), h = yb - yt, r = Math.min(4, h, barW / 2);
+    if (h > 0) s += `<path d="M${x0},${yb}V${yt + r}Q${x0},${yt} ${x0 + r},${yt}H${x0 + barW - r}Q${x0 + barW},${yt} ${x0 + barW},${yt + r}V${yb}Z" fill="${METRICS[metric].color}"/>`;
+    const fromEnd = weeks.length - 1 - i;
+    if (fromEnd % every === 0) s += `<text class="axis" x="${cx(i)}" y="${H - 10}" text-anchor="middle">${esc(fmtDay(w.start, {day:'numeric',month:'short'}))}</text>`;
   });
-  // Works with a real image go first; then top up with the newest work of other artists.
-  const ordered = out.filter(hasRealImage).concat(out.filter(i => !hasRealImage(i)));
-  const seen = new Set(ordered.map(n => n.artistSlug));
-  nfts.slice().sort((a,b) => (!!b.thumb - !!a.thumb) || (b.acquired || '').localeCompare(a.acquired || '')).forEach(n => {
-    if (ordered.length < 8 && n.thumb && !seen.has(n.artistSlug)){ seen.add(n.artistSlug); ordered.push(n); }
+  // one direct label: the latest week
+  const li = weeks.length - 1, lv = vals[li], label = usd(lv), half = label.length * 3.7;
+  let lx = cx(li), anchor = 'middle';
+  if (lx - half < m.l + 2){ lx = cx(li) - barW / 2; anchor = 'start'; } else if (lx + half > W - 2){ lx = cx(li) + barW / 2; anchor = 'end'; }
+  s += `<text class="cap" x="${lx}" y="${y(lv) - 7}" text-anchor="${anchor}">${label}</text>`;
+  weeks.forEach((w, i) => { s += `<rect class="slot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(weekRange(w))}: total ${usd(w.total)}, primary ${usd(w.primary)}, secondary ${usd(w.secondary)}" x="${m.l + slotW * i}" y="${m.t - 8}" width="${slotW}" height="${H - m.t - m.b + 8}"/>`; });
+  s += '</svg><div class="tip" id="tip" hidden></div>';
+  box.innerHTML = s;
+  const tip = $('tip');
+  const show = el => {
+    const i = +el.dataset.i, w = weeks[i];
+    box.querySelectorAll('.slot').forEach(r => r.classList.toggle('on', r === el));
+    tip.innerHTML = `<b>${esc(weekRange(w))}</b><span>Total<i>${usd(w.total)}</i></span><span>Primary<i>${usd(w.primary)}</i></span><span>Secondary<i>${usd(w.secondary)}</i></span>${w.sales != null ? `<span>Sales<i>${num(w.sales)}</i></span>` : ''}`;
+    tip.hidden = false;
+    const scale = box.clientWidth / W, left = Math.min(Math.max(cx(i) * scale, 95), box.clientWidth - 95);
+    tip.style.left = left + 'px'; tip.style.top = Math.max(y(vals[i]) * scale - 30, 96) + 'px';
+  };
+  const hide = () => { tip.hidden = true; box.querySelectorAll('.slot.on').forEach(r => r.classList.remove('on')); };
+  box.querySelectorAll('.slot').forEach(el => {
+    el.addEventListener('pointerenter', () => show(el));
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('blur', hide);
+    el.addEventListener('click', () => show(el));
   });
-  return ordered.slice(0, 12);
 }
 
-/* ---------- Shared pieces ---------- */
+/* ---------- Home: daily sales ---------- */
+let daysShown = DAYS_PAGE;
+const xHandle = a => String(a || '').trim().replace(/^@/, '');
+function saleFigure(sale, eager){
+  const fig = document.createElement('figure'); fig.className = 'sale';
+  const handle = xHandle(sale.artist), profile = handle ? 'https://x.com/' + encodeURIComponent(handle) : '';
+  const link = sale.url || profile;
+  const who = handle ? `<a class="who" href="${esc(profile)}" target="_blank" rel="noopener">@${esc(handle)}</a>` : `<span class="who">${esc(sale.artist || '')}</span>`;
+  fig.innerHTML = `<a class="pic" ${link ? `href="${esc(link)}" target="_blank" rel="noopener"` : ''}><img alt="${esc((sale.title || 'Untitled') + ' by ' + (sale.artist || 'unknown artist'))}" ${eager ? '' : 'loading="lazy" '}decoding="async" src="${esc(sale.image || '')}"></a>
+    <figcaption>${who}<div class="t">${esc(sale.title || '')}</div><div class="p">${esc([sale.price, sale.type].filter(Boolean).join(' · '))}</div></figcaption>`;
+  return fig;
+}
+function renderSales(){
+  const days = (SALES.days || []).filter(d => d.sales && d.sales.length).sort((a,b) => b.date.localeCompare(a.date));
+  $('salesSection').hidden = !days.length;
+  $('earlierSection').hidden = days.length < 2;
+  if (!days.length) return;
+  const latest = days[0], isToday = latest.date === todayKey();
+  $('salesKicker').textContent = 'Daily selection · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('salesSection').querySelector('h2').innerHTML = isToday ? 'Sold <em class="s">today</em>' : 'Latest <em class="s">sales</em>';
+  const row = $('salesToday'); row.innerHTML = '';
+  latest.sales.forEach(s => row.appendChild(saleFigure(s, true)));
+  const box = $('earlier'); box.innerHTML = '';
+  days.slice(1, 1 + daysShown).forEach(d => {
+    const el = document.createElement('div'); el.className = 'day';
+    el.innerHTML = `<h3>${esc(fmtDay(d.date, {weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</h3><div class="sales-row"></div>`;
+    d.sales.forEach(s => el.lastChild.appendChild(saleFigure(s)));
+    box.appendChild(el);
+  });
+  const left = days.length - 1 - daysShown;
+  $('moreDays').hidden = left <= 0;
+  $('moreDays').textContent = `Show earlier days (${Math.max(left, 0)} more)`;
+}
+function renderHome(){
+  renderMarket(); renderSales();
+  if (ITEMS.length){ $('ctaCount').textContent = plural(ITEMS.length, 'work'); $('ctaArtists').textContent = plural(ARTISTS.length, 'artist'); }
+}
+
+/* ---------- Shared pieces of the collection ---------- */
 function factsHTML(it){
   const rows = [
     ['Inventory', `<span class="mono">${esc(it.id)}</span>`],
@@ -448,14 +743,9 @@ function factsHTML(it){
   ].filter(Boolean);
   return rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
 }
-function tagFor(it){
-  if (it.example) return '<span class="tag">example</span>';
-  return '';
-}
 function workCard(it){
   const b = document.createElement('button'); b.type = 'button'; b.className = 'card';
-  b.style.setProperty('--cat', CATS[it.category].color);
-  b.innerHTML = `<div class="img"><img alt="">${tagFor(it)}</div>
+  b.innerHTML = `<div class="img"><img alt="">${it.example ? '<span class="tag">example</span>' : ''}</div>
     <div><div class="t">${esc(it.title)}</div><div class="a">${esc(it.artist)}${it.year ? ' · ' + it.year : ''}</div>${it.series && !it.isSeries ? `<div class="a">${esc(it.series)}</div>` : ''}</div>
     <div class="meta mono"><span>${esc(it.id)}</span><span>${CATS[it.category].label}</span></div>`;
   setImg(b.querySelector('img'), it);
@@ -471,7 +761,7 @@ function artistCard(a){
   const pics = shuffle(pool.slice().sort((x,y) => x.id.localeCompare(y.id)), rng(hashStr(a.slug + todayKey()))).slice(0, 4);
   el.innerHTML = `<div class="mosaic n${pics.length}">${pics.map(() => '<img alt="">').join('')}</div>
     <div><div class="n">${esc(a.name)}</div>
-    <div class="c"><span>${plural(a.works.length, 'work')}</span><span class="dots">${a.cats.map(c => `<i style="background:${CATS[c].color}" title="${CATS[c].label}"></i>`).join('')}</span></div></div>`;
+    <div class="c">${plural(a.works.length, 'work')} · ${a.cats.map(c => CATS[c].label).join(', ')}</div></div>`;
   el.querySelectorAll('img').forEach((img, i) => { setImg(img, pics[i]); img.alt = ''; });
   return el;
 }
@@ -483,7 +773,7 @@ function showSeries(it){
 }
 function bindArtistLink(a, it){ a.href = artistHref(it); a.onclick = it.isSeries ? () => showSeries(it) : null; }
 
-/* ---------- Home ---------- */
+/* ---------- Collection: piece of the day ---------- */
 let dayOffset = 0, heroItem = null;
 function pickForDay(key){
   const forced = DAY_PICKS[key] && String(DAY_PICKS[key]).toLowerCase();
@@ -501,41 +791,20 @@ function renderHero(){
   const key = keyFromDay(dayNumber(todayKey()) + dayOffset);
   const { item, isNew } = pickForDay(key);
   heroItem = item;
-  const cat = CATS[item.category];
-  $('heroFrame').style.setProperty('--cat', cat.color);
   setImg($('heroImg'), item, { eager: true, large: true });
   $('heroNew').hidden = !isNew;
   $('heroDate').textContent = (dayOffset === 0 ? 'today, ' : '') + fmtDay(key);
   $('heroTitle').textContent = item.title;
   $('heroArtist').textContent = item.artist; bindArtistLink($('heroArtist'), item);
   $('heroYear').textContent = item.year || '';
-  $('heroCat').textContent = cat.label; $('heroCat').style.setProperty('--cat', cat.color);
+  $('heroCat').textContent = CATS[item.category].label;
   $('heroFacts').innerHTML = factsHTML(item);
   $('heroNote').textContent = item.note || '';
   $('today').hidden = dayOffset === 0;
   $('nextDay').disabled = dayOffset >= 0;
 }
-function renderHome(){
-  renderHero();
-  const f = $('featured'); f.innerHTML = '';
-  FEATURED.forEach(it => f.appendChild(workCard(it)));
-  $('nftCount').textContent = ITEMS.filter(i => i.category === 'nft').length;
-  const top = ARTISTS.filter(a => a.slug !== 'unattributed').sort((a,b) => b.works.length - a.works.length || a.name.localeCompare(b.name)).slice(0, 10);
-  const ta = $('topArtists'); ta.innerHTML = ''; top.forEach(a => ta.appendChild(artistCard(a)));
-  $('artistCount').textContent = ARTISTS.length;
-  const rec = ITEMS.filter(i => i.acquired).sort((a,b) => b.acquired.localeCompare(a.acquired)).slice(0, 10);
-  $('recentSection').hidden = !rec.length;
-  const rs = $('recent'); rs.innerHTML = '';
-  rec.forEach(it => {
-    const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = `<img alt=""><span class="t">${esc(it.title)}</span><span class="mono muted">${esc(fmtAcq(it.acquired,{day:'numeric',month:'short',year:'numeric'}))} · ${CATS[it.category].label}</span>`;
-    setImg(b.querySelector('img'), it);
-    b.onclick = () => openModal(it);
-    rs.appendChild(b);
-  });
-}
 
-/* ---------- Artists ---------- */
+/* ---------- Collection: artists ---------- */
 function renderArtists(){
   const q = $('artistQ').value.trim().toLowerCase();
   let list = ARTISTS.filter(a => !q || a.name.toLowerCase().includes(q));
@@ -556,22 +825,23 @@ function renderArtist(s){
   a.works.forEach(it => g.appendChild(workCard(it)));
 }
 
-/* ---------- Collection ---------- */
+/* ---------- Collection: works ---------- */
 let filter = 'all', query = '', sortBy = 'artist', shown = PAGE_SIZE;
 function counts(){ const c = { all: ITEMS.length }; Object.keys(CATS).forEach(k => c[k] = ITEMS.filter(i => i.category === k).length); return c; }
 function renderStats(){
   const c = counts();
-  const tiles = [['all','Works in total','var(--spectrum)'], ...Object.keys(CATS).filter(k => c[k]).map(k => [k, CATS[k].label, CATS[k].color])];
+  const tiles = [['all','Works in total'], ...Object.keys(CATS).filter(k => c[k]).map(k => [k, CATS[k].label])];
   $('stats').style.setProperty('--stat-cols', Math.min(tiles.length, 7));
-  $('stats').innerHTML = tiles.map(([k,l,col]) => `<button class="stat" type="button" data-k="${k}" style="--cat:${col}"><span class="n">${c[k]}</span><span class="l">${l}</span></button>`).join('');
+  $('stats').innerHTML = tiles.map(([k,l]) => `<button class="stat" type="button" data-k="${k}"><span class="n">${c[k]}</span><span class="l">${l}</span></button>`).join('');
   $('stats').querySelectorAll('.stat').forEach(b => b.onclick = () => { setFilter(b.dataset.k); });
-  $('countLine').textContent = `${plural(ITEMS.length, 'work')} · ${plural(ARTISTS.length, 'artist')}`;
+  const upd = NFT_META.updated && !/snapshot/i.test(NFT_META.source || '') ? ` · NFTs updated ${fmtDay(NFT_META.updated, {day:'numeric', month:'short'})}` : '';
+  $('countLine').textContent = `${plural(ITEMS.length, 'work')} · ${plural(ARTISTS.length, 'artist')}${upd}`;
 }
 function renderFilters(){
   const c = counts();
-  const opts = [['all','All','var(--spectrum)'], ...Object.keys(CATS).filter(k => c[k]).map(k => [k, CATS[k].label, CATS[k].color])];
+  const opts = [['all','All'], ...Object.keys(CATS).filter(k => c[k]).map(k => [k, CATS[k].label])];
   $('filters').hidden = opts.length <= 2;
-  $('filters').innerHTML = opts.map(([k,l,col]) => `<button type="button" data-k="${k}" aria-pressed="${filter===k}" style="--cat:${col}">${l}<span class="c">${c[k]}</span></button>`).join('');
+  $('filters').innerHTML = opts.map(([k,l]) => `<button type="button" data-k="${k}" aria-pressed="${filter===k}">${l}<span class="c">${c[k]}</span></button>`).join('');
   $('filters').querySelectorAll('button').forEach(b => b.onclick = () => setFilter(b.dataset.k));
 }
 function setFilter(k){ filter = k; shown = PAGE_SIZE; renderFilters(); renderGrid(); }
@@ -601,15 +871,14 @@ function renderGrid(){
   $('more').hidden = list.length <= shown;
   $('more').textContent = `Show more (${list.length - shown} left)`;
 }
-function renderCollection(){ renderStats(); renderFilters(); renderGrid(); }
+function renderCollection(){ renderHero(); renderStats(); renderFilters(); renderGrid(); }
 
 /* ---------- Modal ---------- */
 let lastFocus = null;
 function openModal(it){
   lastFocus = document.activeElement;
-  const cat = CATS[it.category];
   setImg($('mImg'), it, { eager: true, large: true });
-  $('mCat').textContent = cat.label; $('mCat').style.setProperty('--cat', cat.color);
+  $('mCat').textContent = CATS[it.category].label;
   $('mTitle').textContent = it.title;
   $('mArtist').textContent = it.artist; bindArtistLink($('mArtist'), it);
   $('mYear').textContent = it.year || '';
@@ -644,7 +913,7 @@ function openModal(it){
 }
 function closeModal(){ $('modal').classList.remove('open'); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); }
 
-/* ---------- Router (#home, #artists, #artist-name, #collection) ---------- */
+/* ---------- Router (#home, #collection, #artists, #artist-name, #info) ---------- */
 function trackView(){
   const path = '/' + (decodeURIComponent(location.hash.slice(1)) || 'home');
   if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path });
@@ -655,17 +924,25 @@ function route(){
   let view = 'home';
   if (h === 'artists') view = 'artists';
   else if (h === 'collection') view = 'collection';
+  else if (h === 'info') view = 'info';
   else if (h.startsWith('artist-')) view = 'artist';
+  const tab = view === 'home' || view === 'info' ? view : 'collection';
   document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== 'view-' + view);
-  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', a.dataset.view === view || (view === 'artist' && a.dataset.view === 'artists')));
-  document.querySelectorAll('nav.main a[aria-current]').forEach(a => a.setAttribute('aria-current', 'page'));
-  document.title = 'Chromospace';
-  trackView();
-  if (!ITEMS.length) return;
+  document.querySelectorAll('nav.main a').forEach(a => { if (a.dataset.view === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.title = { home: 'Chromospace', info: 'Info · Chromospace', collection: 'Collection · Chromospace', artists: 'Artists · Chromospace', artist: 'Chromospace' }[view];
+  renderView(view, h);
+  return view;
+}
+function renderView(view, h){
   if (view === 'home') renderHome();
-  if (view === 'artists') renderArtists();
-  if (view === 'artist') renderArtist(h.slice(7));
-  if (view === 'collection') renderCollection();
+  if (ITEMS.length){
+    if (view === 'artists') renderArtists();
+    if (view === 'artist') renderArtist(h.slice(7));
+    if (view === 'collection') renderCollection();
+  }
+}
+function navigate(){
+  route(); trackView();
   if ($('modal').classList.contains('open')) closeModal();
   window.scrollTo(0, 0);
 }
@@ -681,30 +958,31 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal')
 $('q').addEventListener('input', e => { query = e.target.value.trim(); shown = PAGE_SIZE; renderGrid(); });
 $('sort').addEventListener('change', e => { sortBy = e.target.value; shown = PAGE_SIZE; renderGrid(); });
 $('more').onclick = () => { shown += PAGE_SIZE; renderGrid(); };
+$('moreDays').onclick = () => { daysShown += DAYS_PAGE; renderSales(); };
 $('artistQ').addEventListener('input', renderArtists);
 $('artistSort').addEventListener('change', renderArtists);
-document.querySelector('[data-filter="nft"]').addEventListener('click', () => { filter = 'nft'; shown = PAGE_SIZE; });
-$('walletLink').textContent = 'wallet ' + shortAddr(WALLET);
+$('walletLink').textContent = 'Wallet ' + shortAddr(WALLET);
 $('walletLink').href = 'https://etherscan.io/address/' + WALLET;
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange', navigate);
+let resizeTimer = null, lastWidth = 0;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (window.innerWidth !== lastWidth && !$('view-home').hidden){ lastWidth = window.innerWidth; renderMarket(); } }, 150); });
 
 const optional = p => loadJSON(p).catch(() => ({}));
+// Home data first, so the first screen is complete without waiting for the collection.
+Promise.all([optional('data/market.json'), optional('data/sales.json')]).then(([market, sales]) => {
+  if (market && market.weeks) MARKET = market;
+  if (sales && sales.days) SALES = sales;
+  fillInfo();
+  route();
+});
+route(); trackView();
 Promise.all([optional('data/physical.json'), loadJSON('data/nfts.json'), optional('data/featured.json'), optional('data/artists.json'), optional('data/exclude.json'), optional('data/archive.json')])
   .then(([physical, nfts, featured, artists, exclude, archive]) => {
     NFT_META = nfts;
     if (archive && archive.items) ARCHIVE = archive;
     ITEMS = normalise(physical, nfts, artists, exclude);
     buildArtists();
-    FEATURED = pickFeatured(featured.items);
     DAY_PICKS = featured.pieceOfTheDay || {};
-    const live = nfts.source && !/snapshot/i.test(nfts.source);
-    const nftTotal = ITEMS.filter(i => i.category === 'nft').length;
-    if (live){
-      $('status').className = 'status ok';
-      $('statusText').textContent = `${plural(nftTotal, 'NFT')} · updated ${fmtDay(nfts.updated, {day:'numeric', month:'short'})}`;
-    } else {
-      $('statusText').textContent = 'NFT list from an OpenSea snapshot · daily update not run yet';
-    }
     const notes = [];
     if (ITEMS.some(i => i.example)) notes.push('Works tagged “example” are placeholders.');
     $('exampleNotice').textContent = notes.join(' ');
@@ -712,7 +990,7 @@ Promise.all([optional('data/physical.json'), loadJSON('data/nfts.json'), optiona
     route();
   })
   .catch(err => {
-    $('statusText').textContent = 'The collection could not be loaded. Reload the page to try again.';
+    $('countLine').textContent = 'The collection could not be loaded. Reload the page to try again.';
     console.error(err);
   });
 </script>
