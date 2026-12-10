@@ -21,5 +21,7 @@ The post image is published too, in the row of daily posts on the home page.
 
 ## weekly/
 
+This folder is ignored by git: what you put here is never published. Only the weekly totals go on the site.
+
 The weekly file with one row per artist: `artist`, `primary` and `secondary` in USD (a `sales` column is optional).
 Name it with the week, for example `weekly/2026-12-07_2026-12-13.csv`. The weekly report image can go next to it.

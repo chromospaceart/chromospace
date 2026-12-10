@@ -93,9 +93,11 @@ h2{font-weight:700;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.035em;margi
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .grid-line{stroke:#e6e6e6;stroke-width:1}
 .chart .axis{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
-.chart .cap{fill:var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:500}
+.chart .cap{fill:var(--ink);font-family:var(--f-mono);font-size:12px;font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.chart .series{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{stroke:var(--bg);stroke-width:2}
+.chart .cross{stroke:var(--ink);stroke-width:1}
 .chart .slot{fill:transparent;cursor:pointer}
-.chart .slot:hover,.chart .slot.on{fill:rgba(10,10,10,.05)}
 .chart .slot:focus-visible{outline:2px solid var(--ink)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:10px 12px;font-size:13px;line-height:1.45;min-width:170px;z-index:2;transform:translate(-50%,-100%)}
 .tip b{display:block;margin-bottom:4px}
@@ -661,7 +663,7 @@ function renderMarket(){
   $('chartTitle').textContent = `${METRICS[metric].label === 'Total' ? 'Total' : METRICS[metric].label} sales per week, USD`;
   drawChart(weeks.slice(-MAX_WEEKS));
   const notes = [];
-  if (weeks.length < MIN_SLOTS) notes.push(`Tracking began with the week of ${fmtDay(weeks[0].start, {day:'numeric',month:'long',year:'numeric'})}. One bar is added every week.`);
+  if (weeks.length < MIN_SLOTS) notes.push(`Tracking began with the week of ${fmtDay(weeks[0].start, {day:'numeric',month:'long',year:'numeric'})}. One point is added every week.`);
   if (MARKET.sources) notes.push('Sources: ' + MARKET.sources);
   $('chartNote').textContent = notes.join(' ');
   $('marketTable').innerHTML = '<thead><tr><th>Week</th><th>Primary</th><th>Secondary</th><th>Total</th><th>Sales</th><th>Artists</th></tr></thead><tbody>' +
@@ -679,37 +681,43 @@ function drawChart(weeks){
   const vals = weeks.map(w => +w[metric] || 0);
   const ticks = axisTicks(Math.max(...vals)), top = ticks[ticks.length - 1];
   const slots = Math.max(weeks.length, MIN_SLOTS), slotW = (W - m.l - m.r) / slots;
-  const barW = Math.max(4, Math.min(24, slotW - 2));
   const y = v => m.t + (H - m.t - m.b) * (1 - v / top);
   const cx = i => m.l + slotW * (i + .5);
+  const R = 4;   // radius of a point
   const tickLabel = v => top >= 10000 ? (v ? usdCompact(v) : '$0') : usd(v);
   const every = Math.max(1, Math.ceil(46 / slotW));
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc($('chartTitle').textContent)}. ${weeks.length} week${weeks.length === 1 ? '' : 's'}; latest ${esc(weekRange(weeks[weeks.length-1]))}: ${usd(vals[vals.length-1])}.">`;
   ticks.forEach(v => { s += `<line class="grid-line" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${tickLabel(v)}</text>`; });
   weeks.forEach((w, i) => {
-    const v = vals[i], x0 = cx(i) - barW / 2, yt = y(v), yb = y(0), h = yb - yt, r = Math.min(4, h, barW / 2);
-    if (h > 0) s += `<path d="M${x0},${yb}V${yt + r}Q${x0},${yt} ${x0 + r},${yt}H${x0 + barW - r}Q${x0 + barW},${yt} ${x0 + barW},${yt + r}V${yb}Z" fill="${METRICS[metric].color}"/>`;
     const fromEnd = weeks.length - 1 - i;
     if (fromEnd % every === 0) s += `<text class="axis" x="${cx(i)}" y="${H - 10}" text-anchor="middle">${esc(fmtDay(w.start, {day:'numeric',month:'short'}))}</text>`;
   });
+  // a hairline that follows the pointer, then the line, then one point per week on top of it
+  s += `<line class="cross" id="cross" y1="${m.t - 8}" y2="${y(0)}" hidden/>`;
+  if (weeks.length > 1) s += `<polyline class="series" stroke="${METRICS[metric].color}" points="${weeks.map((w, i) => cx(i) + ',' + y(vals[i])).join(' ')}"/>`;
+  weeks.forEach((w, i) => { s += `<circle class="dot" data-i="${i}" cx="${cx(i)}" cy="${y(vals[i])}" r="${R}" fill="${METRICS[metric].color}"/>`; });
   // one direct label: the latest week
   const li = weeks.length - 1, lv = vals[li], label = usd(lv), half = label.length * 3.7;
   let lx = cx(li), anchor = 'middle';
-  if (lx - half < m.l + 2){ lx = cx(li) - barW / 2; anchor = 'start'; } else if (lx + half > W - 2){ lx = cx(li) + barW / 2; anchor = 'end'; }
-  s += `<text class="cap" x="${lx}" y="${y(lv) - 7}" text-anchor="${anchor}">${label}</text>`;
+  if (lx - half < m.l + 2){ lx = cx(li) - R; anchor = 'start'; } else if (lx + half > W - 2){ lx = cx(li) + R; anchor = 'end'; }
+  s += `<text class="cap" x="${lx}" y="${y(lv) - R - 8}" text-anchor="${anchor}">${label}</text>`;
   weeks.forEach((w, i) => { s += `<rect class="slot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(weekRange(w))}: total ${usd(w.total)}, primary ${usd(w.primary)}, secondary ${usd(w.secondary)}" x="${m.l + slotW * i}" y="${m.t - 8}" width="${slotW}" height="${H - m.t - m.b + 8}"/>`; });
   s += '</svg><div class="tip" id="tip" hidden></div>';
   box.innerHTML = s;
-  const tip = $('tip');
+  const tip = $('tip'), cross = $('cross'), dots = box.querySelectorAll('.dot');
+  const mark = on => { cross.toggleAttribute('hidden', on < 0); dots.forEach((d, k) => d.setAttribute('r', k === on ? R + 2 : R)); if (on >= 0){ cross.setAttribute('x1', cx(on)); cross.setAttribute('x2', cx(on)); } };
   const show = el => {
     const i = +el.dataset.i, w = weeks[i];
-    box.querySelectorAll('.slot').forEach(r => r.classList.toggle('on', r === el));
+    mark(i);
     tip.innerHTML = `<b>${esc(weekRange(w))}</b><span>Total<i>${usd(w.total)}</i></span><span>Primary<i>${usd(w.primary)}</i></span><span>Secondary<i>${usd(w.secondary)}</i></span>${w.sales != null ? `<span>Sales<i>${num(w.sales)}</i></span>` : ''}`;
     tip.hidden = false;
-    const scale = box.clientWidth / W, left = Math.min(Math.max(cx(i) * scale, 95), box.clientWidth - 95);
-    tip.style.left = left + 'px'; tip.style.top = Math.max(y(vals[i]) * scale - 30, 96) + 'px';
+    // beside the hairline, on the side with more room, so it never covers the point it describes
+    const scale = box.clientWidth / W, px = cx(i) * scale, right = px < box.clientWidth / 2;
+    tip.style.left = (right ? px + 14 : px - 14) + 'px';
+    tip.style.top = Math.min(Math.max(y(vals[i]) * scale, 56), y(0) * scale - 50) + 'px';
+    tip.style.transform = right ? 'translate(0,-50%)' : 'translate(-100%,-50%)';
   };
-  const hide = () => { tip.hidden = true; box.querySelectorAll('.slot.on').forEach(r => r.classList.remove('on')); };
+  const hide = () => { tip.hidden = true; mark(-1); };
   box.querySelectorAll('.slot').forEach(el => {
     el.addEventListener('pointerenter', () => show(el));
     el.addEventListener('pointerleave', hide);

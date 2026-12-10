@@ -9,7 +9,8 @@
 //   secondary...                            secondary sales in USD
 //   sales | count | n_sales                 number of sales (optional)
 // --primary, --secondary, --sales, --artists and --chains "Ethereum,Tezos" override or complete the file.
-// Result: the week in data/market.json and, with a CSV, the per-artist rows in data/weekly/<start>.json.
+// Result: the week in data/market.json, totals only. The per-artist rows are read to add them up and are
+// never written anywhere: they stay in the owner's file, outside the repository.
 // Running it again for the same start date replaces that week.
 
 import fs from 'node:fs/promises';
@@ -66,10 +67,6 @@ async function main() {
   data.weeks.sort((a, b) => a.start.localeCompare(b.start));
   await fs.writeFile(file, JSON.stringify(data, null, 1) + '\n');
 
-  if (rows) {
-    await fs.mkdir(path.join(ROOT, 'data', 'weekly'), { recursive: true });
-    await fs.writeFile(path.join(ROOT, 'data', 'weekly', `${start}.json`), JSON.stringify({ start, end, artists: rows }, null, 1) + '\n');
-  }
   console.log(`Week ${start} → ${end}: primary $${week.primary.toLocaleString('en-US')}, secondary $${week.secondary.toLocaleString('en-US')}, total $${week.total.toLocaleString('en-US')}` +
     (week.sales != null ? `, ${week.sales} sales` : '') + (week.artists != null ? `, ${week.artists} artists` : ''));
   if (prev) console.log(`Previous week (${prev.start}): total $${prev.total.toLocaleString('en-US')}`);

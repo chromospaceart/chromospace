@@ -1,2 +1,6 @@
 node_modules/
+# Per-artist sales figures are private: only the weekly totals in data/market.json are published.
+data/weekly/
+inbox/weekly/*
+!inbox/weekly/.gitkeep
 .DS_Store
