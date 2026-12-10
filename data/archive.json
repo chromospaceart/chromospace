@@ -1649,11 +1649,14 @@
    "imageSource": "https://gateway.pinata.cloud/ipfs/bafybeigbopht5tl46aaypcmtjtnbn2kgo34kqthtmecwepnebq5wtsrvda/media"
   },
   "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0": {
-   "title": "#0"
+   "title": "letter to self 1",
+   "image": "6c348a9b-0-image.png",
+   "imageBytes": 4850386,
+   "imageSource": "https://gateway.pinata.cloud/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi"
   }
  },
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-10T15:14:14.515Z"
+ "updated": "2026-12-10T15:37:44.328Z"
 }

@@ -1,27 +1,27 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-10T15:14:14.511Z",
+ "updated": "2026-12-10T15:37:44.324Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
  "items": [
   {
    "id": "CS-N283",
    "key": "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0",
    "category": "nft",
-   "title": "#0",
-   "artist": "letter to self 1",
+   "title": "letter to self 1",
+   "artist": "Jiwa",
    "collection": "letter to self 1",
    "contract": "0x6c348a9b2596b1260218af7becbcc8c6d76492f9",
    "tokenId": "0",
    "standard": "ERC-721",
    "acquired": "2026-12-10",
-   "thumb": "",
-   "thumbSource": "",
-   "image": "",
-   "animation": "",
+   "thumb": "thumbs/6c348a9b-0.webp",
+   "thumbSource": "https://gateway.pinata.cloud/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi",
+   "image": "https://ipfs.io/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi",
+   "animation": "https://ipfs.io/ipfs/bafybeighzejw33el5d726yigt7vxrr5hjbi4tsco5pwhhcpomgq6wqpb5i/index.html",
    "opensea": "https://opensea.io/assets/ethereum/0x6c348a9b2596b1260218af7becbcc8c6d76492f9/0",
    "slug": "letter-to-self-1-by-jiwa",
-   "note": ""
+   "note": "Fully on-chain real-time algorithmic painting made with custom software; JavaScript, GLSL, hand-drawn path data. Screen responsive.  \n  \nEvery load shifts the scene's perspective.\n\n  \nPress 1-9 on desktop, or double tap artwork on mobile (9 cell grid), for curated variations.\n\n  \nPress \"s\" to save still.\n\n  \njiwa, 2026. [https://jiwa.art](https://jiwa.art)"
   },
   {
    "id": "CS-N282",
