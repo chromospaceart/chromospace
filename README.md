@@ -16,7 +16,7 @@ Live at https://chromospace.art (GitHub Pages, branch `main`, root folder). How 
 - Anonymous ephemera have a `series` and no `artist` in `data/physical.json`. They are grouped in the collection but do not appear among the artists (Tickets de chaises, Au Bon Marché, Early generic cards, Cuban cigar labels, Calendars).
 - A real artist shown through a few works carries "(Selection)" in the name (Édouard de Beaumont, Beeple).
 - `data/exclude.json` hides NFTs: by contract, collection name or single token; `keep` shows single tokens of a hidden contract.
-- `data/featured.json` → `pieceOfTheDay` sets the piece of the day by hand for a date; other days are picked automatically.
+- `data/featured.json` → `pieceOfTheDay` sets the piece of the day by hand for a date. A work that enters the collection is the piece of its day. Every other day a work is picked at random, and the same artist (or series) does not come back for at least two weeks.
 - When a photo is replaced under the same name, raise its `v` in `data/physical.json`.
 - The Beeple cards are published small and slightly blurred on purpose.
 

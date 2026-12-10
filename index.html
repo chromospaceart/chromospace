@@ -833,17 +833,44 @@ function bindArtistLink(a, it){ a.href = artistHref(it); a.onclick = it.isSeries
 
 /* ---------- Collection: piece of the day ---------- */
 let dayOffset = 0, heroItem = null;
-function pickForDay(key){
+const POTD_GAP = 14;      // days before the same artist (or series) can be the piece of the day again
+// A day set by hand in featured.json, or a work that entered the collection that day.
+function fixedForDay(key){
   const forced = DAY_PICKS[key] && String(DAY_PICKS[key]).toLowerCase();
   const chosen = forced && ITEMS.find(i => i.id.toLowerCase() === forced || i.title.toLowerCase() === forced);
   if (chosen) return { item: chosen, isNew: chosen.acquired === key };
   const fresh = ITEMS.filter(i => i.acquired === key);
-  if (fresh.length) return { item: fresh[fresh.length-1], isNew: true };
+  return fresh.length ? { item: fresh[fresh.length-1], isNew: true } : null;
+}
+// Every other day: a work picked at random, from an artist not shown in the two weeks before.
+// Days run in blocks of two halves of H days. A half shows H different artists and shares none with the half
+// before or after it, so the same artist is always more than H days apart. Artists are ranked by a hash of
+// block and name (no shuffle of the list), so a new artist in the collection moves at most a day or two.
+function pickForDay(key){
+  const fixed = fixedForDay(key);
+  if (fixed) return fixed;
   const withImg = ITEMS.filter(i => i.thumb || (i.image && i.category !== 'nft'));
-  const order = (withImg.length >= 7 ? withImg : ITEMS).slice().sort((a,b) => a.id.localeCompare(b.id));
-  const r = rng(20261113);
-  for (let i=order.length-1; i>0; i--){ const j = Math.floor(r()*(i+1)); [order[i], order[j]] = [order[j], order[i]]; }
-  return { item: order[((dayNumber(key) % order.length) + order.length) % order.length], isNew: false };
+  const pool = withImg.length >= 7 ? withImg : ITEMS;
+  const groups = new Map();
+  pool.forEach(i => { if (!groups.has(i.artistSlug)) groups.set(i.artistSlug, []); groups.get(i.artistSlug).push(i); });
+  const slugs = [...groups.keys()].sort();
+  const score = s => rng(hashStr('potd|' + s))();
+  const rank = (tag, list, by) => list.map(x => [score(tag + '|' + (by ? by(x) : x)), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+  const work = slug => ({ item: rank(key, groups.get(slug).slice().sort((p, q) => p.id.localeCompare(q.id)), i => i.id)[0], isNew: false });
+  const H = Math.min(POTD_GAP, Math.floor(slugs.length / 3));
+  const n = dayNumber(key);
+  if (H < 1) return work(slugs[((n % slugs.length) + slugs.length) % slugs.length]);
+  const b = Math.floor(n / (2 * H)), pos = n - b * 2 * H;
+  const second = blk => rank(blk + '|S', slugs).slice(0, H);
+  const first = blk => { const no = new Set([...second(blk - 1), ...second(blk)]); return rank(blk + '|F', slugs.filter(s => !no.has(s))).slice(0, H); };
+  const turn = pos < H ? first(b)[pos] : second(b)[pos - H];
+  // A fixed day nearby may show the same artist: then take one that is in none of the halves around this day.
+  const fixedNear = new Set();
+  for (let d = n - POTD_GAP; d <= n + POTD_GAP; d++){ const f = d !== n && fixedForDay(keyFromDay(d)); if (f) fixedNear.add(f.item.artistSlug); }
+  if (!fixedNear.has(turn)) return work(turn);
+  const around = new Set(pos < H ? [...second(b - 1), ...first(b), ...second(b)] : [...first(b), ...second(b), ...first(b + 1)]);
+  const spare = rank(key + '|R', slugs.filter(s => !around.has(s) && !fixedNear.has(s)));
+  return work(spare.length ? spare[0] : turn);
 }
 function renderHero(){
   const key = keyFromDay(dayNumber(todayKey()) + dayOffset);
