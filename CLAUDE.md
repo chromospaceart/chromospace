@@ -26,7 +26,7 @@ Run this whenever the owner asks to update the site, or on a schedule.
 3. **Daily sales.** For each folder in `inbox/daily/` (oldest first):
    - If it has `sales.csv` or `sales.json` and the images: `node scripts/add-daily.mjs inbox/daily/<date>`.
    - If it has only the post image: cut the works out with `node scripts/split-post.mjs <post image> inbox/daily/<date>` (or crop them yourself) and look at the crops, read the captions in the image, write `sales.json` in that folder, then run `add-daily.mjs`. Check every handle, title and price against the image, character by character: enlarge the captions, and where two letters look alike (capital I and lowercase l, O and 0) compare them with other letters of the same line or ask.
-   - Always give the post itself: `--post <post image>`, or leave it in the folder as `post.jpg`. It is shown in "Every day" on the home page.
+   - Always give the post itself: `--post <post image>`, or leave it in the folder as `post.jpg`. It is shown in "Daily sales, day by day" on the home page.
    - A post saved as `DD_MM_YYYY.jpeg` takes its date from the file name. The date printed at the bottom of the post must say the same: if it does not, ask.
    - If the folder name is not a date, use the date printed on the post and pass `--date`.
 4. **Weekly data.** The owner's file with one row per artist is private and stays outside the repository (git ignores `inbox/weekly/`, so a file dropped there is not published either). Pass its path to the script, which only adds up the totals. For each weekly file:
@@ -35,7 +35,7 @@ Run this whenever the owner asks to update the site, or on a schedule.
    - Only the report image: read the three headline figures and run `node scripts/add-week.mjs --start … --end … --primary … --secondary … --sales … --artists …`.
    - Weeks run Monday to Sunday. Take the dates from the file name or the report, never from today's date.
 5. `node scripts/check-data.mjs` must print `Data OK`.
-6. Look at the result: `python3 -m http.server 8000`, open `http://localhost:8000/`, check that the new day is first, its post is first in "Every day" and opens, the new point is last and nothing overflows on a phone-sized window.
+6. Look at the result: `python3 -m http.server 8000`, open `http://localhost:8000/`, check that the new day is first, its post is first in "Daily sales, day by day" and opens, the new point is last and nothing overflows on a phone-sized window.
 7. Delete what was processed from `inbox/` (keep `README.md` and the `.gitkeep` files).
 8. Commit (`Daily sales 2026-12-10`, `Week 2026-12-07`) and `git push origin main`.
 9. Tell the owner, in Italian, what was added and anything you could not read.
@@ -60,5 +60,6 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
 - The only colours are the data, gold `--c-primary` for primary sales and blue `--c-secondary` for secondary sales, and the artworks themselves. Text is never set in a data colour.
 - The `artists` figure of a week counts the artists with sales data that week. The owner follows many more: label it "Artists with sales", never "Artists followed".
 - The weekly chart is a line with one point per week (2 px line, points of 4 px radius with a white ring). It shows one series at a time (Total, Primary, Secondary), one direct label on the latest week, a tooltip per week and a table view. Never give it two y-axes.
-- Under the latest day, "Every day" shows the post of each day side by side, newest first; one opens in the viewer. The four works of a day are shown one by one only for the latest day.
+- The home is the market side and must never read as the owner's collection: it opens with "Data from the digital market", sale cards say "Sold for", the band says the works are not part of the collection, and "Digital art collector" with the link to the collection closes the page.
+- Under the latest day, "Daily sales, day by day" shows the post of each day side by side, newest first; one opens in the viewer. The four works of a day are shown one by one only for the latest day.
 - Check any change at 390 px wide before pushing.

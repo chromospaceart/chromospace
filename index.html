@@ -66,7 +66,7 @@ h2{font-weight:700;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.035em;margi
 
 /* Home: opening words */
 .intro{padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
-.intro h1{font-weight:800;font-size:clamp(44px,8.6vw,128px);line-height:.9;letter-spacing:-.05em;margin:0 0 clamp(28px,4vw,48px);text-wrap:balance}
+.intro h1,.collector h2{font-weight:800;font-size:clamp(44px,8.6vw,128px);line-height:.9;letter-spacing:-.05em;margin:0 0 clamp(28px,4vw,48px);text-wrap:balance}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
 .pillars div{padding:18px 24px 4px 0}
 .pillars div + div{border-left:1px solid var(--line);padding-left:24px}
@@ -146,7 +146,11 @@ table.data th{font-weight:600}
 .more-row{display:flex;justify-content:center;padding:28px 0 0}
 
 /* Home: way into the collection */
-.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:48px 0 8px}
+.collector{border-top:1px solid var(--ink);margin-top:clamp(40px,6vw,72px);padding:clamp(32px,5vw,56px) 0 8px}
+.collector h2{margin-bottom:clamp(16px,2vw,24px)}
+.collector .lead{margin:0;color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:48ch}
+.pillars a{text-underline-offset:3px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:32px 0 8px}
 .cta p{margin:0;font-size:clamp(22px,2.6vw,32px);font-weight:700;letter-spacing:-.03em;max-width:26ch;line-height:1.1}
 
 /* Collection */
@@ -297,11 +301,11 @@ footer .links a{text-underline-offset:3px}
   <div id="view-home" class="view">
     <div class="wrap">
       <div class="intro">
-        <h1>Digital art <em class="s">collector</em>.</h1>
+        <h1>Data from the digital <em class="s">market</em>.</h1>
         <div class="pillars">
-          <div><h3>Collecting</h3><p>A personal collection of digital and physical art, open to browse.</p></div>
-          <div><h3>Sharing artists' work</h3><p>Every day, a selection of works that digital artists have just sold.</p></div>
-          <div><h3>Gathering data</h3><p>Every week, the primary and secondary sales of the digital artists I follow.</p></div>
+          <div><h3>Every week</h3><p>The primary and secondary sales of the digital artists I follow, added up.</p></div>
+          <div><h3>Every day</h3><p>Four works that those artists have just sold.</p></div>
+          <div><h3>Not my collection</h3><p>These works went to other collectors. What I collect is in <a href="#collection">my collection</a>.</p></div>
         </div>
       </div>
     </div>
@@ -311,7 +315,7 @@ footer .links a{text-underline-offset:3px}
         <div class="sec-head">
           <div>
             <p class="kicker" id="marketKicker">Weekly report</p>
-            <h2>Weekly spend on <em class="s">digital art</em></h2>
+            <h2>Weekly sales of <em class="s">digital art</em></h2>
             <p id="marketSub"></p>
           </div>
         </div>
@@ -331,9 +335,9 @@ footer .links a{text-underline-offset:3px}
         <section>
           <div class="sec-head">
             <div>
-              <p class="kicker" id="salesKicker">Daily selection</p>
+              <p class="kicker" id="salesKicker">Data from the digital market</p>
               <h2>Sold <em class="s">today</em></h2>
-              <p>Four works sold by digital artists, picked every day.</p>
+              <p>Four works that artists I follow have just sold. They are not part of my collection.</p>
             </div>
           </div>
           <div class="sales-row" id="salesToday"></div>
@@ -346,16 +350,20 @@ footer .links a{text-underline-offset:3px}
         <div class="sec-head">
           <div>
             <p class="kicker" id="postsKicker">Daily posts</p>
-            <h2>Every <em class="s">day</em></h2>
-            <p>All the daily posts, newest first. Open one to see it larger.</p>
+            <h2>Daily sales, <em class="s">day by day</em></h2>
+            <p>The post of each day with the four works artists sold, newest first. Open one to see it larger.</p>
           </div>
         </div>
         <div class="posts-grid" id="posts"></div>
         <div class="more-row"><button class="btn" id="moreDays" type="button" hidden>Show earlier days</button></div>
       </section>
-      <div class="cta">
-        <p>The collection: <span id="ctaCount">works</span> by <span id="ctaArtists">artists</span>.</p>
-        <a class="btn primary" href="#collection">Explore the collection →</a>
+      <div class="collector">
+        <h2>Digital art <em class="s">collector</em>.</h2>
+        <p class="lead">A personal collection of digital and physical art, open to browse. This is what I collect.</p>
+        <div class="cta">
+          <p>My collection: <span id="ctaCount">works</span> by <span id="ctaArtists">artists</span>.</p>
+          <a class="btn primary" href="#collection">Explore the collection →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -454,7 +462,7 @@ footer .links a{text-underline-offset:3px}
           </div>
           <div class="info-block">
             <h2>The daily selection</h2>
-            <p>Every day four recent sales by digital artists are posted on X and added to the home page, each with the artist, the title, the price and whether it was a primary or a secondary sale. The posts of the days before stay below it.</p>
+            <p>Every day four recent sales by digital artists are posted on X and added to the home page, each with the artist, the title, the price and whether it was a primary or a secondary sale. The posts of the days before stay below it. These are works sold on the market to other collectors, not works from the collection.</p>
           </div>
           <div class="info-block">
             <h2>The weekly data</h2>
@@ -736,7 +744,7 @@ function saleFigure(sale, eager){
   const link = sale.url || profile;
   const who = handle ? `<a class="who" href="${esc(profile)}" target="_blank" rel="noopener">@${esc(handle)}</a>` : `<span class="who">${esc(sale.artist || '')}</span>`;
   fig.innerHTML = `<a class="pic" ${link ? `href="${esc(link)}" target="_blank" rel="noopener"` : ''}><img alt="${esc((sale.title || 'Untitled') + ' by ' + (sale.artist || 'unknown artist'))}" ${eager ? '' : 'loading="lazy" '}decoding="async" src="${esc(sale.image || '')}"></a>
-    <figcaption>${who}<div class="t">${esc(sale.title || '')}</div><div class="p">${esc([sale.price, sale.type].filter(Boolean).join(' · '))}</div></figcaption>`;
+    <figcaption>${who}<div class="t">${esc(sale.title || '')}</div><div class="p">${esc([sale.price && 'Sold for ' + sale.price, sale.type].filter(Boolean).join(' · '))}</div></figcaption>`;
   return fig;
 }
 function renderSales(){
@@ -744,8 +752,8 @@ function renderSales(){
   $('salesSection').hidden = !days.length;
   if (!days.length) return;
   const latest = days[0], isToday = latest.date === todayKey();
-  $('salesKicker').textContent = 'Daily selection · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('salesSection').querySelector('h2').innerHTML = isToday ? 'Sold <em class="s">today</em>' : 'Latest <em class="s">sales</em>';
+  $('salesKicker').textContent = 'Data from the digital market · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('salesSection').querySelector('h2').innerHTML = isToday ? 'Sold by artists <em class="s">today</em>' : 'Sold by <em class="s">artists</em>';
   const row = $('salesToday'); row.innerHTML = '';
   latest.sales.forEach(s => row.appendChild(saleFigure(s, true)));
   renderPosts(days);
