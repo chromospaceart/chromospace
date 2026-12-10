@@ -55,15 +55,19 @@ if (physical) {
 }
 for (const name of ['nfts.json', 'featured.json', 'artists.json', 'exclude.json']) await read(name, name === 'nfts.json');
 
-// Copies of live works: the file is there and is the one that was checked.
+// Copies of live works: every file is there and is the one that was checked.
 const live = await read('live.json', false);
 if (live) {
   const { createHash } = await import('node:crypto');
   const { readFile } = await import('node:fs/promises');
+  const sums = live.checksums || {};
+  for (const [file, want] of Object.entries(sums)) {
+    if (!(await exists(file))) { errors.push(`live.json: file not found (${file})`); continue; }
+    const sum = createHash('sha256').update(await readFile(new URL('../' + file, import.meta.url))).digest('hex');
+    if (sum !== want) errors.push(`live.json: ${file} does not match its checksum`);
+  }
   for (const [key, v] of Object.entries(live.items || {})) {
-    if (!v.file || !(await exists(v.file))) { errors.push(`live.json ${key}: file not found (${v.file})`); continue; }
-    const sum = createHash('sha256').update(await readFile(new URL('../' + v.file, import.meta.url))).digest('hex');
-    if (v.sha256 && sum !== v.sha256) errors.push(`live.json ${key}: ${v.file} does not match its checksum`);
+    if (!v.file || !sums[v.file]) errors.push(`live.json ${key}: ${v.file} is not in checksums`);
   }
   notes.push(`live works with a copy: ${Object.keys(live.items || {}).length}`);
 }

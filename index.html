@@ -978,7 +978,13 @@ function renderCollection(){ renderHero(); renderStats(); renderFilters(); rende
 // and uses the first that answers with a web page.
 let LIVE = {};
 const IPFS_GATEWAYS = ['https://ipfs.io/ipfs/', 'https://dweb.link/ipfs/', 'https://w3s.link/ipfs/', 'https://4everland.io/ipfs/'];
-const liveCopy = it => (it.key && LIVE[it.key.toLowerCase()] && LIVE[it.key.toLowerCase()].file) || '';
+// The copy's page, with the token's own parameters (what follows '?' in its animation address).
+function liveCopy(it){
+  const c = it.key && LIVE[it.key.toLowerCase()];
+  if (!c || !c.file) return '';
+  const q = String(it.animation || '').indexOf('?');
+  return c.file + (q >= 0 ? it.animation.slice(q) : '');
+}
 const MEDIA_EXT = /\.(mp4|webm|mov|m4v|gif|png|jpe?g|webp|avif|svg|mp3|wav|glb|gltf)$/i;
 function ipfsPath(u){
   if (u.startsWith('ipfs://')) return u.slice(7).replace(/^ipfs\//, '');
@@ -1022,10 +1028,11 @@ function runLive(url, it){
   const remote = /^https?:/.test(url);
   f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock' + (remote ? ' allow-same-origin' : ''));
   f.referrerPolicy = 'no-referrer';
-  f.allow = 'fullscreen';
+  f.allow = 'fullscreen; autoplay';
   const img = $('mImg');
   if (img.naturalWidth && img.naturalHeight) f.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
-  if (remote) f.src = url;
+  // A copy that is one file with no parameters is written into the frame; the others need their address.
+  if (remote || url.includes('?') || url.split('/').length > 2) f.src = url;
   else fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(html => { f.srcdoc = html; }).catch(() => { if (f.isConnected) stopLive(); });
   img.hidden = true;
   $('mStage').classList.add('live');

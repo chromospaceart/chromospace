@@ -1,10 +1,53 @@
 {
-  "_readme": "Works that are code running in the browser (generative, interactive), with a copy of their page kept in live/ so the site can run them without depending on an IPFS gateway. Key = contract:tokenId. Only for a page that is one self-contained file. 'source' is where the page lives; 'sha256' is the checksum of the copy, taken after checking it against the IPFS hashes.",
+  "_readme": "Works that are code running in the browser (generative, interactive), with a copy of their page kept in live/ so the site can run them without depending on an IPFS or Arweave gateway. 'items': key = contract:tokenId, 'file' = the page to open, 'source' = where the page lives, 'checked' = how the copy was checked. The parameters of each token (what follows '?' in its animation address in data/nfts.json) are added by the site. 'checksums' lists every file of the copies with its sha256; scripts/check-data.mjs checks them.",
   "items": {
     "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0": {
       "file": "live/6c348a9b-0.html",
       "source": "ipfs://bafybeighzejw33el5d726yigt7vxrr5hjbi4tsco5pwhhcpomgq6wqpb5i/index.html",
-      "sha256": "abae1d5a9855743322b95fb77061b9a73ea8f2e842a8b528b7a0b14a8435f858"
+      "checked": "every block against its IPFS hash"
+    },
+    "0x635f55669bef463920c0b24dae69119f1bdd7728:364": {
+      "file": "live/635f5566/index.html",
+      "source": "ipfs://QmQFnGe98N7hTqb5xU5ZyPnYpCdw7zi2H3c3kmRKfuiiUm/",
+      "checked": "every block against its IPFS hash"
+    },
+    "0x635f55669bef463920c0b24dae69119f1bdd7728:363": {
+      "file": "live/635f5566/index.html",
+      "source": "ipfs://QmQFnGe98N7hTqb5xU5ZyPnYpCdw7zi2H3c3kmRKfuiiUm/",
+      "checked": "every block against its IPFS hash"
+    },
+    "0x93e606f7a7a888301dce65c31f5062d4bb52f6ec:37": {
+      "file": "live/93e606f7/index.html",
+      "source": "ar://w3C32nm7VU0IM6MpOTTkIypdWTdpKhACUdTsTeiYBi4/index.html",
+      "checked": "downloaded from arweave.net; Arweave files cannot be checked by hash the way IPFS ones can"
     }
+  },
+  "checksums": {
+    "live/635f5566/IBMPlexMono-Regular-Latin1.woff2": "10d3c7fa7eaf48e78db24f317b64f008a75e00f63a68bb3c2afc6ef51e58674f",
+    "live/635f5566/art.js": "180499dc929f5b00a537273e1930a3007654f8afb6a52013a151d94c185597cf",
+    "live/635f5566/audio.js": "305e08cbaa011676a335b8decd0d121bf7f907ec4f560fe98591e0a13674f630",
+    "live/635f5566/cam.js": "b68d0635a6fc81ec519b396596e414b6ab55c24943532e437fffc5fa5013ab4a",
+    "live/635f5566/favicon.png": "3d84bdfc7b663ef1960e00fdb9b3be44738ea285ee5a02808a9dde9fbada1946",
+    "live/635f5566/icon.png": "5ab4cf2979de5d4a41792dcd2bf2020913e950f9a810490d58fd26b919f57da5",
+    "live/635f5566/index.html": "fc7b928930a69358116c4f221cffb15fe62a1bfea5c0356211109df8a2f7cc3f",
+    "live/635f5566/random.js": "ff0af4d44df9a723e92ea504d88c13cd1e212d65d64223c5229a19e271c7c87d",
+    "live/635f5566/sounds/1.mp3": "25c436512a23f4603af982abd18d4e530688e570b3ed87aec9d7bef62ff2085f",
+    "live/635f5566/sounds/10.mp3": "5fbd8a7921919623c3b78af22b3679b7d2ab3cb0f91b1d0d1dd6fbc61bb88611",
+    "live/635f5566/sounds/2.mp3": "7c5791f3296fca80083606bb227b19e1e1d200eeae4969930d5ca2e73c9d5600",
+    "live/635f5566/sounds/3.mp3": "0e8958e8178d8b45a32cee1b73705b9ae905c681d3143b61d06a1f8384d55311",
+    "live/635f5566/sounds/4.mp3": "1f43cf454c27f57196fac772c5c95ad8c7f3ba0ad1664bc3db59d5002e2998de",
+    "live/635f5566/sounds/5.mp3": "461b0ff2e6fe555e1c681c982bd873ce9bb88eda48c85c584015ee7b0efe1065",
+    "live/635f5566/sounds/6.mp3": "7210f44659acce9f8a55dca59fde9bf9a186117b949eb9ab9627e05ec3abc0e8",
+    "live/635f5566/sounds/7.mp3": "3951c036961b9451ade007e0af7815d21f5537b6b8e4bbac29c119f7e4313735",
+    "live/635f5566/sounds/8.mp3": "5809beea65287ab459c9d21ae977a0efc81b257ac85dd00d74a50e3a14b4983b",
+    "live/635f5566/sounds/9.mp3": "2bf6a83b08b3398fb74d0fa54c9dbe70250385e357ef7b8291748a8df0cb7736",
+    "live/635f5566/time.js": "03d4345214d783357913163af7bcb7a9d766753475c21c0b2557e1ece50ba983",
+    "live/635f5566/util.js": "ec692cb046cc9fd97f8499bdb170f474c161e87913b846dcc05e729eae56e22c",
+    "live/6c348a9b-0.html": "abae1d5a9855743322b95fb77061b9a73ea8f2e842a8b528b7a0b14a8435f858",
+    "live/93e606f7/IBMPlexMono-Regular.woff2": "82ad22f54ceb637b5ea659f6be0c66d60ce7769d344dd653830b19a6171e61fd",
+    "live/93e606f7/art.js": "8ff722c748a27d4f63e5ba5460e3cffed62fbd2cdb8c90e6cc74586c0ace8aad",
+    "live/93e606f7/hl-gen.js": "8d45a7be93414747bf650e5b314b7fdad7ad2e44acde7be8ae0198873c69b9fa",
+    "live/93e606f7/index.html": "42ea78a7c359d091164fd30522059a6898fd4673064801b27a089077ab2e25fd",
+    "live/93e606f7/inventoryNumbers.json": "b1b61d0b7b9ff4e3e1b41d37779e9c6e0cda4ded43f5f6e78f80f44d88875f8c"
   }
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Symphony for n Metronomes</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Metronomes">
+		<link rel="apple-touch-icon" href="icon.png">
+		<link rel="icon" type="image/png" href="favicon.png">
+	<style>
+	* {margin: 0}
+	body {background:#000}
+	canvas {margin: auto;position: absolute;inset: 0;background: transparent;display:none}
+	canvas.visible {display: block}
+	#menu {position: absolute; background: transparent; z-index: 50; font-size: 1vh; margin: 0; padding: 0;display: inline-flex;}
+	#menu ul {width: 50%; margin: 0; padding: 0; display: none; cursor: pointer;position: absolute; bottom: 42%; left: 50%}
+	#menu ul:first-of-type {left:0}
+	#menu:hover ul {display: block}
+	#menu ul div {height: 1.1vh}
+	#menu ul li {margin: 0; padding: 0; list-style-type: none; height: 1.3vh}
+
+	
+	
+	div#rec {
+      z-index: 1000000;
+      font-family: "Helvetica", "Arial", sans-serif;
+      position: absolute;
+      top:  .3em;
+      left:  .3em;
+      display: block;
+      height: 3em;
+      width: auto;
+      line-height: 16px;
+      text-align: center;
+      vertical-align: middle;
+      text-transform: uppercase;
+      font-size: 7px;
+      padding: .6em;
+      display: none;
+
+    }
+    div#rec.recording {
+      display: block;
+    }
+    div#rec p {
+    	letter-spacing: .1em;
+    	width: auto;
+      margin: 0;
+      padding: 0;
+      color: #000;
+      background: #fff;
+      border-radius: 2px;
+      padding-left: 2em;
+      padding-right: .5em;
+    }
+    div#rec span {
+      position: absolute;
+      background: red;
+      display: block;
+      margin: 4px;
+      width:  1em;
+      height: 1em; 
+      border-radius: 100%;
+      animation: pulse-animation 2s infinite;
+      box-shadow: 0 0 20px #fff;
+    }
+    @keyframes pulse-animation {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+
+    }
+	
+	</style>
+  </head>
+  <body>
+	<div id="menu">
+		<ul>
+			<li data-event="0"></li>
+			<li data-event="+"></li>
+			<div></div>
+			<li data-event=" "></li>
+			<li data-event="Enter"></li>
+			<li data-event="Enter"></li>
+		</ul>
+		<ul>
+			<li data-event="s"></li>
+			<li data-event="v"></li>
+			<li data-event="p"></li>
+			<div></div>
+			<li data-event="r"></li>
+			<li data-event="m"></li>
+			<div></div>
+			<li data-event="c"></li>
+			<li data-event="a"></li>
+			<li data-event="h"></li>
+		</ul>
+	</div>
+	<div id="rec"><span></span><p id="rectext">Rec</p></div>
+	<script src="art.js" type="module"></script>
+  </body>
+ </html>
