@@ -981,9 +981,9 @@
    "animation": "bf12c175-21-animation.mp4",
    "animationBytes": 158903647,
    "animationSource": "https://raw2.seadn.io/ethereum/0xbf12c1757e77ab85fb61afdc86ff45a3e0c0b718/540b17260b6fe4b517facf0cf77825bd.mp4",
-   "image": "bf12c175-21-image.avif",
-   "imageBytes": 80780,
-   "imageSource": "https://i2c.seadn.io/ethereum/0xbf12c1757e77ab85fb61afdc86ff45a3e0c0b718/eae9eb5c07a306ef74968697dd095d63.png?w=4000"
+   "image": "bf12c175-21-image.png",
+   "imageBytes": 1515131,
+   "imageSource": "https://arweave.net/FWRI1_cLvxSOpz5Q2iIuIZdzRFSMAGCVXN3pigsrOxc"
   },
   "0xcbd97863893b078232afc165934d521e4cfae70a:5": {
    "title": "UnderAqua Mint Pass #5/207",
@@ -1266,15 +1266,15 @@
   },
   "0x8fa65650d53ee50a58bf2bc61410e9d3a95183db:13": {
    "title": "Someone tell me, wtf is drank",
-   "image": "8fa65650-13-image.avif",
-   "imageBytes": 741474,
-   "imageSource": "https://i2c.seadn.io/ethereum/0x8fa65650d53ee50a58bf2bc61410e9d3a95183db/b35cf7a20548630431a3161ca07e7825.jpeg?w=4000"
+   "image": "8fa65650-13-image.jpg",
+   "imageBytes": 4147727,
+   "imageSource": "https://arweave.net/eFs3et4tVTfzauwFbPqFINLrSfdZzIIgHtx10swlZMQ"
   },
   "0x8fa65650d53ee50a58bf2bc61410e9d3a95183db:4": {
    "title": "Season 7, Episode 6",
-   "image": "8fa65650-4-image.avif",
-   "imageBytes": 284940,
-   "imageSource": "https://i2c.seadn.io/ethereum/0x8fa65650d53ee50a58bf2bc61410e9d3a95183db/4c3beb220c0c197308bffd8510dacec8.jpeg?w=4000"
+   "image": "8fa65650-4-image.jpg",
+   "imageBytes": 1828472,
+   "imageSource": "https://arweave.net/I_hUTmRDYLMNeN1Zxc90jlkV1NUfj1xg9CzDyqY5vfw"
   },
   "0x93e606f7a7a888301dce65c31f5062d4bb52f6ec:37": {
    "title": "#37",
@@ -1596,9 +1596,9 @@
   },
   "0xba3c1de1960f3e89b71690e9852a20eb93f5e31d:37": {
    "title": "Golden Ratio",
-   "image": "ba3c1de1-37-image.avif",
-   "imageBytes": 46156,
-   "imageSource": "https://i2c.seadn.io/ethereum/0xba3c1de1960f3e89b71690e9852a20eb93f5e31d/bca12c2cb9aacf3c7cfe95ff6115ac82.png?w=4000"
+   "image": "ba3c1de1-37-image.png",
+   "imageBytes": 181183,
+   "imageSource": "https://arweave.net/Qb6ccwyvwQMHguI3NCAG0wvheSRfNvUig8wdhv5-hdA"
   },
   "0xba77a87fc759a497d3b78627c227df91a416a57c:7": {
    "title": "SOCIETY",
@@ -1658,5 +1658,5 @@
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-10T19:20:54.056Z"
+ "updated": "2026-12-10T19:56:04.752Z"
 }
