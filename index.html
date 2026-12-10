@@ -591,10 +591,11 @@ function setImg(img, item, opts){
   img.alt = item.title + (item.artist ? ', ' + item.artist : '');
   img.decoding = 'async';
   if (!opts.eager) img.loading = 'lazy';
-  // The sheet shows the thumbnail at once and swaps in the large image when it has arrived:
-  // a large image can take seconds the first time it is asked for.
-  const swap = opts.large && item.thumb && item.image && item.image !== item.thumb;
-  const sources = (opts.large && !swap ? [item.image, item.thumb] : [item.thumb, item.image]).filter(Boolean);
+  // The sheet shows the thumbnail at once and swaps in the large image when it has arrived. The large
+  // image is the site's own copy (views/); the work's remote address is the fallback and can be slow.
+  const bigs = [item.view, item.image].filter(Boolean);
+  const swap = opts.large && item.thumb && bigs.some(b => b !== item.thumb);
+  const sources = (opts.large && !swap ? [...bigs, item.thumb] : [item.thumb, ...bigs]).filter(Boolean);
   let k = 0;
   img.onerror = () => { k++; if (k < sources.length) img.src = sources[k]; else { img.onerror = null; img.src = placeholderTile(item); } };
   img.src = sources.length ? sources[0] : placeholderTile(item);
@@ -602,10 +603,11 @@ function setImg(img, item, opts){
   const busy = (on, text) => { if (opts.busy && img._for === item.id) opts.busy(on, text); };
   if (swap){
     const big = new Image();
+    let b = 0;
     busy(true, 'Loading full image…');
     big.onload = () => { if (img._for === item.id && big.naturalWidth) { img.onerror = null; img.src = big.src; } busy(false); };
-    big.onerror = () => busy(false);
-    big.src = item.image;
+    big.onerror = () => { b++; if (b < bigs.length) big.src = bigs[b]; else busy(false); };
+    big.src = bigs[0];
   } else if (opts.busy && sources.length){
     busy(true, 'Loading…');
     img.addEventListener('load', () => busy(false), { once: true });

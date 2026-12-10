@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "chromospace-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nfts.json data/archive.json data/artists-report.json thumbs 2>/dev/null || git add data thumbs
+          git add data/nfts.json data/archive.json data/artists-report.json thumbs views 2>/dev/null || git add data thumbs views
           if git diff --cached --quiet; then
             echo "Nothing new today."
           else

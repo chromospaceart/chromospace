@@ -13,7 +13,7 @@ The site is in **English**. Talk to the owner in **Italian**.
 | `sales/<date>/NN.webp`, `sales/<date>/post.webp` | Images of the daily sales, and the day's post (the sheet with the four works) | `scripts/add-daily.mjs` |
 | `data/market.json` | Weekly totals behind the home page chart (totals only, nothing per artist) | `scripts/add-week.mjs` |
 | `data/physical.json`, `photos/` | Physical works of the collection | by hand |
-| `data/nfts.json`, `thumbs/`, `data/archive.json`, `data/artists-report.json` | NFTs read from the wallet | the nightly GitHub Action. **Never edit.** |
+| `data/nfts.json`, `thumbs/`, `views/`, `data/archive.json`, `data/artists-report.json` | NFTs read from the wallet: data, thumbnails (640 px) and large views (1600 px) | the nightly GitHub Action. **Never edit.** |
 | `data/artists.json`, `data/exclude.json`, `data/featured.json` | Artist names, hidden NFTs, piece of the day | by hand |
 | `data/live.json`, `live/` | Copies of the page of works that are live code (generative, interactive) | by hand |
 | `inbox/` | New material dropped by the owner | the owner |
@@ -72,5 +72,6 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
   - The copy runs in a sandboxed frame with scripts only and no origin: do not loosen that. A browser refuses such a frame on `localhost`, so try a copy that has parameters or several files by opening its page directly, and its sheet on the published site.
 - A work is always shown whole, in its own proportions (`object-fit: contain` on the grey panel), in the cards, in the piece of the day and in the sheet. Never crop a work to fill a tile.
 - OpenSea's image CDN (`i2c.seadn.io`) returns a 500 px square crop when a link has no `?w=`. `scripts/update-nfts.mjs` always asks it for a width, and takes the originals for the archive from the token's own metadata (IPFS, Arweave, the artist's host), with OpenSea's copy only as a last resort.
+- The large image of a work comes from the site's own `views/` (made every night), not from OpenSea: its image server takes 2 to 9 seconds the first time a size is asked for. The work's remote address is only the fallback, and the address of a moving image (GIF), which has no view.
 - The sheet shows the thumbnail at once and a "Loading…" strip at the foot of the picture while the large image arrives or a live work starts. Keep it: without it a slow work looks broken.
 - Check any change at 390 px wide before pushing.

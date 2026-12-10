@@ -5,7 +5,8 @@
 // 2. With an OPENSEA_API_KEY secret, asks OpenSea for each token's current image (dynamic NFTs such as
 //    LAYERS change over time, and some original hosts are gone) and for collection creators.
 // 3. Names the artist from data/artists.json, then the token metadata, then the collection name.
-// 4. Makes a small .webp thumbnail per token in thumbs/ (first frame for videos).
+// 4. Makes a small .webp thumbnail per token in thumbs/ (first frame for videos) and a large one in views/,
+//    so the site shows a work from its own files and does not wait for OpenSea's image server.
 // 5. Keeps a full-resolution copy of every image and video as assets of the GitHub release "archive"
 //    (listed in data/archive.json), so the originals survive even if their hosts close.
 // 6. Writes data/artists-report.json: what OpenSea says about who made each collection, for checking.
@@ -32,10 +33,12 @@ const ARCHIVE_ON = process.env.GITHUB_ACTIONS === 'true' && !!process.env.GH_TOK
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DATA = path.join(ROOT, 'data');
 const THUMBS = path.join(ROOT, 'thumbs');
+const VIEWS = path.join(ROOT, 'views');   // the large image shown in a work's sheet
 const MAX_PAGES = 60;
 const MAX_NEW_THUMBS = 400;
 const PARALLEL = 6;
 const THUMB_WIDTH = 640;
+const VIEW_SIZE = 1600;
 const ARCHIVE_MINUTES = 45;          // time budget per run; the rest continues the next night
 const ARCHIVE_MAX_BYTES = 1.5e9;     // GitHub release assets must stay under 2 GB
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 chromospace-bot';
@@ -111,7 +114,7 @@ function publicUrl(u) {
 // image it holds). So every link to it carries a width. Its copy is a re-encoded one, not the original.
 const isSeaCdn = u => typeof u === 'string' && /^https?:\/\/i2c\.seadn\.io\//.test(u);
 const seaSized = (u, w) => isSeaCdn(u) ? u.split('?')[0] + '?w=' + w : (u || '');
-const SEA_THUMB = 1000, SEA_VIEW = 1600, SEA_MAX = 4000;
+const SEA_VIEW = 1600, SEA_MAX = 4000;   // asking for 1600 returns the 2000 px version
 
 /* ---------- Artists ---------- */
 function artistFor(md, collection, contract, key, map) {
@@ -141,11 +144,11 @@ async function download(url) {
   if (buf.length > 150 * 1024 * 1024) throw new Error('file too large for a thumbnail');
   return { buf, type };
 }
-async function toWebp(input, file) {
+async function toWebp(input, file, width = THUMB_WIDTH, height = Math.round(THUMB_WIDTH * 1.25), quality = 80) {
   await sharp(input, { animated: false, limitInputPixels: 4e8 })
     .rotate()
-    .resize({ width: THUMB_WIDTH, height: Math.round(THUMB_WIDTH * 1.25), fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 80 })
+    .resize({ width, height, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality })
     .toFile(file);
 }
 async function videoFrame(buf) {
@@ -159,23 +162,34 @@ async function videoFrame(buf) {
   } finally { await fs.rm(dir, { recursive: true, force: true }); }
 }
 const thumbFailures = [];
-async function makeThumb(sources, file, label) {
+// Makes the thumbnail and, from the same download, the large view. Returns { url, view }: view is 'made',
+// 'animated' (a moving image keeps its own address: a still would freeze it) or '' (could not be made).
+async function makeThumb(sources, file, label, viewFile) {
   const reasons = [];
   for (const src of sources) {
     for (const url of candidates(src)) {
       try {
         const { buf, type } = await download(url);
-        try { await toWebp(buf, file); }
+        let img = buf, video = false;
+        try { await toWebp(img, file); }
         catch (e) {
-          if (/video|octet-stream|mp4|quicktime|webm/.test(type) || !type) await toWebp(await videoFrame(buf), file);
+          if (/video|octet-stream|mp4|quicktime|webm/.test(type) || !type) { img = await videoFrame(buf); video = true; await toWebp(img, file); }
           else throw e;
         }
-        return url;
+        let view = '';
+        if (viewFile) {
+          try {
+            const meta = await sharp(img, { limitInputPixels: 4e8 }).metadata();
+            if (!video && ((meta.pages || 1) > 1 || /image\/gif/.test(type) || /\.gif($|\?)/i.test(url))) view = 'animated';
+            else { await toWebp(img, viewFile, VIEW_SIZE, VIEW_SIZE, 82); view = 'made'; }
+          } catch { view = ''; }
+        }
+        return { url, view };
       } catch (e) { reasons.push(`${url.slice(0, 70)} → ${e.message}`); }
     }
   }
   thumbFailures.push(`${label}: ${reasons.slice(0, 3).join(' | ') || 'no image url'}`);
-  return '';
+  return null;
 }
 async function pool(tasks, n) {
   let i = 0;
@@ -316,6 +330,7 @@ async function main() {
   } catch (e) { console.warn('  Could not read transfers, keeping previous dates:', e.message); }
 
   await fs.mkdir(THUMBS, { recursive: true });
+  await fs.mkdir(VIEWS, { recursive: true });
   const usedIds = new Set(previous.items.map(i => i.id));
   let next = Math.max(0, ...[...usedIds].map(id => Number(String(id).replace(/\D/g, '')) || 0)) + 1;
   const items = [], thumbJobs = [], sourcesByKey = {};
@@ -338,7 +353,7 @@ async function main() {
       n.image_url, md.image, md.image_url,
       md.image_data && `data:image/svg+xml;utf8,${encodeURIComponent(md.image_data)}`
     ];
-    const thumbSources = [...new Set([seaSized(osn.display, SEA_THUMB), ...metaImages, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x))];
+    const thumbSources = [...new Set([seaSized(osn.display, SEA_VIEW), ...metaImages, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x))];
     sourcesByKey[key] = {
       // The original: the file named by the token's own metadata, then what OpenSea says the original is.
       // OpenSea's re-encoded copy comes last, at its largest size, for works whose original host is gone.
@@ -372,15 +387,26 @@ async function main() {
     try { await fs.access(thumbFile); exists = true; } catch {}
     // Remake the thumbnail when a better source (OpenSea's current image) is available.
     const preferred = thumbSources[0] || '';
-    if (exists && prev && prev.thumbSource && (prev.thumbSource === preferred || !osn.display)) {
+    const viewFile = path.join(VIEWS, thumbName);
+    let viewExists = false;
+    try { await fs.access(viewFile); viewExists = true; } catch {}
+    if (viewExists) item.view = `views/${thumbName}`;
+    else if (prev && prev.noView) item.noView = prev.noView;
+    const thumbCurrent = exists && prev && prev.thumbSource && (prev.thumbSource === preferred || !osn.display);
+    if (thumbCurrent && (viewExists || item.noView)) {
       item.thumb = `thumbs/${thumbName}`; item.thumbSource = prev.thumbSource;
     } else if (thumbSources.length) {
       if (exists) { item.thumb = `thumbs/${thumbName}`; item.thumbSource = (prev && prev.thumbSource) || ''; }
       thumbJobs.push(async () => {
-        const tmp = thumbFile + '.tmp.webp';
-        const used = await makeThumb(thumbSources, tmp, item.title);
-        if (used) { await fs.rename(tmp, thumbFile); item.thumb = `thumbs/${thumbName}`; item.thumbSource = used; }
-        else await fs.rm(tmp, { force: true });
+        const tmp = thumbFile + '.tmp.webp', viewTmp = viewFile + '.tmp.webp';
+        const made = await makeThumb(thumbSources, tmp, item.title, viewTmp);
+        if (!made) { await fs.rm(tmp, { force: true }); await fs.rm(viewTmp, { force: true }); return; }
+        await fs.rename(tmp, thumbFile); item.thumb = `thumbs/${thumbName}`; item.thumbSource = made.url;
+        if (made.view === 'made') { await fs.rename(viewTmp, viewFile); item.view = `views/${thumbName}`; delete item.noView; }
+        else {
+          await fs.rm(viewTmp, { force: true });
+          if (made.view === 'animated') { await fs.rm(viewFile, { force: true }); delete item.view; item.noView = 'animated'; }
+        }
       });
     }
   }
@@ -393,6 +419,10 @@ async function main() {
   const keep = new Set(items.map(i => i.thumb).filter(Boolean).map(t => path.basename(t)));
   for (const f of await fs.readdir(THUMBS)) {
     if (f.endsWith('.webp') && !keep.has(f)) await fs.unlink(path.join(THUMBS, f));
+  }
+  const keepViews = new Set(items.map(i => i.view).filter(Boolean).map(t => path.basename(t)));
+  for (const f of await fs.readdir(VIEWS)) {
+    if (f.endsWith('.webp') && !keepViews.has(f)) await fs.unlink(path.join(VIEWS, f));
   }
 
   const save = async () => {
@@ -408,7 +438,7 @@ async function main() {
     await fs.writeFile(path.join(DATA, 'archive.json'), JSON.stringify(archive, null, 1) + '\n');
   };
   await save();
-  console.log(`Saved ${items.length} NFTs, ${items.filter(i => i.thumb).length} with a thumbnail.`);
+  console.log(`Saved ${items.length} NFTs, ${items.filter(i => i.thumb).length} with a thumbnail, ${items.filter(i => i.view).length} with a large view.`);
   if (thumbFailures.length) {
     console.log(`\n${thumbFailures.length} thumbnails could not be made:`);
     thumbFailures.slice(0, 60).forEach(f => console.log('  - ' + f));
