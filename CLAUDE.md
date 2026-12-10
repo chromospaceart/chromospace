@@ -58,6 +58,7 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
 
 - Type: Bricolage Grotesque (display and text), Instrument Serif italic (one accent word per heading, class `s`), JetBrains Mono (labels and figures).
 - The only colours are the data, gold `--c-primary` for primary sales and blue `--c-secondary` for secondary sales, and the artworks themselves. Text is never set in a data colour.
+- The `artists` figure of a week counts the artists with sales data that week. The owner follows many more: label it "Artists with sales", never "Artists followed".
 - The weekly chart is a line with one point per week (2 px line, points of 4 px radius with a white ring). It shows one series at a time (Total, Primary, Secondary), one direct label on the latest week, a tooltip per week and a table view. Never give it two y-axes.
 - Under the latest day, "Every day" shows the post of each day side by side, newest first; one opens in the viewer. The four works of a day are shown one by one only for the latest day.
 - Check any change at 390 px wide before pushing.

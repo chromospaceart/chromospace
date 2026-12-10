@@ -9,6 +9,7 @@
 //   secondary...                            secondary sales in USD
 //   sales | count | n_sales                 number of sales (optional)
 // --primary, --secondary, --sales, --artists and --chains "Ethereum,Tezos" override or complete the file.
+// "artists" is the number of artists with sales data that week (the rows of the file), not all the artists followed.
 // Result: the week in data/market.json, totals only. The per-artist rows are read to add them up and are
 // never written anywhere: they stay in the owner's file, outside the repository.
 // Running it again for the same start date replaces that week.

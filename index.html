@@ -649,13 +649,13 @@ function renderMarket(){
   if (!weeks.length) return;
   const last = weeks[weeks.length - 1], prev = weeks[weeks.length - 2];
   $('marketKicker').textContent = 'Weekly report · ' + weekRange(last);
-  $('marketSub').textContent = `Primary and secondary sales of the ${last.artists ? num(last.artists) + ' ' : ''}digital artists I follow, in US dollars.`;
+  $('marketSub').textContent = 'Primary and secondary sales of the digital artists I follow, in US dollars.';
   const tiles = [
     ['Total', usd(last.total), change(last.total, prev && prev.total), '', 'lead'],
     ['Primary sales', usd(last.primary), change(last.primary, prev && prev.primary), 'var(--c-primary)'],
     ['Secondary sales', usd(last.secondary), change(last.secondary, prev && prev.secondary), 'var(--c-secondary)'],
     last.sales != null ? ['Sales', num(last.sales), change(last.sales, prev && prev.sales)] : null,
-    last.artists != null ? ['Artists followed', num(last.artists), ''] : null
+    last.artists != null ? ['Artists with sales', num(last.artists), ''] : null
   ].filter(Boolean);
   $('tiles').innerHTML = tiles.map(([l, n, d, sw, cls]) => `<div class="tile ${cls || ''}"><div class="l">${sw ? `<i style="--sw:${sw}"></i>` : ''}${l}</div><div class="n">${n}</div>${d ? `<div class="d">${d}</div>` : ''}</div>`).join('');
   $('metricSeg').innerHTML = Object.entries(METRICS).map(([k, m]) => `<button type="button" data-k="${k}" aria-pressed="${k === metric}">${k === 'total' ? '' : `<i style="--sw:${m.color}"></i>`}${m.label}</button>`).join('');
@@ -666,7 +666,7 @@ function renderMarket(){
   if (weeks.length < MIN_SLOTS) notes.push(`Tracking began with the week of ${fmtDay(weeks[0].start, {day:'numeric',month:'long',year:'numeric'})}. One point is added every week.`);
   if (MARKET.sources) notes.push('Sources: ' + MARKET.sources);
   $('chartNote').textContent = notes.join(' ');
-  $('marketTable').innerHTML = '<thead><tr><th>Week</th><th>Primary</th><th>Secondary</th><th>Total</th><th>Sales</th><th>Artists</th></tr></thead><tbody>' +
+  $('marketTable').innerHTML = '<thead><tr><th>Week</th><th>Primary</th><th>Secondary</th><th>Total</th><th>Sales</th><th>Artists with sales</th></tr></thead><tbody>' +
     weeks.slice().reverse().map(w => `<tr><td>${esc(weekRange(w))}</td><td>${usd(w.primary)}</td><td>${usd(w.secondary)}</td><td>${usd(w.total)}</td><td>${w.sales != null ? num(w.sales) : ''}</td><td>${w.artists != null ? num(w.artists) : ''}</td></tr>`).join('') + '</tbody>';
 }
 function fillInfo(){
