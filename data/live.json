@@ -1,0 +1,10 @@
+{
+  "_readme": "Works that are code running in the browser (generative, interactive), with a copy of their page kept in live/ so the site can run them without depending on an IPFS gateway. Key = contract:tokenId. Only for a page that is one self-contained file. 'source' is where the page lives; 'sha256' is the checksum of the copy, taken after checking it against the IPFS hashes.",
+  "items": {
+    "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0": {
+      "file": "live/6c348a9b-0.html",
+      "source": "ipfs://bafybeighzejw33el5d726yigt7vxrr5hjbi4tsco5pwhhcpomgq6wqpb5i/index.html",
+      "sha256": "abae1d5a9855743322b95fb77061b9a73ea8f2e842a8b528b7a0b14a8435f858"
+    }
+  }
+}

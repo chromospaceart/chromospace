@@ -55,6 +55,19 @@ if (physical) {
 }
 for (const name of ['nfts.json', 'featured.json', 'artists.json', 'exclude.json']) await read(name, name === 'nfts.json');
 
+// Copies of live works: the file is there and is the one that was checked.
+const live = await read('live.json', false);
+if (live) {
+  const { createHash } = await import('node:crypto');
+  const { readFile } = await import('node:fs/promises');
+  for (const [key, v] of Object.entries(live.items || {})) {
+    if (!v.file || !(await exists(v.file))) { errors.push(`live.json ${key}: file not found (${v.file})`); continue; }
+    const sum = createHash('sha256').update(await readFile(new URL('../' + v.file, import.meta.url))).digest('hex');
+    if (v.sha256 && sum !== v.sha256) errors.push(`live.json ${key}: ${v.file} does not match its checksum`);
+  }
+  notes.push(`live works with a copy: ${Object.keys(live.items || {}).length}`);
+}
+
 notes.forEach(n => console.log(n));
 if (errors.length) { console.error(`\n${errors.length} problem(s):`); errors.forEach(e => console.error('  - ' + e)); process.exit(1); }
 console.log('Data OK');

@@ -235,6 +235,10 @@ dl.facts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
 .sheet{background:var(--bg);border:1px solid var(--ink);max-width:1040px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
 .sheet .art{padding:24px;background:var(--panel)}
 .sheet .art img{width:100%;aspect-ratio:4/5;object-fit:contain}
+.stage.live{aspect-ratio:4/5;display:grid;place-items:center}
+.stage iframe{display:block;width:100%;max-height:100%;aspect-ratio:1;border:0;background:var(--bg)}
+.live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.live-bar p{margin:0;font-size:13px;flex:1 1 100%}
 .sheet .info{padding:28px 28px 32px}
 .sheet h3{font-size:32px;letter-spacing:-.035em;line-height:1.05;margin:12px 0 8px;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:14px}
@@ -516,7 +520,9 @@ footer .links a{text-underline-offset:3px}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <button class="close" id="mClose" type="button" aria-label="Close">×</button>
-    <div class="art"><img id="mImg" alt=""><p class="caption muted" id="mCaption" hidden></p><div class="gallery" id="mGallery" hidden></div></div>
+    <div class="art"><div class="stage" id="mStage"><img id="mImg" alt=""></div>
+      <div class="live-bar" id="mLiveBar" hidden><button class="btn primary" id="mLive" type="button">Run live</button><a class="btn" id="mLiveOpen" href="#" target="_blank" rel="noopener">Open in a new tab</a><p class="muted">This work is code that runs live in your browser. The picture is a still.</p></div>
+      <p class="caption muted" id="mCaption" hidden></p><div class="gallery" id="mGallery" hidden></div></div>
     <div class="info">
       <span class="chip" id="mCat"></span>
       <h3 id="mTitle"></h3>
@@ -966,10 +972,80 @@ function renderGrid(){
 }
 function renderCollection(){ renderHero(); renderStats(); renderFilters(); renderGrid(); }
 
+/* ---------- Live works: code that runs in the browser (generative, interactive) ---------- */
+// A copy of the page kept in live/ (listed in data/live.json) comes first. Otherwise the page is on IPFS
+// or Arweave: gateways come and go and some are blocked on some networks, so the sheet asks all of them
+// and uses the first that answers with a web page.
+let LIVE = {};
+const IPFS_GATEWAYS = ['https://ipfs.io/ipfs/', 'https://dweb.link/ipfs/', 'https://w3s.link/ipfs/', 'https://4everland.io/ipfs/'];
+const liveCopy = it => (it.key && LIVE[it.key.toLowerCase()] && LIVE[it.key.toLowerCase()].file) || '';
+const MEDIA_EXT = /\.(mp4|webm|mov|m4v|gif|png|jpe?g|webp|avif|svg|mp3|wav|glb|gltf)$/i;
+function ipfsPath(u){
+  if (u.startsWith('ipfs://')) return u.slice(7).replace(/^ipfs\//, '');
+  const m = u.match(/^https?:\/\/[^/]+\/ipfs\/(.+)$/);
+  if (m) return m[1];
+  const sub = u.match(/^https?:\/\/(b[a-z2-7]{50,})\.ipfs\.[^/]+\/?(.*)$/);
+  return sub ? sub[1] + (sub[2] ? '/' + sub[2] : '') : null;
+}
+function mayBeLive(it){
+  if (liveCopy(it)) return true;
+  if (it.category !== 'nft' || !it.animation || !/^(https|ipfs):/.test(it.animation)) return false;
+  if (MEDIA_EXT.test(it.animation.split(/[?#]/)[0])) return false;
+  const saved = it.key && ARCHIVE.items && ARCHIVE.items[it.key];
+  return !(saved && saved.animation); // a saved animation is a video or an image, not a page
+}
+const liveFound = new Map();
+function findLive(it){
+  if (liveCopy(it)) return Promise.resolve(liveCopy(it));
+  if (liveFound.has(it.id)) return liveFound.get(it.id);
+  const p = ipfsPath(it.animation);
+  const found = Promise.any((p ? IPFS_GATEWAYS.map(g => g + p) : [it.animation]).map(async u => {
+    const r = await fetch(u, { method: 'HEAD', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(12000) });
+    if (!r.ok || !/text\/html/i.test(r.headers.get('content-type') || '')) throw new Error('not a page');
+    return u;
+  })).catch(() => { liveFound.delete(it.id); return null; });
+  liveFound.set(it.id, found);
+  return found;
+}
+function stopLive(){
+  const f = $('mStage').querySelector('iframe');
+  if (f) f.remove();
+  $('mStage').classList.remove('live');
+  $('mImg').hidden = false;
+  $('mLive').textContent = 'Run live';
+}
+function runLive(url, it){
+  const f = document.createElement('iframe');
+  f.title = it.title + ', running live';
+  // Scripts only: no pop-ups, no forms, no navigation of this page. A page from another site keeps
+  // its own origin; a copy served from here gets none, so it cannot touch this site.
+  const remote = /^https?:/.test(url);
+  f.setAttribute('sandbox', 'allow-scripts allow-pointer-lock' + (remote ? ' allow-same-origin' : ''));
+  f.referrerPolicy = 'no-referrer';
+  f.allow = 'fullscreen';
+  const img = $('mImg');
+  if (img.naturalWidth && img.naturalHeight) f.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+  if (remote) f.src = url;
+  else fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(html => { f.srcdoc = html; }).catch(() => { if (f.isConnected) stopLive(); });
+  img.hidden = true;
+  $('mStage').classList.add('live');
+  $('mStage').appendChild(f);
+  $('mLive').textContent = 'Show still';
+}
+
 /* ---------- Modal ---------- */
-let lastFocus = null;
+let lastFocus = null, modalItem = null;
 function openModal(it){
   lastFocus = document.activeElement;
+  modalItem = it;
+  stopLive();
+  $('mLiveBar').hidden = true;
+  if (mayBeLive(it)) findLive(it).then(url => {
+    if (!url || modalItem !== it) return;
+    $('mLiveOpen').href = url;
+    $('mLive').onclick = () => { if ($('mStage').querySelector('iframe')) stopLive(); else runLive(url, it); };
+    $('mLiveBar').hidden = false;
+  });
   setImg($('mImg'), it, { eager: true, large: true });
   $('mCat').textContent = CATS[it.category].label;
   $('mTitle').textContent = it.title;
@@ -1004,7 +1080,7 @@ function openModal(it){
   $('modal').classList.add('open');
   $('mClose').focus();
 }
-function closeModal(){ $('modal').classList.remove('open'); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); }
+function closeModal(){ stopLive(); modalItem = null; $('modal').classList.remove('open'); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); }
 
 /* ---------- Router (#home, #collection, #artists, #artist-name, #info) ---------- */
 function trackView(){
@@ -1074,8 +1150,9 @@ Promise.all([optional('data/market.json'), optional('data/sales.json')]).then(([
   route();
 });
 route(); trackView();
-Promise.all([optional('data/physical.json'), loadJSON('data/nfts.json'), optional('data/featured.json'), optional('data/artists.json'), optional('data/exclude.json'), optional('data/archive.json')])
-  .then(([physical, nfts, featured, artists, exclude, archive]) => {
+Promise.all([optional('data/physical.json'), loadJSON('data/nfts.json'), optional('data/featured.json'), optional('data/artists.json'), optional('data/exclude.json'), optional('data/archive.json'), optional('data/live.json')])
+  .then(([physical, nfts, featured, artists, exclude, archive, live]) => {
+    Object.entries((live && live.items) || {}).forEach(([k, v]) => LIVE[k.toLowerCase()] = v);
     NFT_META = nfts;
     if (archive && archive.items) ARCHIVE = archive;
     ITEMS = normalise(physical, nfts, artists, exclude);

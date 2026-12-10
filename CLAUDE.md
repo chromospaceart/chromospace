@@ -15,6 +15,7 @@ The site is in **English**. Talk to the owner in **Italian**.
 | `data/physical.json`, `photos/` | Physical works of the collection | by hand |
 | `data/nfts.json`, `thumbs/`, `data/archive.json`, `data/artists-report.json` | NFTs read from the wallet | the nightly GitHub Action. **Never edit.** |
 | `data/artists.json`, `data/exclude.json`, `data/featured.json` | Artist names, hidden NFTs, piece of the day | by hand |
+| `data/live.json`, `live/` | Copies of the page of works that are live code (generative, interactive) | by hand |
 | `inbox/` | New material dropped by the owner | the owner |
 
 ## The routine update
@@ -62,4 +63,5 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
 - The weekly chart is a line with one point per week (2 px line, points of 4 px radius with a white ring). It shows one series at a time (Total, Primary, Secondary), one direct label on the latest week, a tooltip per week and a table view. Never give it two y-axes.
 - The home is the market side and must never read as the owner's collection: it opens with "Data from the digital market", sale cards say "Sold for", the band says the works are not part of the collection, and "Digital art collector" with the link to the collection closes the page.
 - Under the latest day, "Daily sales, day by day" shows the post of each day side by side, newest first; one opens in the viewer. The four works of a day are shown one by one only for the latest day.
+- A work that is code running in the browser (its `animation` is a web page, not a video) gets "Run live" in its sheet; the picture is only a still. The sheet uses the copy listed in `data/live.json` first, then asks the IPFS gateways. Gateways are unreliable (blocked on some networks, or they refuse to run scripts), so when such a work enters the collection and its page is one self-contained file, keep a copy: download the page, check it block by block against the IPFS hashes, save it as `live/<first 8 of contract>-<tokenId>.html` and add it to `data/live.json` with its `sha256`. The copy runs in a sandboxed frame with scripts only and no origin: do not loosen that.
 - Check any change at 390 px wide before pushing.

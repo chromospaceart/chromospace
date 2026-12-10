@@ -23,4 +23,5 @@ Live at https://chromospace.art (GitHub Pages, branch `main`, root folder). How 
 ## Automation
 
 - **Every night** the GitHub Action "Daily NFT update" (`.github/workflows/update-nfts.yml`) reads the wallet, refreshes `data/nfts.json` and the thumbnails, and archives full-size originals in the release `archive`.
+- **Live works.** Some NFTs are code that runs in the browser. Their sheet has a "Run live" button. `data/live.json` lists the works whose page is kept in `live/`, so they run without depending on an IPFS gateway.
 - **Daily sales and weekly data** are added from `inbox/` with the scripts in `scripts/` (run by Claude Code).
