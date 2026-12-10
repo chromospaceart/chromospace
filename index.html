@@ -587,10 +587,19 @@ function setImg(img, item, opts){
   img.alt = item.title + (item.artist ? ', ' + item.artist : '');
   img.decoding = 'async';
   if (!opts.eager) img.loading = 'lazy';
-  const sources = (opts.large ? [item.image, item.thumb] : [item.thumb, item.image]).filter(Boolean);
+  // The sheet shows the thumbnail at once and swaps in the large image when it has arrived:
+  // a large image can take seconds the first time it is asked for.
+  const swap = opts.large && item.thumb && item.image && item.image !== item.thumb;
+  const sources = (opts.large && !swap ? [item.image, item.thumb] : [item.thumb, item.image]).filter(Boolean);
   let k = 0;
   img.onerror = () => { k++; if (k < sources.length) img.src = sources[k]; else { img.onerror = null; img.src = placeholderTile(item); } };
   img.src = sources.length ? sources[0] : placeholderTile(item);
+  img._for = item.id;
+  if (swap){
+    const big = new Image();
+    big.onload = () => { if (img._for === item.id && big.naturalWidth) { img.onerror = null; img.src = big.src; } };
+    big.src = item.image;
+  }
 }
 
 /* ---------- Data ---------- */
@@ -1065,7 +1074,7 @@ function openModal(it){
   $('mGallery').hidden = gal.length < 2; $('mCaption').hidden = !gal.length;
   $('mGallery').innerHTML = '';
   const show = (g, btn) => {
-    $('mImg').src = g.src; $('mImg').alt = g.caption || it.title; $('mCaption').textContent = g.caption || '';
+    $('mImg')._for = null; $('mImg').onerror = null; $('mImg').src = g.src; $('mImg').alt = g.caption || it.title; $('mCaption').textContent = g.caption || '';
     $('mGallery').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b === btn)));
   };
   gal.forEach((g, i) => {
