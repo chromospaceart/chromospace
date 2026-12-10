@@ -24,6 +24,11 @@
     "0xfba00d8b3d241be4240bff084f9e82ae398887c9:8": {
       "off": "The work's page only embeds the artist's website artonakc.com, which was not online on 2026-12-10.",
       "source": "ar://AY4zr5gDDrJwG6ROLFpVRX-Jx8HmUwF97Ne7-foY9IE"
+    },
+    "0x6da0cfcbe4f867eeaef429140fb9c99deeea0a36:37": {
+      "file": "live/6da0cfcb-37.html",
+      "source": "on-chain: the animation_url returned by tokenURI(37) of the contract, a data:text/html page",
+      "checked": "read from the contract through an Ethereum node at block 26602036; same as Blockscout's copy apart from the block data the contract writes into the page"
     }
   },
   "checksums": {
@@ -48,6 +53,7 @@
     "live/635f5566/time.js": "03d4345214d783357913163af7bcb7a9d766753475c21c0b2557e1ece50ba983",
     "live/635f5566/util.js": "ec692cb046cc9fd97f8499bdb170f474c161e87913b846dcc05e729eae56e22c",
     "live/6c348a9b-0.html": "abae1d5a9855743322b95fb77061b9a73ea8f2e842a8b528b7a0b14a8435f858",
+    "live/6da0cfcb-37.html": "c3e4f09871b4c191c621820c7e4adc2c1e7b03210213a6f4fb45c760101e6a3b",
     "live/93e606f7/IBMPlexMono-Regular.woff2": "82ad22f54ceb637b5ea659f6be0c66d60ce7769d344dd653830b19a6171e61fd",
     "live/93e606f7/art.js": "8ff722c748a27d4f63e5ba5460e3cffed62fbd2cdb8c90e6cc74586c0ace8aad",
     "live/93e606f7/hl-gen.js": "8d45a7be93414747bf650e5b314b7fdad7ad2e44acde7be8ae0198873c69b9fa",

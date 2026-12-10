@@ -235,7 +235,11 @@ dl.facts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
 .sheet{background:var(--bg);border:1px solid var(--ink);max-width:1040px;width:100%;max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
 .sheet .art{padding:24px;background:var(--panel)}
 .sheet .art img{width:100%;aspect-ratio:4/5;object-fit:contain}
+.stage{position:relative}
 .stage.live{aspect-ratio:4/5;display:grid;place-items:center}
+.stage .loading{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 10px 7px;background:var(--bg);border-top:1px solid var(--line);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;overflow:hidden}
+.stage .loading::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:30%;background:var(--ink);animation:loading 1.1s ease-in-out infinite}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(334%)}}
 .stage iframe{display:block;width:100%;max-height:100%;aspect-ratio:1;border:0;background:var(--bg)}
 .live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
 .live-bar p{margin:0;font-size:13px;flex:1 1 100%}
@@ -520,7 +524,7 @@ footer .links a{text-underline-offset:3px}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <button class="close" id="mClose" type="button" aria-label="Close">×</button>
-    <div class="art"><div class="stage" id="mStage"><img id="mImg" alt=""></div>
+    <div class="art"><div class="stage" id="mStage"><img id="mImg" alt=""><p class="loading" id="mLoading" role="status" hidden>Loading…</p></div>
       <div class="live-bar" id="mLiveBar" hidden><button class="btn primary" id="mLive" type="button">Run live</button><a class="btn" id="mLiveOpen" href="#" target="_blank" rel="noopener">Open in a new tab</a><p class="muted">This work is code that runs live in your browser. The picture is a still.</p></div>
       <p class="caption muted" id="mCaption" hidden></p><div class="gallery" id="mGallery" hidden></div></div>
     <div class="info">
@@ -595,10 +599,17 @@ function setImg(img, item, opts){
   img.onerror = () => { k++; if (k < sources.length) img.src = sources[k]; else { img.onerror = null; img.src = placeholderTile(item); } };
   img.src = sources.length ? sources[0] : placeholderTile(item);
   img._for = item.id;
+  const busy = (on, text) => { if (opts.busy && img._for === item.id) opts.busy(on, text); };
   if (swap){
     const big = new Image();
-    big.onload = () => { if (img._for === item.id && big.naturalWidth) { img.onerror = null; img.src = big.src; } };
+    busy(true, 'Loading full image…');
+    big.onload = () => { if (img._for === item.id && big.naturalWidth) { img.onerror = null; img.src = big.src; } busy(false); };
+    big.onerror = () => busy(false);
     big.src = item.image;
+  } else if (opts.busy && sources.length){
+    busy(true, 'Loading…');
+    img.addEventListener('load', () => busy(false), { once: true });
+    img.addEventListener('error', () => busy(false), { once: true });
   }
 }
 
@@ -1023,9 +1034,14 @@ function findLive(it){
   liveFound.set(it.id, found);
   return found;
 }
+// The strip at the foot of the picture that says something is on its way.
+function setLoading(on, text){
+  $('mLoading').textContent = text || 'Loading…';
+  $('mLoading').hidden = !on;
+}
 function stopLive(){
   const f = $('mStage').querySelector('iframe');
-  if (f) f.remove();
+  if (f){ f.remove(); setLoading(false); }
   $('mStage').classList.remove('live');
   $('mImg').hidden = false;
   $('mLive').textContent = 'Run live';
@@ -1042,8 +1058,12 @@ function runLive(url, it){
   const img = $('mImg');
   if (img.naturalWidth && img.naturalHeight) f.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
   // A copy that is one file with no parameters is written into the frame; the others need their address.
-  if (remote || url.includes('?') || url.split('/').length > 2) f.src = url;
-  else fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(html => { f.srcdoc = html; }).catch(() => { if (f.isConnected) stopLive(); });
+  // A live work can take a while to start: say so until its page has loaded (20 seconds at most).
+  const loaded = () => { if (f.isConnected) setLoading(false); };
+  setLoading(true, 'Starting the live work…');
+  setTimeout(loaded, 20000);
+  if (remote || url.includes('?') || url.split('/').length > 2) { f.addEventListener('load', loaded, { once: true }); f.src = url; }
+  else fetch(url).then(r => r.ok ? r.text() : Promise.reject()).then(html => { f.addEventListener('load', loaded, { once: true }); f.srcdoc = html; }).catch(() => { if (f.isConnected) stopLive(); });
   img.hidden = true;
   $('mStage').classList.add('live');
   $('mStage').appendChild(f);
@@ -1063,7 +1083,7 @@ function openModal(it){
     $('mLive').onclick = () => { if ($('mStage').querySelector('iframe')) stopLive(); else runLive(url, it); };
     $('mLiveBar').hidden = false;
   });
-  setImg($('mImg'), it, { eager: true, large: true });
+  setImg($('mImg'), it, { eager: true, large: true, busy: setLoading });
   $('mCat').textContent = CATS[it.category].label;
   $('mTitle').textContent = it.title;
   $('mArtist').textContent = it.artist; bindArtistLink($('mArtist'), it);
@@ -1074,7 +1094,7 @@ function openModal(it){
   $('mGallery').hidden = gal.length < 2; $('mCaption').hidden = !gal.length;
   $('mGallery').innerHTML = '';
   const show = (g, btn) => {
-    $('mImg')._for = null; $('mImg').onerror = null; $('mImg').src = g.src; $('mImg').alt = g.caption || it.title; $('mCaption').textContent = g.caption || '';
+    $('mImg')._for = null; $('mImg').onerror = null; setLoading(false); $('mImg').src = g.src; $('mImg').alt = g.caption || it.title; $('mCaption').textContent = g.caption || '';
     $('mGallery').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b === btn)));
   };
   gal.forEach((g, i) => {
@@ -1097,7 +1117,7 @@ function openModal(it){
   $('modal').classList.add('open');
   $('mClose').focus();
 }
-function closeModal(){ stopLive(); modalItem = null; $('modal').classList.remove('open'); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); }
+function closeModal(){ stopLive(); setLoading(false); $('mImg')._for = null; modalItem = null; $('modal').classList.remove('open'); if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus(); }
 
 /* ---------- Router (#home, #collection, #artists, #artist-name, #info) ---------- */
 function trackView(){
