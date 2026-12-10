@@ -5,11 +5,11 @@
   {
    "start": "2026-11-30",
    "end": "2026-12-06",
-   "primary": 8023,
-   "secondary": 277903,
-   "total": 285927,
-   "sales": 1761,
-   "artists": 232,
+   "primary": 23484,
+   "secondary": 280408,
+   "total": 303892,
+   "sales": 1986,
+   "artists": 251,
    "chains": [
     "Ethereum",
     "Tezos",
