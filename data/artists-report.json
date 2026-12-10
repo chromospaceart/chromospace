@@ -1,11 +1,23 @@
 {
+ "0x6c348a9b2596b1260218af7becbcc8c6d76492f9": {
+  "collection": "letter to self 1",
+  "opensea_collection": "letter to self 1 by Jiwa",
+  "slug": "letter-to-self-1-by-jiwa",
+  "owner": "0x26153ca3a54b0c54aeeeff9f2de50262af620118",
+  "owner_username": "jiwa_eth",
+  "artist_on_site": "letter to self 1",
+  "works": 1,
+  "examples": [
+   "#0"
+  ]
+ },
  "0x89cacf246d5e4777e0d55ae4dfff505177bd8742": {
   "collection": "Horrendous Editions",
   "opensea_collection": "Horrendous Editions",
   "slug": "horrendous-editions",
   "owner": "0x02d61cc47cc9a19b2a023c33c094269d9af07862",
   "owner_username": "DolcePaganne",
-  "artist_on_site": "Horrendous Editions",
+  "artist_on_site": "Dolce Paganne",
   "works": 1,
   "examples": [
    "HYPNOS"
