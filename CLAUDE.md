@@ -67,6 +67,6 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
   - One self-contained file: `live/<first 8 of contract>-<tokenId>.html`. A page with its own scripts, fonts or sounds: the whole folder as `live/<first 8 of contract>/`, shared by the tokens of that contract. The site adds each token's parameters (what follows `?` in its animation address).
   - IPFS: download every block and check it against its hash. Arweave cannot be checked that way: take the files listed in the manifest from arweave.net and say so in `checked`.
   - Add the work to `items` and every file to `checksums` in `data/live.json`.
-  - A page that only embeds the artist's own website (e.g. "flowers" by akc) is not copied: it runs from its address.
+  - A page that only embeds the artist's own website is not copied. If that website is gone (as for "flowers" by akc), give the work `"off": "<reason>"` in `data/live.json`, so its sheet does not offer an empty frame.
   - The copy runs in a sandboxed frame with scripts only and no origin: do not loosen that. A browser refuses such a frame on `localhost`, so try a copy that has parameters or several files by opening its page directly, and its sheet on the published site.
 - Check any change at 390 px wide before pushing.

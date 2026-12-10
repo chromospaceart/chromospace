@@ -67,6 +67,7 @@ if (live) {
     if (sum !== want) errors.push(`live.json: ${file} does not match its checksum`);
   }
   for (const [key, v] of Object.entries(live.items || {})) {
+    if (v.off) continue;
     if (!v.file || !sums[v.file]) errors.push(`live.json ${key}: ${v.file} is not in checksums`);
   }
   notes.push(`live works with a copy: ${Object.keys(live.items || {}).length}`);

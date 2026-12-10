@@ -1,5 +1,5 @@
 {
-  "_readme": "Works that are code running in the browser (generative, interactive), with a copy of their page kept in live/ so the site can run them without depending on an IPFS or Arweave gateway. 'items': key = contract:tokenId, 'file' = the page to open, 'source' = where the page lives, 'checked' = how the copy was checked. The parameters of each token (what follows '?' in its animation address in data/nfts.json) are added by the site. 'checksums' lists every file of the copies with its sha256; scripts/check-data.mjs checks them.",
+  "_readme": "Works that are code running in the browser (generative, interactive), with a copy of their page kept in live/ so the site can run them without depending on an IPFS or Arweave gateway. 'items': key = contract:tokenId, 'file' = the page to open, 'source' = where the page lives, 'checked' = how the copy was checked. The parameters of each token (what follows '?' in its animation address in data/nfts.json) are added by the site. 'checksums' lists every file of the copies with its sha256; scripts/check-data.mjs checks them. An item with 'off' instead of 'file' has no live version to show (the reason is the text): its sheet shows the still only.",
   "items": {
     "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0": {
       "file": "live/6c348a9b-0.html",
@@ -20,6 +20,10 @@
       "file": "live/93e606f7/index.html",
       "source": "ar://w3C32nm7VU0IM6MpOTTkIypdWTdpKhACUdTsTeiYBi4/index.html",
       "checked": "downloaded from arweave.net; Arweave files cannot be checked by hash the way IPFS ones can"
+    },
+    "0xfba00d8b3d241be4240bff084f9e82ae398887c9:8": {
+      "off": "The work's page only embeds the artist's website artonakc.com, which was not online on 2026-12-10.",
+      "source": "ar://AY4zr5gDDrJwG6ROLFpVRX-Jx8HmUwF97Ne7-foY9IE"
     }
   },
   "checksums": {

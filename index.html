@@ -995,6 +995,7 @@ function ipfsPath(u){
 }
 function mayBeLive(it){
   if (liveCopy(it)) return true;
+  if (it.key && LIVE[it.key.toLowerCase()] && LIVE[it.key.toLowerCase()].off) return false;
   if (it.category !== 'nft' || !it.animation || !/^(https|ipfs):/.test(it.animation)) return false;
   if (MEDIA_EXT.test(it.animation.split(/[?#]/)[0])) return false;
   const saved = it.key && ARCHIVE.items && ARCHIVE.items[it.key];
