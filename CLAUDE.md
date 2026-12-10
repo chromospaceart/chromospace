@@ -10,7 +10,7 @@ The site is in **English**. Talk to the owner in **Italian**.
 |---|---|---|
 | `index.html` | The whole site: Home, Collection (works, artists), Info | by hand |
 | `data/sales.json` | Daily selection of sales shown on the home page | `scripts/add-daily.mjs` |
-| `sales/<date>/NN.webp` | Images of the daily sales | `scripts/add-daily.mjs` |
+| `sales/<date>/NN.webp`, `sales/<date>/post.webp` | Images of the daily sales, and the day's post (the sheet with the four works) | `scripts/add-daily.mjs` |
 | `data/market.json` | Weekly totals behind the home page chart | `scripts/add-week.mjs` |
 | `data/weekly/<start>.json` | Per-artist figures of each week | `scripts/add-week.mjs` |
 | `data/physical.json`, `photos/` | Physical works of the collection | by hand |
@@ -26,7 +26,9 @@ Run this whenever the owner asks to update the site, or on a schedule.
 2. `npm install` if `node_modules/` is missing.
 3. **Daily sales.** For each folder in `inbox/daily/` (oldest first):
    - If it has `sales.csv` or `sales.json` and the images: `node scripts/add-daily.mjs inbox/daily/<date>`.
-   - If it has only the post image: cut the works out with `python3 scripts/split-post.py <post image> inbox/daily/<date>` (or crop them yourself), read the captions in the image, write `sales.json` in that folder, then run `add-daily.mjs`. Check every handle, title and price against the image, character by character.
+   - If it has only the post image: cut the works out with `node scripts/split-post.mjs <post image> inbox/daily/<date>` (or crop them yourself) and look at the crops, read the captions in the image, write `sales.json` in that folder, then run `add-daily.mjs`. Check every handle, title and price against the image, character by character: enlarge the captions, and where two letters look alike (capital I and lowercase l, O and 0) compare them with other letters of the same line or ask.
+   - Always give the post itself: `--post <post image>`, or leave it in the folder as `post.jpg`. It is shown in "Every day" on the home page.
+   - A post saved as `DD_MM_YYYY.jpeg` takes its date from the file name. The date printed at the bottom of the post must say the same: if it does not, ask.
    - If the folder name is not a date, use the date printed on the post and pass `--date`.
 4. **Weekly data.** For each file in `inbox/weekly/`:
    - A CSV with one row per artist: `node scripts/add-week.mjs --start <monday> --end <sunday> --csv <file>`. Add `--sales <n>` when the number of sales is known and not in the file.
@@ -34,7 +36,7 @@ Run this whenever the owner asks to update the site, or on a schedule.
    - Only the report image: read the three headline figures and run `node scripts/add-week.mjs --start … --end … --primary … --secondary … --sales … --artists …`.
    - Weeks run Monday to Sunday. Take the dates from the file name or the report, never from today's date.
 5. `node scripts/check-data.mjs` must print `Data OK`.
-6. Look at the result: `python3 -m http.server 8000`, open `http://localhost:8000/`, check that the new day is first, the new bar is last and nothing overflows on a phone-sized window.
+6. Look at the result: `python3 -m http.server 8000`, open `http://localhost:8000/`, check that the new day is first, its post is first in "Every day" and opens, the new bar is last and nothing overflows on a phone-sized window.
 7. Delete what was processed from `inbox/` (keep `README.md` and the `.gitkeep` files).
 8. Commit (`Daily sales 2026-12-10`, `Week 2026-12-07`) and `git push origin main`.
 9. Tell the owner, in Italian, what was added and anything you could not read.
@@ -57,4 +59,5 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
 - Type: Bricolage Grotesque (display and text), Instrument Serif italic (one accent word per heading, class `s`), JetBrains Mono (labels and figures).
 - The only colours are the data, gold `--c-primary` for primary sales and blue `--c-secondary` for secondary sales, and the artworks themselves. Text is never set in a data colour.
 - The weekly chart shows one series at a time (Total, Primary, Secondary), one direct label on the latest week, a tooltip per bar and a table view. Never give it two y-axes.
+- Under the latest day, "Every day" shows the post of each day side by side, newest first; one opens in the viewer. The four works of a day are shown one by one only for the latest day.
 - Check any change at 390 px wide before pushing.

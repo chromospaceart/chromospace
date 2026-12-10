@@ -20,6 +20,7 @@ if (sales) {
     if (!isDate(d.date)) errors.push(`sales.json: bad date "${d.date}"`);
     if (seen.has(d.date)) errors.push(`sales.json: ${d.date} appears twice`); seen.add(d.date);
     if (!Array.isArray(d.sales) || !d.sales.length) errors.push(`sales.json: ${d.date} has no sales`);
+    if (d.post && !(await exists(d.post))) errors.push(`sales.json ${d.date}: post image not found (${d.post})`);
     for (const s of d.sales || []) {
       const who = `sales.json ${d.date} ${s.artist || '?'}`;
       if (!s.artist) errors.push(`${who}: artist missing`);

@@ -6,7 +6,7 @@ Live at https://chromospace.art (GitHub Pages, branch `main`, root folder). How 
 
 ## Pages
 
-- **Home:** opening words, weekly spend on digital art (tiles, chart, table), the daily selection of sales, earlier days.
+- **Home:** opening words, weekly spend on digital art (tiles, chart, table), the daily selection of sales, every daily post side by side.
 - **Collection:** piece of the day, all works grouped by artist or series, the artists and one page per artist.
 - **Info:** what the site is, how the data is made, contacts.
 

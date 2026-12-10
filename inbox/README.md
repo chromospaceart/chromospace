@@ -17,6 +17,7 @@ artist,title,price,type,url
 
 `type` is `primary` or `secondary`. `url` (the link to the work) is optional.
 If there is only the post image (`post.jpg`) and no data file, Claude Code cuts the works out of it and reads the captions.
+The post image is published too, in the row of daily posts on the home page.
 
 ## weekly/
 

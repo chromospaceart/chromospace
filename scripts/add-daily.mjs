@@ -7,8 +7,9 @@
 //   sales.csv   artist,title,price,type,url,image      (url and image are optional)
 // Without an "image" value, images are paired with the rows in file-name order.
 // The date comes from the folder name, or from --date YYYY-MM-DD.
-// Result: sales/<date>/NN.webp (max 1000 px, no metadata) and a new entry in data/sales.json.
-// Running it again for the same date replaces that day.
+// The post itself (the sheet with the four works) is kept too: pass --post <image>, or leave it in the folder as post.jpg.
+// Result: sales/<date>/NN.webp and sales/<date>/post.webp (max 1000 px, no metadata) and a new entry in data/sales.json.
+// Running it again for the same date replaces that day (the post is kept when no new one is given).
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -20,11 +21,15 @@ const IMG = /\.(png|jpe?g|webp|gif|avif)$/i;
 const fail = m => { console.error('Error: ' + m); process.exit(1); };
 
 async function main() {
-  const args = process.argv.slice(2);
-  const dir = args.find(a => !a.startsWith('--'));
+  const args = process.argv.slice(2), opt = {};
+  let dir;
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--date' || args[i] === '--post') opt[args[i].slice(2)] = args[++i];
+    else if (args[i].startsWith('--')) fail(`unknown option ${args[i]}`);
+    else dir ??= args[i];
+  }
   if (!dir) fail('give the folder, e.g. node scripts/add-daily.mjs inbox/daily/2026-12-10');
-  const di = args.indexOf('--date');
-  const date = di >= 0 ? args[di + 1] : path.basename(path.resolve(dir));
+  const date = opt.date ?? path.basename(path.resolve(dir));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date))) fail(`"${date}" is not a date like 2026-12-10: rename the folder or pass --date`);
 
   const files = (await fs.readdir(dir)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -37,10 +42,18 @@ async function main() {
   } else fail(`no sales.json or sales.csv in ${dir}. Write one from the post (artist, title, price, type), then run again.`);
   if (!Array.isArray(rows) || !rows.length) fail('the data file lists no sales');
 
-  const images = files.filter(f => IMG.test(f));
-  const outDir = path.join(ROOT, 'sales', date);
+  const isPost = f => /^post\./i.test(f);
+  const images = files.filter(f => IMG.test(f) && !isPost(f));
+  const inFolder = files.find(f => IMG.test(f) && isPost(f));
+  const postSrc = opt.post ? path.resolve(opt.post) : inFolder ? path.join(dir, inFolder) : null;
+  if (postSrc) { try { await fs.access(postSrc); } catch { fail(`post image "${postSrc}" not found`); } }
+  const outDir = path.join(ROOT, 'sales', date), postRel = `sales/${date}/post.webp`;
+  const oldPost = postSrc ? null : await fs.readFile(path.join(ROOT, postRel)).catch(() => null);
   await fs.rm(outDir, { recursive: true, force: true });
   await fs.mkdir(outDir, { recursive: true });
+  if (postSrc) await sharp(postSrc, { animated: false }).rotate().resize({ width: 1000, height: 1000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 84 }).toFile(path.join(ROOT, postRel));
+  else if (oldPost) await fs.writeFile(path.join(ROOT, postRel), oldPost);
+  const hasPost = !!(postSrc || oldPost);
 
   const sales = [];
   for (let i = 0; i < rows.length; i++) {
@@ -67,10 +80,10 @@ async function main() {
   const file = path.join(ROOT, 'data', 'sales.json');
   const data = JSON.parse(await fs.readFile(file, 'utf8'));
   data.days = (data.days || []).filter(d => d.date !== date);
-  data.days.push({ date, sales });
+  data.days.push(hasPost ? { date, post: postRel, sales } : { date, sales });
   data.days.sort((a, b) => b.date.localeCompare(a.date));
   await fs.writeFile(file, JSON.stringify(data, null, 1) + '\n');
-  console.log(`Added ${date}: ${sales.length} sales`);
+  console.log(`Added ${date}: ${sales.length} sales${hasPost ? ', with the post' : ', no post image'}`);
   sales.forEach(s => console.log(`  ${s.artist} · ${s.title} · ${s.price} · ${s.type}`));
 }
 main().catch(e => fail(e.message));

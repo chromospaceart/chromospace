@@ -34,7 +34,7 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-.band :focus-visible, footer :focus-visible{outline-color:#fff}
+.band :focus-visible, footer :focus-visible, .viewer :focus-visible{outline-color:#fff}
 .wrap{max-width:1280px;margin:0 auto;padding:0 var(--gutter)}
 .mono{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
@@ -121,13 +121,26 @@ table.data th{font-weight:600}
 .sale .who:hover{text-decoration:underline;text-underline-offset:3px}
 .sale .t{font-family:var(--f-serif);font-style:italic;font-size:19px;line-height:1.2;overflow-wrap:anywhere}
 .sale .p{font-family:var(--f-mono);font-size:12.5px;color:#bdbdbd}
-.earlier .day{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px}
-.earlier .day h3{margin:0;font-size:16px;font-weight:700}
-.earlier .sales-row{grid-template-columns:repeat(4,minmax(0,1fr))}
-.earlier .sale a.pic{background:var(--panel);padding:8px}
-.earlier .sale .who{font-size:14px}
-.earlier .sale .t{font-size:16px}
-.earlier .sale .p{color:var(--muted)}
+/* Home: every daily post, side by side, and the viewer that opens one */
+.posts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.post{margin:0;display:grid;gap:8px;min-width:0}
+.post button{all:unset;display:block;cursor:pointer;background:var(--ink);outline:1px solid transparent;outline-offset:2px}
+.post button:hover{outline-color:var(--ink)}
+.post button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.post img{width:100%;aspect-ratio:20/21;object-fit:cover}
+.post figcaption{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.viewer{border:0;margin:0;padding:var(--gutter);width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(10,10,10,.94);color:#fff;overflow:hidden}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;justify-items:center}
+.viewer::backdrop{background:transparent}
+.viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:1000px}
+.viewer .bar p{margin:0;color:#d0d0d0}
+.viewer .nav{display:flex;gap:8px}
+.viewer button{border:1px solid #fff;background:transparent;color:#fff;min-width:40px;height:40px;cursor:pointer;font-size:17px;line-height:1}
+.viewer button:hover:not(:disabled){background:#fff;color:var(--ink)}
+.viewer button:disabled{opacity:.35;cursor:default}
+.viewer img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.viewer .who{margin:0;font-size:14px;color:#d0d0d0;text-align:center;overflow-wrap:anywhere}
+.viewer .who a{color:#fff;text-underline-offset:3px}
 .more-row{display:flex;justify-content:center;padding:28px 0 0}
 
 /* Home: way into the collection */
@@ -243,12 +256,12 @@ footer .links a{text-underline-offset:3px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sheet{grid-template-columns:1fr}
   .info-grid{grid-template-columns:1fr}
-  .earlier .day{grid-template-columns:1fr;gap:10px}
+  .posts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:560px){
   section{padding:40px 0}
   .sales-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
-  .earlier .sales-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:132px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+  .posts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .toolbar .field{flex:1 1 100%}
   .search{width:100%}
@@ -327,9 +340,15 @@ footer .links a{text-underline-offset:3px}
     </div>
 
     <div class="wrap">
-      <section class="earlier" id="earlierSection" hidden>
-        <div class="sec-head"><h2>Earlier days</h2></div>
-        <div id="earlier"></div>
+      <section id="postsSection" hidden>
+        <div class="sec-head">
+          <div>
+            <p class="kicker" id="postsKicker">Daily posts</p>
+            <h2>Every <em class="s">day</em></h2>
+            <p>All the daily posts, newest first. Open one to see it larger.</p>
+          </div>
+        </div>
+        <div class="posts-grid" id="posts"></div>
         <div class="more-row"><button class="btn" id="moreDays" type="button" hidden>Show earlier days</button></div>
       </section>
       <div class="cta">
@@ -433,7 +452,7 @@ footer .links a{text-underline-offset:3px}
           </div>
           <div class="info-block">
             <h2>The daily selection</h2>
-            <p>Every day four recent sales by digital artists are posted on X and added to the home page, each with the artist, the title, the price and whether it was a primary or a secondary sale.</p>
+            <p>Every day four recent sales by digital artists are posted on X and added to the home page, each with the artist, the title, the price and whether it was a primary or a secondary sale. The posts of the days before stay below it.</p>
           </div>
           <div class="info-block">
             <h2>The weekly data</h2>
@@ -471,6 +490,19 @@ footer .links a{text-underline-offset:3px}
   </div>
 </footer>
 
+<dialog class="viewer" id="postView" aria-labelledby="pvDate">
+  <div class="bar">
+    <p class="mono" id="pvDate"></p>
+    <div class="nav">
+      <button type="button" id="pvPrev" aria-label="Newer post">←</button>
+      <button type="button" id="pvNext" aria-label="Older post">→</button>
+      <button type="button" id="pvClose" aria-label="Close">×</button>
+    </div>
+  </div>
+  <img id="pvImg" alt="">
+  <p class="who" id="pvWho"></p>
+</dialog>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
     <button class="close" id="mClose" type="button" aria-label="Close">×</button>
@@ -492,7 +524,7 @@ const WALLET = '0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea';
 const TZ = 'Europe/Rome';
 const LOCALE = 'en-GB';
 const PAGE_SIZE = 36;
-const DAYS_PAGE = 7;      // earlier days of sales shown at a time
+const POSTS_PAGE = 12;    // daily posts shown at a time
 const MAX_WEEKS = 26;     // weeks shown in the chart
 const MIN_SLOTS = 12;     // the chart keeps room for at least this many weeks
 const CATS = {
@@ -688,7 +720,7 @@ function drawChart(weeks){
 }
 
 /* ---------- Home: daily sales ---------- */
-let daysShown = DAYS_PAGE;
+let postsShown = POSTS_PAGE, postDays = [], postAt = 0;
 const xHandle = a => String(a || '').trim().replace(/^@/, '');
 function saleFigure(sale, eager){
   const fig = document.createElement('figure'); fig.className = 'sale';
@@ -702,23 +734,41 @@ function saleFigure(sale, eager){
 function renderSales(){
   const days = (SALES.days || []).filter(d => d.sales && d.sales.length).sort((a,b) => b.date.localeCompare(a.date));
   $('salesSection').hidden = !days.length;
-  $('earlierSection').hidden = days.length < 2;
   if (!days.length) return;
   const latest = days[0], isToday = latest.date === todayKey();
   $('salesKicker').textContent = 'Daily selection · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('salesSection').querySelector('h2').innerHTML = isToday ? 'Sold <em class="s">today</em>' : 'Latest <em class="s">sales</em>';
   const row = $('salesToday'); row.innerHTML = '';
   latest.sales.forEach(s => row.appendChild(saleFigure(s, true)));
-  const box = $('earlier'); box.innerHTML = '';
-  days.slice(1, 1 + daysShown).forEach(d => {
-    const el = document.createElement('div'); el.className = 'day';
-    el.innerHTML = `<h3>${esc(fmtDay(d.date, {weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</h3><div class="sales-row"></div>`;
-    d.sales.forEach(s => el.lastChild.appendChild(saleFigure(s)));
-    box.appendChild(el);
+  renderPosts(days);
+}
+// Every day's post (the sheet with its four works), side by side under the latest day.
+const postAlt = d => `Daily selection of ${fmtDay(d.date)}: ` + d.sales.map(s => `${s.title || 'Untitled'} by ${s.artist || 'unknown artist'}`).join(', ');
+function renderPosts(days){
+  postDays = days.filter(d => d.post);
+  $('postsSection').hidden = !postDays.length;
+  $('postsKicker').textContent = `Daily posts · ${postDays.length} ${postDays.length === 1 ? 'day' : 'days'}`;
+  const box = $('posts'); box.innerHTML = '';
+  postDays.slice(0, postsShown).forEach((d, i) => {
+    const fig = document.createElement('figure'); fig.className = 'post';
+    fig.innerHTML = `<button type="button" aria-label="Open the post of ${esc(fmtDay(d.date))}"><img alt="${esc(postAlt(d))}" loading="lazy" decoding="async" src="${esc(d.post)}"></button>
+      <figcaption>${esc(fmtDay(d.date, {weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</figcaption>`;
+    fig.firstChild.onclick = () => showPost(i);
+    box.appendChild(fig);
   });
-  const left = days.length - 1 - daysShown;
+  const left = postDays.length - postsShown;
   $('moreDays').hidden = left <= 0;
   $('moreDays').textContent = `Show earlier days (${Math.max(left, 0)} more)`;
+}
+function showPost(i){
+  if (!postDays.length) return;
+  postAt = Math.max(0, Math.min(postDays.length - 1, i));
+  const d = postDays[postAt];
+  $('pvDate').textContent = fmtDay(d.date);
+  $('pvImg').src = d.post; $('pvImg').alt = postAlt(d);
+  $('pvWho').innerHTML = d.sales.map(s => { const h = xHandle(s.artist); return h ? `<a href="https://x.com/${encodeURIComponent(h)}" target="_blank" rel="noopener">@${esc(h)}</a>` : esc(s.artist || ''); }).join(' · ');
+  $('pvPrev').disabled = postAt === 0; $('pvNext').disabled = postAt === postDays.length - 1;
+  if (!$('postView').open) $('postView').showModal();
 }
 function renderHome(){
   renderMarket(); renderSales();
@@ -958,7 +1008,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('modal')
 $('q').addEventListener('input', e => { query = e.target.value.trim(); shown = PAGE_SIZE; renderGrid(); });
 $('sort').addEventListener('change', e => { sortBy = e.target.value; shown = PAGE_SIZE; renderGrid(); });
 $('more').onclick = () => { shown += PAGE_SIZE; renderGrid(); };
-$('moreDays').onclick = () => { daysShown += DAYS_PAGE; renderSales(); };
+$('moreDays').onclick = () => { postsShown += POSTS_PAGE; renderSales(); };
+$('pvPrev').onclick = () => showPost(postAt - 1);
+$('pvNext').onclick = () => showPost(postAt + 1);
+$('pvClose').onclick = () => $('postView').close();
+$('postView').addEventListener('click', e => { if (e.target === $('postView')) $('postView').close(); });
+$('postView').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPost(postAt - 1); else if (e.key === 'ArrowRight') showPost(postAt + 1); });
 $('artistQ').addEventListener('input', renderArtists);
 $('artistSort').addEventListener('change', renderArtists);
 $('walletLink').textContent = 'Wallet ' + shortAddr(WALLET);

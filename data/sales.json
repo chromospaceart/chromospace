@@ -3,6 +3,7 @@
  "days": [
   {
    "date": "2026-12-09",
+   "post": "sales/2026-12-09/post.webp",
    "sales": [
     {
      "artist": "@RJ16848519",
@@ -31,6 +32,74 @@
      "price": "288 tez",
      "type": "primary",
      "image": "sales/2026-12-09/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "post": "sales/2026-12-08/post.webp",
+   "sales": [
+    {
+     "artist": "@MYGraphix1",
+     "title": "Handsome Bobo",
+     "price": "155 tez",
+     "type": "primary",
+     "image": "sales/2026-12-08/01.webp"
+    },
+    {
+     "artist": "@zachlieberman",
+     "title": "curve stripe study",
+     "price": "200 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-08/02.webp"
+    },
+    {
+     "artist": "@ResetNft",
+     "title": "Redemption",
+     "price": "0.069 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-08/03.webp"
+    },
+    {
+     "artist": "@MelihhKara",
+     "title": "I Was There, But I Wasn't",
+     "price": "145 tez",
+     "type": "primary",
+     "image": "sales/2026-12-08/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "post": "sales/2026-12-07/post.webp",
+   "sales": [
+    {
+     "artist": "@ValyaNarts",
+     "title": "Price",
+     "price": "1333 tez",
+     "type": "primary",
+     "image": "sales/2026-12-07/01.webp"
+    },
+    {
+     "artist": "@kis_iri",
+     "title": "Probably Nysra",
+     "price": "777 tez",
+     "type": "primary",
+     "image": "sales/2026-12-07/02.webp"
+    },
+    {
+     "artist": "@DolcePaganne",
+     "title": "High Voltage",
+     "price": "1 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-07/03.webp"
+    },
+    {
+     "artist": "@IOivm",
+     "title": "Turner Light #42",
+     "price": "400 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-07/04.webp"
     }
    ]
   }
