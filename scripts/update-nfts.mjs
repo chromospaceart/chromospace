@@ -106,8 +106,12 @@ function publicUrl(u) {
   const url = p ? GATEWAYS[0] + p : (candidates(u)[0] || '');
   return url.startsWith('data:') && url.length > 4000 ? '' : url;
 }
-// OpenSea CDN links carry a size; without it they return the full image.
-const fullSize = u => (u && /seadn\.io/.test(u)) ? u.split('?')[0] : u;
+// OpenSea's image CDN (i2c.seadn.io) answers a link without a width with a 500 px square crop of the
+// work. With ?w= it keeps the proportions (it serves 750, 1000, 2000 or 4000 px, never larger than the
+// image it holds). So every link to it carries a width. Its copy is a re-encoded one, not the original.
+const isSeaCdn = u => typeof u === 'string' && /^https?:\/\/i2c\.seadn\.io\//.test(u);
+const seaSized = (u, w) => isSeaCdn(u) ? u.split('?')[0] + '?w=' + w : (u || '');
+const SEA_THUMB = 1000, SEA_VIEW = 1600, SEA_MAX = 4000;
 
 /* ---------- Artists ---------- */
 function artistFor(md, collection, contract, key, map) {
@@ -264,7 +268,7 @@ async function main() {
         for (const n of (j && j.nfts) || []) {
           osNft[`${lower(n.contract)}:${n.identifier}`] = {
             display: n.display_image_url || n.image_url || '',
-            full: n.original_image_url || fullSize(n.image_url || n.display_image_url || ''),
+            original: isSeaCdn(n.original_image_url) ? '' : (n.original_image_url || ''),
             animation: n.original_animation_url || n.display_animation_url || n.animation_url || '',
             slug: n.collection || '', name: n.name || '', url: n.opensea_url || ''
           };
@@ -319,9 +323,11 @@ async function main() {
       n.image_url, md.image, md.image_url,
       md.image_data && `data:image/svg+xml;utf8,${encodeURIComponent(md.image_data)}`
     ];
-    const thumbSources = [...new Set([osn.display, ...metaImages, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x))];
+    const thumbSources = [...new Set([seaSized(osn.display, SEA_THUMB), ...metaImages, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x))];
     sourcesByKey[key] = {
-      image: [...new Set([osn.full, ...metaImages.filter(x => x && !String(x).includes('thumbnails')), osn.display].filter(x => typeof x === 'string' && x))],
+      // The original: the file named by the token's own metadata, then what OpenSea says the original is.
+      // OpenSea's re-encoded copy comes last, at its largest size, for works whose original host is gone.
+      image: [...new Set([...metaImages.filter(x => x && !String(x).includes('thumbnails')), osn.original, seaSized(osn.display, SEA_MAX)].filter(x => typeof x === 'string' && x))],
       animation: [...new Set([osn.animation, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x && !/\.html?($|\?)/i.test(x)))]
     };
 
@@ -337,7 +343,7 @@ async function main() {
       copies: Number(n.value) > 1 ? Number(n.value) : undefined,
       acquired: ts ? ts.slice(0, 10) : (prev && prev.acquired) || null,
       thumb: '', thumbSource: '',
-      image: osn.display || publicUrl(n.image_url || md.image || md.image_url || ''),
+      image: seaSized(osn.display, SEA_VIEW) || publicUrl(n.image_url || md.image || md.image_url || ''),
       animation: publicUrl(n.animation_url || md.animation_url || ''),
       opensea: osn.url || '',
       slug: osn.slug || '',
@@ -440,7 +446,16 @@ async function main() {
       const entry = archive.items[item.key] || (archive.items[item.key] = { title: item.title });
       entry.title = item.title;
       const src = sourcesByKey[item.key];
+      // Saved from OpenSea's CDN without a width: that file is the 500 px square crop. Save it again.
+      let cropped = '';
+      if (entry.image && isSeaCdn(entry.imageSource) && !/[?&]w=\d/.test(entry.imageSource)) {
+        cropped = entry.image;
+        for (const k of ['image', 'imageBytes', 'imageSource']) delete entry[k];
+      }
       if (!entry.image && src.image.length) { if (await archiveOne(item, src.image, 'image', entry, archiveFailures)) done++; }
+      if (cropped && entry.image && entry.image !== cropped) {
+        try { await run('gh', ['release', 'delete-asset', RELEASE, cropped, '-y', '-R', REPO]); } catch {}
+      }
       if (!entry.animation && src.animation.length) { if (await archiveOne(item, src.animation, 'animation', entry, archiveFailures)) done++; }
       if (done && done % 20 === 0) await save();
     }

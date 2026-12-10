@@ -69,4 +69,6 @@ Black and white, after the Chromogems site: white pages, black bands, hairlines,
   - Add the work to `items` and every file to `checksums` in `data/live.json`.
   - A page that only embeds the artist's own website is not copied. If that website is gone (as for "flowers" by akc), give the work `"off": "<reason>"` in `data/live.json`, so its sheet does not offer an empty frame.
   - The copy runs in a sandboxed frame with scripts only and no origin: do not loosen that. A browser refuses such a frame on `localhost`, so try a copy that has parameters or several files by opening its page directly, and its sheet on the published site.
+- A work is always shown whole, in its own proportions (`object-fit: contain` on the grey panel), in the cards, in the piece of the day and in the sheet. Never crop a work to fill a tile.
+- OpenSea's image CDN (`i2c.seadn.io`) returns a 500 px square crop when a link has no `?w=`. `scripts/update-nfts.mjs` always asks it for a width, and takes the originals for the archive from the token's own metadata (IPFS, Arweave, the artist's host), with OpenSea's copy only as a last resort.
 - Check any change at 390 px wide before pushing.
