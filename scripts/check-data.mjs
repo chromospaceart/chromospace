@@ -70,7 +70,7 @@ if (live) {
     if (v.off) continue;
     if (!v.file || !sums[v.file]) errors.push(`live.json ${key}: ${v.file} is not in checksums`);
   }
-  notes.push(`live works with a copy: ${Object.keys(live.items || {}).length}`);
+  notes.push(`live works with a copy: ${Object.values(live.items || {}).filter(v => v.file).length}`);
 }
 
 notes.forEach(n => console.log(n));
