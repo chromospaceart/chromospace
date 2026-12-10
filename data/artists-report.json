@@ -1,4 +1,16 @@
 {
+ "0x89cacf246d5e4777e0d55ae4dfff505177bd8742": {
+  "collection": "Horrendous Editions",
+  "opensea_collection": "Horrendous Editions",
+  "slug": "horrendous-editions",
+  "owner": "0x02d61cc47cc9a19b2a023c33c094269d9af07862",
+  "owner_username": "DolcePaganne",
+  "artist_on_site": "Horrendous Editions",
+  "works": 1,
+  "examples": [
+   "HYPNOS"
+  ]
+ },
  "0x0765c6ab27f078548eb11404efc5e88fb804b8ee": {
   "collection": "Meat? Me Art",
   "opensea_collection": "Meat? Me Art",

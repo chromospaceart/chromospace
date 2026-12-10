@@ -1641,10 +1641,16 @@
    "image": "65d252ec-3-image.jpg",
    "imageBytes": 2575870,
    "imageSource": "https://arweave.net/2YRgQHESydjqlcuJx9TTtiCJBv6cKLwi5_Hawq4waIU"
+  },
+  "0x89cacf246d5e4777e0d55ae4dfff505177bd8742:2": {
+   "title": "HYPNOS",
+   "image": "89cacf24-2-image.jpg",
+   "imageBytes": 30972080,
+   "imageSource": "https://gateway.pinata.cloud/ipfs/bafybeigbopht5tl46aaypcmtjtnbn2kgo34kqthtmecwepnebq5wtsrvda/media"
   }
  },
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-09T04:56:09.513Z"
+ "updated": "2026-12-10T08:47:28.076Z"
 }

@@ -1,9 +1,28 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-09T04:56:09.505Z",
+ "updated": "2026-12-10T08:47:28.072Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
  "items": [
+  {
+   "id": "CS-N282",
+   "key": "0x89cacf246d5e4777e0d55ae4dfff505177bd8742:2",
+   "category": "nft",
+   "title": "HYPNOS",
+   "artist": "Horrendous Editions",
+   "collection": "Horrendous Editions",
+   "contract": "0x89cacf246d5e4777e0d55ae4dfff505177bd8742",
+   "tokenId": "2",
+   "standard": "ERC-1155",
+   "acquired": "2026-12-09",
+   "thumb": "thumbs/89cacf24-2.webp",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x89cacf246d5e4777e0d55ae4dfff505177bd8742/4640804b7c199b9ab8fc18c87a689b/fe4640804b7c199b9ab8fc18c87a689b.jpeg",
+   "image": "https://i2c.seadn.io/ethereum/0x89cacf246d5e4777e0d55ae4dfff505177bd8742/4640804b7c199b9ab8fc18c87a689b/fe4640804b7c199b9ab8fc18c87a689b.jpeg",
+   "animation": "",
+   "opensea": "https://opensea.io/assets/ethereum/0x89cacf246d5e4777e0d55ae4dfff505177bd8742/2",
+   "slug": "horrendous-editions",
+   "note": "My eyes follow you, though I know there’s no reason to. You’re so tempting. I just can’t stop staring."
+  },
   {
    "id": "CS-N027",
    "key": "0x0765c6ab27f078548eb11404efc5e88fb804b8ee:56",
