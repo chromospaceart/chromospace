@@ -209,6 +209,21 @@ async function saveOriginal(url, dir, base) {
   if (size < 200) throw new Error('empty file');
   return { file, bytes: size };
 }
+// True when one of the sources answers with a file (not a web page) within a few seconds.
+async function reachable(sources) {
+  for (const src of sources) {
+    for (const url of candidates(src)) {
+      if (url.startsWith('data:')) return true;
+      try {
+        const res = await fetch(url, { headers: { 'user-agent': UA, range: 'bytes=0-0' }, redirect: 'follow', signal: AbortSignal.timeout(12000) });
+        const type = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.body) res.body.cancel().catch(() => {});
+        if (res.ok && !/text\/html|json/.test(type)) return true;
+      } catch {}
+    }
+  }
+  return false;
+}
 async function ensureRelease() {
   try { await run('gh', ['release', 'view', RELEASE, '-R', REPO]); }
   catch {
@@ -455,6 +470,16 @@ async function main() {
       if (!entry.image && src.image.length) { if (await archiveOne(item, src.image, 'image', entry, archiveFailures)) done++; }
       if (cropped && entry.image && entry.image !== cropped) {
         try { await run('gh', ['release', 'delete-asset', RELEASE, cropped, '-y', '-R', REPO]); } catch {}
+      }
+      // Saved from OpenSea's copy because the original did not answer that night: when it answers, take it.
+      const originals = src.image.filter(u => !isSeaCdn(u));
+      if (!cropped && entry.image && isSeaCdn(entry.imageSource) && originals.length && await reachable(originals)) {
+        const fresh = {};
+        if (await archiveOne(item, originals, 'image', fresh, [])) {
+          const old = entry.image;
+          Object.assign(entry, fresh); done++;
+          if (old !== entry.image) { try { await run('gh', ['release', 'delete-asset', RELEASE, old, '-y', '-R', REPO]); } catch {} }
+        }
       }
       if (!entry.animation && src.animation.length) { if (await archiveOne(item, src.animation, 'animation', entry, archiveFailures)) done++; }
       if (done && done % 20 === 0) await save();
