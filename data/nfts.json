@@ -1,7 +1,7 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-10T20:21:07.121Z",
+ "updated": "2026-12-11T05:03:34.083Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
  "items": [
   {
@@ -16,8 +16,8 @@
    "standard": "ERC-721",
    "acquired": "2026-12-10",
    "thumb": "thumbs/6c348a9b-0.webp",
-   "thumbSource": "https://gateway.pinata.cloud/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi",
-   "image": "https://ipfs.io/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x6c348a9b2596b1260218af7becbcc8c6d76492f9/da32d4625c2bf1d94b8df86332c041/a0da32d4625c2bf1d94b8df86332c041.png?w=1600",
+   "image": "https://i2c.seadn.io/ethereum/0x6c348a9b2596b1260218af7becbcc8c6d76492f9/da32d4625c2bf1d94b8df86332c041/a0da32d4625c2bf1d94b8df86332c041.png?w=1600",
    "animation": "https://ipfs.io/ipfs/bafybeighzejw33el5d726yigt7vxrr5hjbi4tsco5pwhhcpomgq6wqpb5i/index.html",
    "opensea": "https://opensea.io/assets/ethereum/0x6c348a9b2596b1260218af7becbcc8c6d76492f9/0",
    "slug": "letter-to-self-1-by-jiwa",
@@ -3703,7 +3703,7 @@
    "standard": "ERC-721",
    "acquired": "2025-02-10",
    "thumb": "thumbs/9555f1cb-15.webp",
-   "thumbSource": "https://gateway.pinata.cloud/ipfs/QmP3eGFCAfFMwzRfvZmGnxbuiFsmrkNCyHFMCXkRdHyCQ2/18b943c30823fb330951fd48a11f462e",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x9555f1cbece9e99400edde7ad4fd0dde4bf1f7fb/04704c81b30076538e0ad6d349ad8a44.jpeg?w=1600",
    "image": "https://i2c.seadn.io/ethereum/0x9555f1cbece9e99400edde7ad4fd0dde4bf1f7fb/04704c81b30076538e0ad6d349ad8a44.jpeg?w=1600",
    "animation": "",
    "opensea": "https://opensea.io/assets/ethereum/0x9555f1cbece9e99400edde7ad4fd0dde4bf1f7fb/15",

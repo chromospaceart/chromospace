@@ -1575,9 +1575,9 @@
    "animation": "ac7bfab9-11-animation.mov",
    "animationBytes": 8940940,
    "animationSource": "https://raw2.seadn.io/ethereum/0xac7bfab9a70fddc58ec17c4d762f156f0772224b/6b04041f8af2c609b20531ce4d40e7b5.mov",
-   "image": "ac7bfab9-11-image.avif",
-   "imageBytes": 16312,
-   "imageSource": "https://i2c.seadn.io/ethereum/0xac7bfab9a70fddc58ec17c4d762f156f0772224b/49005adb77e8f54c09e7d19c7811a7fe.png?w=4000"
+   "image": "ac7bfab9-11-image.png",
+   "imageBytes": 652694,
+   "imageSource": "https://arweave.net/EJMMq1kGL1_GVG5Anb7fnU2_ivsGdnM8CoMtw8nQLEY"
   },
   "0xac7bfab9a70fddc58ec17c4d762f156f0772224b:5": {
    "title": "TIGER WOMAN FLEX REVISED #5/10",
@@ -1658,5 +1658,5 @@
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-10T20:21:07.125Z"
+ "updated": "2026-12-11T05:03:34.087Z"
 }
