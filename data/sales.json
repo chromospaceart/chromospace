@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-10",
+   "post": "sales/2026-12-10/post.webp",
+   "sales": [
+    {
+     "artist": "@danyelgphoto",
+     "title": "Enigma and sensuality",
+     "price": "600 tez",
+     "type": "primary",
+     "image": "sales/2026-12-10/01.webp"
+    },
+    {
+     "artist": "@MahsaAli_art",
+     "title": "I Choose to Break the Cycle",
+     "price": "0.025 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-10/02.webp"
+    },
+    {
+     "artist": "@MissVanMel",
+     "title": "That Summer Feeling",
+     "price": "150 tez",
+     "type": "primary",
+     "image": "sales/2026-12-10/03.webp"
+    },
+    {
+     "artist": "@M04ASA",
+     "title": "Nothing Lasts Forever",
+     "price": "100 tez",
+     "type": "primary",
+     "image": "sales/2026-12-10/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "post": "sales/2026-12-09/post.webp",
    "sales": [
