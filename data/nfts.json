@@ -1,7 +1,7 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-11T05:03:34.083Z",
+ "updated": "2026-12-12T04:57:05.761Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
  "items": [
   {
@@ -2043,12 +2043,13 @@
    "standard": "ERC-721",
    "acquired": "2025-05-05",
    "thumb": "thumbs/c5fb77d3-7.webp",
-   "thumbSource": "https://i2c.seadn.io/ethereum/0xc5fb77d3b096cb968784b6a35e3f56c40dad42b8/489cd89eb1b2b0753685de0a8433a8/45489cd89eb1b2b0753685de0a8433a8.jpeg?w=1000",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0xc5fb77d3b096cb968784b6a35e3f56c40dad42b8/489cd89eb1b2b0753685de0a8433a8/45489cd89eb1b2b0753685de0a8433a8.jpeg?w=1600",
    "image": "https://i2c.seadn.io/ethereum/0xc5fb77d3b096cb968784b6a35e3f56c40dad42b8/489cd89eb1b2b0753685de0a8433a8/45489cd89eb1b2b0753685de0a8433a8.jpeg?w=1600",
    "animation": "",
    "opensea": "https://opensea.io/assets/ethereum/0xc5fb77d3b096cb968784b6a35e3f56c40dad42b8/7",
    "slug": "enigmatriz-1",
-   "note": "third artwork from the looksmaxing series.  \n3600x3600px.  \n2025.  \n"
+   "note": "third artwork from the looksmaxing series.  \n3600x3600px.  \n2025.  \n",
+   "view": "views/c5fb77d3-7.webp"
   },
   {
    "id": "CS-N233",
