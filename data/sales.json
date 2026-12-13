@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-11",
+   "post": "sales/2026-12-11/post.webp",
+   "sales": [
+    {
+     "artist": "@mamaralic",
+     "title": "Grip",
+     "price": "250 tez",
+     "type": "primary",
+     "image": "sales/2026-12-11/01.webp"
+    },
+    {
+     "artist": "@foreversammy1",
+     "title": "Threaded Horizons",
+     "price": "100 tez",
+     "type": "primary",
+     "image": "sales/2026-12-11/02.webp"
+    },
+    {
+     "artist": "@nft_clctr",
+     "title": "Destiny's Road",
+     "price": "75 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-11/03.webp"
+    },
+    {
+     "artist": "@vydro__",
+     "title": "The Last Move",
+     "price": "60 tez",
+     "type": "primary",
+     "image": "sales/2026-12-11/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-10",
    "post": "sales/2026-12-10/post.webp",
    "sales": [
