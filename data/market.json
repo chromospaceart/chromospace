@@ -3,6 +3,157 @@
  "sources": "objkt.com (Tezos), OpenSea (Ethereum, Base and other EVM chains). USD rates from CoinGecko. On-chain verified sales only, from artists I follow.",
  "weeks": [
   {
+   "start": "2026-09-21",
+   "end": "2026-09-27",
+   "primary": 46757,
+   "secondary": 9279581,
+   "total": 9326338,
+   "sales": 4511,
+   "artists": 382,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape",
+    "Ink"
+   ]
+  },
+  {
+   "start": "2026-09-28",
+   "end": "2026-10-04",
+   "primary": 21044,
+   "secondary": 3338560,
+   "total": 3359603,
+   "sales": 4551,
+   "artists": 349,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-10-05",
+   "end": "2026-10-11",
+   "primary": 36957,
+   "secondary": 2926191,
+   "total": 2963148,
+   "sales": 3786,
+   "artists": 376,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-10-12",
+   "end": "2026-10-18",
+   "primary": 71285,
+   "secondary": 2100693,
+   "total": 2171978,
+   "sales": 3144,
+   "artists": 354,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-10-19",
+   "end": "2026-10-25",
+   "primary": 48255,
+   "secondary": 2685715,
+   "total": 2733970,
+   "sales": 3152,
+   "artists": 381,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-10-26",
+   "end": "2026-11-01",
+   "primary": 32084,
+   "secondary": 2573317,
+   "total": 2605401,
+   "sales": 2611,
+   "artists": 332,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-11-02",
+   "end": "2026-11-08",
+   "primary": 33629,
+   "secondary": 874760,
+   "total": 908389,
+   "sales": 2276,
+   "artists": 329,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-11-09",
+   "end": "2026-11-15",
+   "primary": 16307,
+   "secondary": 1341063,
+   "total": 1357369,
+   "sales": 2059,
+   "artists": 327,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-11-16",
+   "end": "2026-11-22",
+   "primary": 29001,
+   "secondary": 1316817,
+   "total": 1345817,
+   "sales": 4464,
+   "artists": 362,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-11-23",
+   "end": "2026-11-29",
+   "primary": 22229,
+   "secondary": 1021838,
+   "total": 1044067,
+   "sales": 5522,
+   "artists": 335,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
    "start": "2026-11-30",
    "end": "2026-12-06",
    "primary": 28707,
