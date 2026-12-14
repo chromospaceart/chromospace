@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-13",
+   "post": "sales/2026-12-13/post.webp",
+   "sales": [
+    {
+     "artist": "@ebrahimelmii",
+     "title": "Love Without Mercy",
+     "price": "0.8 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-13/01.webp"
+    },
+    {
+     "artist": "@gulbakanozge",
+     "title": "Hater Gonna Hate",
+     "price": "777 tez",
+     "type": "primary",
+     "image": "sales/2026-12-13/02.webp"
+    },
+    {
+     "artist": "@lucianaguerraok",
+     "title": "Revenge",
+     "price": "500 tez",
+     "type": "primary",
+     "image": "sales/2026-12-13/03.webp"
+    },
+    {
+     "artist": "@FaezehRahimi15",
+     "title": "Train Whistle",
+     "price": "50 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-13/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-12",
    "post": "sales/2026-12-12/post.webp",
    "sales": [
