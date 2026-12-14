@@ -343,7 +343,7 @@ footer .links a{text-underline-offset:3px}
         <section>
           <div class="sec-head">
             <div>
-              <p class="kicker" id="salesKicker">Data from the digital market</p>
+              <p class="kicker" id="salesKicker">Data from the Digital Art Market</p>
               <h2>Sold <em class="s">today</em></h2>
               <p>Four works that artists I follow have just sold. They are not part of my collection.</p>
             </div>
@@ -780,7 +780,7 @@ function renderSales(){
   $('salesSection').hidden = !days.length;
   if (!days.length) return;
   const latest = days[0], isToday = latest.date === todayKey();
-  $('salesKicker').textContent = 'Data from the digital market · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('salesKicker').textContent = 'Data from the Digital Art Market · ' + fmtDay(latest.date, {weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('salesSection').querySelector('h2').innerHTML = isToday ? 'Sold by artists <em class="s">today</em>' : 'Sold by <em class="s">artists</em>';
   const row = $('salesToday'); row.innerHTML = '';
   latest.sales.forEach(s => row.appendChild(saleFigure(s, true)));
