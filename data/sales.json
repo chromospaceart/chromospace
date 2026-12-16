@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-14",
+   "post": "sales/2026-12-14/post.webp",
+   "sales": [
+    {
+     "artist": "@rocketgirlART",
+     "title": "HIGH SOCIETY",
+     "price": "2.22 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-14/01.webp"
+    },
+    {
+     "artist": "@cozmonika_art",
+     "title": "To Ashes",
+     "price": "1 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-14/02.webp"
+    },
+    {
+     "artist": "@ValyaNarts",
+     "title": "Emerald star",
+     "price": "0.4 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-14/03.webp"
+    },
+    {
+     "artist": "@Viorika_art",
+     "title": "Unbroken Faith",
+     "price": "0.35 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-14/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "post": "sales/2026-12-13/post.webp",
    "sales": [
