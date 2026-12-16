@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-15",
+   "post": "sales/2026-12-15/post.webp",
+   "sales": [
+    {
+     "artist": "@anastasia_suan",
+     "title": "Light",
+     "price": "2 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-15/01.webp"
+    },
+    {
+     "artist": "@kis_iri",
+     "title": "Probably Dormant",
+     "price": "777 tez",
+     "type": "primary",
+     "image": "sales/2026-12-15/02.webp"
+    },
+    {
+     "artist": "@j_jahrominejad",
+     "title": "Daeva of the Cockerel",
+     "price": "200 tez",
+     "type": "primary",
+     "image": "sales/2026-12-15/03.webp"
+    },
+    {
+     "artist": "@chepurnyh_",
+     "title": "am I your burden...?",
+     "price": "190 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-15/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "post": "sales/2026-12-14/post.webp",
    "sales": [
