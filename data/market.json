@@ -168,6 +168,38 @@
     "Shape",
     "Ink"
    ]
+  },
+  {
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "primary": 28301,
+   "secondary": 2146473,
+   "total": 2174774,
+   "sales": 2857,
+   "artists": 431,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape"
+   ]
+  },
+  {
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "primary": 25997,
+   "secondary": 2445499,
+   "total": 2471496,
+   "sales": 2863,
+   "artists": 450,
+   "chains": [
+    "Ethereum",
+    "Tezos",
+    "Base",
+    "Shape",
+    "Ink",
+    "Robinhood Chain"
+   ]
   }
  ]
 }
