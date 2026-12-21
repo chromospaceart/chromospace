@@ -2,6 +2,176 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-20",
+   "post": "sales/2026-12-20/post.webp",
+   "sales": [
+    {
+     "artist": "@Hedinft",
+     "title": "HOPE",
+     "price": "2000 tez",
+     "type": "primary",
+     "image": "sales/2026-12-20/01.webp"
+    },
+    {
+     "artist": "@aempatia__",
+     "title": "Autofiction",
+     "price": "200 tez",
+     "type": "primary",
+     "image": "sales/2026-12-20/02.webp"
+    },
+    {
+     "artist": "@macbethAI",
+     "title": "Palm_1",
+     "price": "69 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-20/03.webp"
+    },
+    {
+     "artist": "@NatalieShau",
+     "title": "Tears collector",
+     "price": "0.19 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-20/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "post": "sales/2026-12-19/post.webp",
+   "sales": [
+    {
+     "artist": "@zachlieberman",
+     "title": "horizon(te)s #60 (w/ @pointline_)",
+     "price": "1320 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-19/01.webp"
+    },
+    {
+     "artist": "@minwjr",
+     "title": "Goddess of Decay",
+     "price": "350 tez",
+     "type": "primary",
+     "image": "sales/2026-12-19/02.webp"
+    },
+    {
+     "artist": "@AnnaLZubarev",
+     "title": "Starlight Currents",
+     "price": "280 tez",
+     "type": "primary",
+     "image": "sales/2026-12-19/03.webp"
+    },
+    {
+     "artist": "@esraeslen",
+     "title": "bloody cake",
+     "price": "185 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-19/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "post": "sales/2026-12-18/post.webp",
+   "sales": [
+    {
+     "artist": "@solmaz_art1994",
+     "title": "Silent Collapse",
+     "price": "555 tez",
+     "type": "primary",
+     "image": "sales/2026-12-18/01.webp"
+    },
+    {
+     "artist": "@OriginalGoldCat",
+     "title": "Lucia the Cold",
+     "price": "250 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-18/02.webp"
+    },
+    {
+     "artist": "@ilovedecay",
+     "title": "One Person Wide",
+     "price": "0.2 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-18/03.webp"
+    },
+    {
+     "artist": "@deltasauce",
+     "title": "Latent Hell 006",
+     "price": "0.1 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-18/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "post": "sales/2026-12-17/post.webp",
+   "sales": [
+    {
+     "artist": "@maryamhasaniart",
+     "title": "STILL SOFT",
+     "price": "1500 tez",
+     "type": "primary",
+     "image": "sales/2026-12-17/01.webp"
+    },
+    {
+     "artist": "@PonseLakiva",
+     "title": "where thoughts grow",
+     "price": "750 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-17/02.webp"
+    },
+    {
+     "artist": "@cerenyuzgul",
+     "title": "A Place Before Time",
+     "price": "0.4 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-17/03.webp"
+    },
+    {
+     "artist": "@DyanelaArts",
+     "title": "A kind of sadness",
+     "price": "300 tez",
+     "type": "primary",
+     "image": "sales/2026-12-17/04.webp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "post": "sales/2026-12-16/post.webp",
+   "sales": [
+    {
+     "artist": "@zarrina_zm",
+     "title": "The Silence of the Moonlit Forest",
+     "price": "3333 tez",
+     "type": "primary",
+     "image": "sales/2026-12-16/01.webp"
+    },
+    {
+     "artist": "@anna_lusurya",
+     "title": "Get out! They're waiting!",
+     "price": "0.3 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-16/02.webp"
+    },
+    {
+     "artist": "@Mahsa_se_nft",
+     "title": "The Last Leaf",
+     "price": "888 tez",
+     "type": "primary",
+     "image": "sales/2026-12-16/03.webp"
+    },
+    {
+     "artist": "@Nicolas_Sassoon",
+     "title": "NEW HEAT CITY #3",
+     "price": "80 tez",
+     "type": "secondary",
+     "image": "sales/2026-12-16/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-15",
    "post": "sales/2026-12-15/post.webp",
    "sales": [
