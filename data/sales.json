@@ -2,6 +2,40 @@
  "_readme": "Daily selection of sales by digital artists, newest day first. Written by scripts/add-daily.mjs (see CLAUDE.md). Each sale: artist (X handle with @), title, price (as posted, e.g. '350 tez'), type (primary | secondary), image (file in sales/<date>/), url (optional link to the work).",
  "days": [
   {
+   "date": "2026-12-23",
+   "post": "sales/2026-12-23/post.webp",
+   "sales": [
+    {
+     "artist": "@mahfa_izadparst",
+     "title": "Noura & Her Friend Truth",
+     "price": "111 tez",
+     "type": "primary",
+     "image": "sales/2026-12-23/01.webp"
+    },
+    {
+     "artist": "@_sigmaX_",
+     "title": "Symphony of Roses",
+     "price": "0.36 ETH",
+     "type": "primary",
+     "image": "sales/2026-12-23/02.webp"
+    },
+    {
+     "artist": "@KristinaArtNFT",
+     "title": "Juliet",
+     "price": "370 tez",
+     "type": "primary",
+     "image": "sales/2026-12-23/03.webp"
+    },
+    {
+     "artist": "@criptoface21",
+     "title": "Bunny boy",
+     "price": "250 tez",
+     "type": "primary",
+     "image": "sales/2026-12-23/04.webp"
+    }
+   ]
+  },
+  {
    "date": "2026-12-22",
    "post": "sales/2026-12-22/post.webp",
    "sales": [
