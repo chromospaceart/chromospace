@@ -1,7 +1,9 @@
 // Daily update of data/nfts.json. Runs in GitHub Actions (see .github/workflows/update-nfts.yml).
 // Node 20+, needs `sharp`, `ffmpeg` and the GitHub CLI `gh`.
 //
-// 1. Reads every ERC-721 / ERC-1155 token held by the wallet from Blockscout, minus data/exclude.json.
+// 1. Reads what the wallet holds from the Ethereum blockchain (scripts/chain.mjs): the works already on the site,
+//    each checked to be still there, plus every NFT received since the last run ("block" in data/nfts.json),
+//    minus data/exclude.json. Hidden NFTs are remembered in "hidden", so taking one off the list shows it again.
 // 2. With an OPENSEA_API_KEY secret, asks OpenSea for each token's current image (dynamic NFTs such as
 //    LAYERS change over time, and some original hosts are gone) and for collection creators.
 // 3. Names the artist from data/artists.json, then the token metadata, then the collection name.
@@ -10,7 +12,8 @@
 // 5. Keeps a full-resolution copy of every image and video as assets of the GitHub release "archive"
 //    (listed in data/archive.json), so the originals survive even if their hosts close.
 // 6. Writes data/artists-report.json: what OpenSea says about who made each collection, for checking.
-// If Blockscout cannot be reached, the script exits without touching existing data.
+// If no Ethereum node can be reached, the script exits without touching existing data. For the first
+// days it only leaves a warning; it fails (and GitHub sends an email) when the data is older than STALE_DAYS.
 
 import fs from 'node:fs/promises';
 import { createWriteStream } from 'node:fs';
@@ -21,10 +24,10 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
+import { ChainUnavailable, contractName, headBlock, held as heldNow, metadata, pool as each, transfersTo } from './chain.mjs';
 
 const run = promisify(execFile);
 const WALLET = '0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea';
-const API = `https://eth.blockscout.com/api/v2/addresses/${WALLET}`;
 const OS_API = 'https://api.opensea.io/api/v2';
 const OS_KEY = process.env.OPENSEA_API_KEY || '';
 const REPO = process.env.GITHUB_REPOSITORY || 'chromospaceart/chromospace';
@@ -34,7 +37,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const DATA = path.join(ROOT, 'data');
 const THUMBS = path.join(ROOT, 'thumbs');
 const VIEWS = path.join(ROOT, 'views');   // the large image shown in a work's sheet
-const MAX_PAGES = 60;
+const STALE_DAYS = 3;
 const MAX_NEW_THUMBS = 400;
 const PARALLEL = 6;
 const THUMB_WIDTH = 640;
@@ -42,7 +45,7 @@ const VIEW_SIZE = 1600;
 const ARCHIVE_MINUTES = 45;          // time budget per run; the rest continues the next night
 const ARCHIVE_MAX_BYTES = 1.5e9;     // GitHub release assets must stay under 2 GB
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 chromospace-bot';
-const GATEWAYS = ['https://ipfs.io/ipfs/', 'https://w3s.link/ipfs/', 'https://dweb.link/ipfs/', 'https://gateway.pinata.cloud/ipfs/', 'https://4everland.io/ipfs/'];
+const GATEWAYS = ['https://ipfs.io/ipfs/', 'https://ipfs.filebase.io/ipfs/', 'https://w3s.link/ipfs/', 'https://dweb.link/ipfs/', 'https://gateway.pinata.cloud/ipfs/', 'https://4everland.io/ipfs/'];
 // Contracts shared by many artists: the creator is looked up per token.
 const SHARED = new Set([
   '0x3b3ee1931dc30c1957379fac9aba94d1c48a5405', // Foundation
@@ -53,7 +56,6 @@ const SHARED = new Set([
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const lower = s => String(s || '').toLowerCase();
-const tokenAddr = t => lower(t && (t.address_hash || t.address || t.hash));
 const started = Date.now();
 
 async function getJSON(url, headers = {}, tries = 4) {
@@ -72,20 +74,6 @@ async function getJSON(url, headers = {}, tries = 4) {
   throw new Error(`Gave up on ${url}`);
 }
 const osGet = p => getJSON(OS_API + p, { 'x-api-key': OS_KEY });
-
-async function getAll(endpoint, extra = {}) {
-  const base = { type: 'ERC-721,ERC-1155', ...extra };
-  let params = new URLSearchParams(base);
-  const out = [];
-  for (let p = 0; p < MAX_PAGES; p++) {
-    const j = await getJSON(`${API}${endpoint}?${params}`);
-    out.push(...((j && j.items) || []));
-    if (!j || !j.next_page_params) break;
-    params = new URLSearchParams({ ...base, ...j.next_page_params });
-    await sleep(250);
-  }
-  return out;
-}
 
 /* ---------- URLs ---------- */
 function ipfsPath(u) {
@@ -117,15 +105,21 @@ const seaSized = (u, w) => isSeaCdn(u) ? u.split('?')[0] + '?w=' + w : (u || '')
 const SEA_VIEW = 1600, SEA_MAX = 4000;   // asking for 1600 returns the 2000 px version
 
 /* ---------- Artists ---------- */
-function artistFor(md, collection, contract, key, map) {
-  if (map.tokens[key]) return map.tokens[key];
-  if (map.contracts[contract]) return map.contracts[contract];
+// The artist named by the token's own metadata, or ''.
+function artistInMetadata(md) {
   const attr = Array.isArray(md.attributes) && md.attributes.find(a => /^(artist|creator|created by|artist name)$/i.test(String(a.trait_type || '')));
   const fromMd = md.artist || md.created_by || md.creator || md.artist_name || (attr && attr.value);
   if (fromMd && typeof fromMd === 'string' && !/^0x[0-9a-f]{40}$/i.test(fromMd.trim())) return fromMd.trim();
+  return '';
+}
+function artistFor(by, collection, contract, key, map, before) {
+  if (map.tokens[key]) return map.tokens[key];
+  if (map.contracts[contract]) return map.contracts[contract];
+  if (by) return by;
   if (map.collections[collection]) return map.collections[collection];
-  const by = collection.match(/\bby\s+(.+)$/i);
-  if (by) return by[1].trim();
+  if (before) return before;   // already on the site under this name
+  const named = collection.match(/\bby\s+(.+)$/i);
+  if (named) return named[1].trim();
   return collection || 'Unattributed';
 }
 
@@ -191,10 +185,7 @@ async function makeThumb(sources, file, label, viewFile) {
   thumbFailures.push(`${label}: ${reasons.slice(0, 3).join(' | ') || 'no image url'}`);
   return null;
 }
-async function pool(tasks, n) {
-  let i = 0;
-  await Promise.all(Array.from({ length: n }, async () => { while (i < tasks.length) { const t = tasks[i++]; await t(); } }));
-}
+const pool = (tasks, n) => each(tasks, n, t => t());
 
 /* ---------- Archive of originals (GitHub release assets) ---------- */
 const EXT = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/gif': 'gif', 'image/webp': 'webp', 'image/svg+xml': 'svg', 'image/avif': 'avif',
@@ -299,6 +290,7 @@ async function main() {
             display: n.display_image_url || n.image_url || '',
             original: isSeaCdn(n.original_image_url) ? '' : (n.original_image_url || ''),
             animation: n.original_animation_url || n.display_animation_url || n.animation_url || '',
+            standard: { erc721: 'ERC-721', erc1155: 'ERC-1155' }[lower(n.token_standard)] || '',
             slug: n.collection || '', name: n.name || '', url: n.opensea_url || ''
           };
         }
@@ -311,72 +303,90 @@ async function main() {
     console.log('No OPENSEA_API_KEY secret: skipping OpenSea');
   }
 
+  // What the wallet holds, from the blockchain.
   console.log('Reading NFTs held by', WALLET);
-  const held = await getAll('/nft');
-  console.log(`  ${held.length} tokens`);
-
+  const head = await headBlock();
+  // The first run after the change of source has no block to start from: count back from the last update.
+  const since = previous.block || head - Math.ceil((Date.now() - new Date(previous.updated || 0)) / 12000) - 600;
+  const { transfers, upTo } = await transfersTo(WALLET, since - 50, head);
   const arrived = {};
-  try {
-    const transfers = await getAll('/token-transfers', { filter: 'to' });
-    for (const t of transfers) {
-      if (lower(t.to && (t.to.hash || t.to)) !== WALLET) continue;
-      const ids = t.total && t.total.token_id != null ? [t.total.token_id] : (t.token_ids || []);
-      for (const id of ids) {
-        const k = `${tokenAddr(t.token)}:${id}`;
-        if (!arrived[k] || t.timestamp > arrived[k]) arrived[k] = t.timestamp;
-      }
+  for (const t of transfers) if (!arrived[t.key] || t.date > arrived[t.key]) arrived[t.key] = t.date;
+  console.log(`  blocks ${since - 50}-${head}: ${transfers.length} incoming transfers`);
+
+  const wasHidden = previous.hidden || {}, hidden = {};
+  const tokens = new Map();   // key → { key, contract, tokenId, standard, collection, prev }
+  for (const i of previous.items) tokens.set(i.key, { key: i.key, contract: i.contract, tokenId: i.tokenId, standard: i.standard, collection: i.collection, prev: i });
+  const add = (key, standard, collection) => { if (!tokens.has(key)) { const [contract, tokenId] = key.split(':'); tokens.set(key, { key, contract, tokenId, standard, collection }); } };
+  for (const [key, h] of Object.entries(wasHidden)) add(key, h.standard, h.collection);
+  for (const t of transfers) add(t.key, t.standard);
+  for (const [key, o] of Object.entries(osNft)) if (o.standard) add(key, o.standard);   // OpenSea may know one we missed
+
+  const held = [];
+  let left = 0, unsure = 0;
+  await each([...tokens.values()], 5, async t => {
+    if (t.collection === undefined) t.collection = await contractName(t.contract);
+    const { key, contract, tokenId, standard, collection, prev } = t;
+    const received = arrived[key] || (prev && prev.acquired) || (wasHidden[key] && wasHidden[key].acquired) || null;
+    if (exTokens.has(key) || (!keepKeys.has(key) && (exContracts.has(contract) || exCollections.has(lower(collection))))) {
+      hidden[key] = { collection, standard, acquired: received };
+      return;
     }
-    console.log(`  ${transfers.length} incoming transfers`);
-  } catch (e) { console.warn('  Could not read transfers, keeping previous dates:', e.message); }
+    const copies = await heldNow(WALLET, contract, tokenId, standard);
+    if (copies === 0) { if (prev) { left++; console.log(`  No longer in the wallet: ${prev.title} (${key})`); } return; }
+    if (copies === null) { unsure++; if (!prev) return; }
+    // A work already on the site keeps what is known of it; a new or incomplete one is read from its metadata.
+    const complete = prev && !prev.pending && prev.image && prev.thumb && prev.title !== `${collection || 'Token'} #${tokenId}`;
+    const md = complete ? null : await metadata(contract, tokenId, standard, candidates);
+    if (!prev) console.log(`  New: ${(md && md.name) || key} (${collection})${md ? '' : ', metadata not readable today'}`);
+    held.push({ ...t, received, copies: copies === null ? prev.copies || 1 : copies, md });
+  });
+  console.log(`  ${held.length} tokens held, ${Object.keys(hidden).length} hidden, ${left} left the wallet${unsure ? `, ${unsure} could not be checked` : ''}`);
+  if (left > 20 && left > previous.items.length / 4) throw new Error(`${left} works seem to have left the wallet at once; refusing to remove them. If it is true, remove them from data/nfts.json by hand once.`);
+  held.sort((a, b) => a.key.localeCompare(b.key));
 
   await fs.mkdir(THUMBS, { recursive: true });
   await fs.mkdir(VIEWS, { recursive: true });
   const usedIds = new Set(previous.items.map(i => i.id));
   let next = Math.max(0, ...[...usedIds].map(id => Number(String(id).replace(/\D/g, '')) || 0)) + 1;
   const items = [], thumbJobs = [], sourcesByKey = {};
-  let skipped = 0;
 
   for (const n of held) {
-    const t = n.token || {};
-    const md = n.metadata || {};
-    const contract = tokenAddr(t);
-    const collection = t.name || '';
-    const tokenId = String(n.id);
-    const key = `${contract}:${tokenId}`;
-    if (exTokens.has(key)) { skipped++; continue; }
-    if (!keepKeys.has(key) && (exContracts.has(contract) || exCollections.has(lower(collection)))) { skipped++; continue; }
-    const prev = prevByKey.get(key);
+    const { key, contract, tokenId, collection, prev } = n;
+    const saved = archive.items[key] || {};
+    const md = n.md || (prev ? { name: prev.title, description: prev.note, animation_url: prev.animation, artist: prev.by,
+      image: [prev.image, saved.imageSource].find(u => u && !isSeaCdn(u)) } : {});
     const osn = osNft[key] || {};
-    const ts = arrived[key];
     const metaImages = [
-      n.thumbnails && (n.thumbnails['500x500'] || n.thumbnails['original']),
-      n.image_url, md.image, md.image_url,
+      md.image, md.image_url,
       md.image_data && `data:image/svg+xml;utf8,${encodeURIComponent(md.image_data)}`
     ];
-    const thumbSources = [...new Set([seaSized(osn.display, SEA_VIEW), ...metaImages, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x))];
+    const thumbSources = [...new Set([seaSized(osn.display, SEA_VIEW), ...metaImages, md.animation_url].filter(x => typeof x === 'string' && x))];
     sourcesByKey[key] = {
       // The original: the file named by the token's own metadata, then what OpenSea says the original is.
       // OpenSea's re-encoded copy comes last, at its largest size, for works whose original host is gone.
-      image: [...new Set([...metaImages.filter(x => x && !String(x).includes('thumbnails')), osn.original, seaSized(osn.display, SEA_MAX)].filter(x => typeof x === 'string' && x))],
-      animation: [...new Set([osn.animation, n.animation_url, md.animation_url].filter(x => typeof x === 'string' && x && !/\.html?($|\?)/i.test(x)))]
+      image: [...new Set([...metaImages, osn.original, seaSized(osn.display, SEA_MAX)].filter(x => typeof x === 'string' && x))],
+      animation: [...new Set([osn.animation, md.animation_url].filter(x => typeof x === 'string' && x && !/\.html?($|\?)/i.test(x)))]
     };
 
     let id = prev && prev.id;
     if (!id) { while (usedIds.has(`CS-N${String(next).padStart(3, '0')}`)) next++; id = `CS-N${String(next).padStart(3, '0')}`; usedIds.add(id); next++; }
 
+    const by = artistInMetadata(md);
     const item = {
       id, key, category: 'nft',
       title: md.name || osn.name || `${collection || 'Token'} #${tokenId}`,
-      artist: artistFor(md, collection, contract, key, map),
+      artist: artistFor(by, collection, contract, key, map, prev && prev.artist),
+      pending: n.md === null && (!prev || prev.pending) ? true : undefined,   // metadata not read yet: try again next night
+      by: by || undefined,   // the artist named by the metadata, kept for the nights when it is not read
       collection, contract, tokenId,
-      standard: n.token_type || t.type || '',
-      copies: Number(n.value) > 1 ? Number(n.value) : undefined,
-      acquired: ts ? ts.slice(0, 10) : (prev && prev.acquired) || null,
+      standard: n.standard,
+      copies: n.copies > 1 ? n.copies : undefined,
+      acquired: n.received ? n.received.slice(0, 10) : null,
       thumb: '', thumbSource: '',
-      image: seaSized(osn.display, SEA_VIEW) || publicUrl(n.image_url || md.image || md.image_url || ''),
-      animation: publicUrl(n.animation_url || md.animation_url || ''),
-      opensea: osn.url || '',
-      slug: osn.slug || '',
+      image: seaSized(osn.display, SEA_VIEW) || (prev && prev.image) || publicUrl(md.image || md.image_url || ''),
+      animation: publicUrl(md.animation_url || '') || (prev && prev.animation) || '',
+      opensea: osn.url || (prev && prev.opensea) || '',
+      slug: osn.slug || (prev && prev.slug) || '',
       note: String(md.description || '').slice(0, 600)
     };
     items.push(item);
@@ -410,8 +420,8 @@ async function main() {
       });
     }
   }
-  console.log(`  ${skipped} excluded, ${items.length} kept, ${thumbJobs.length} thumbnails to make`);
-  if (!items.length && previous.items.length) throw new Error('Blockscout returned no tokens; refusing to wipe existing data');
+  console.log(`  ${items.length} works on the site, ${thumbJobs.length} thumbnails to make`);
+  if (!items.length && previous.items.length) throw new Error('No tokens read; refusing to wipe existing data');
 
   await pool(thumbJobs.slice(0, MAX_NEW_THUMBS), PARALLEL);
 
@@ -428,10 +438,12 @@ async function main() {
   const save = async () => {
     await fs.writeFile(path.join(DATA, 'nfts.json'), JSON.stringify({
       _readme: 'Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.',
-      source: 'Blockscout (eth.blockscout.com)' + (OS_KEY ? ' + OpenSea' : ''),
+      source: 'Ethereum blockchain (public nodes)' + (OS_KEY ? ' + OpenSea' : ''),
       updated: new Date().toISOString(),
       wallet: WALLET,
-      items
+      block: Math.max(upTo, previous.block || 0),
+      items,
+      hidden
     }, null, 1) + '\n');
     archive._readme = 'Full-resolution originals, kept as assets of the GitHub release "archive". Download link = base + file name. Written automatically.';
     archive.updated = new Date().toISOString();
@@ -527,4 +539,14 @@ async function main() {
   }
 }
 
-main().catch(e => { console.error('Update failed:', e.message); process.exit(1); });
+main().catch(async e => {
+  const { updated } = await readJSON(path.join(DATA, 'nfts.json'), {});
+  const days = (Date.now() - new Date(updated || 0)) / 86400000;
+  // Public nodes have bad days. Nothing was touched, and the next night starts again from the same block.
+  if (e instanceof ChainUnavailable && days < STALE_DAYS) {
+    console.log(`::warning::NFT update skipped today, the site keeps the data of ${updated}: ${e.message}`);
+    return;
+  }
+  console.error('Update failed:', e.message);
+  process.exit(1);
+});

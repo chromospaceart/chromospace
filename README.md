@@ -22,6 +22,6 @@ Live at https://chromospace.art (GitHub Pages, branch `main`, root folder). How 
 
 ## Automation
 
-- **Every night** the GitHub Action "Daily NFT update" (`.github/workflows/update-nfts.yml`) reads the wallet, refreshes `data/nfts.json`, the thumbnails (`thumbs/`) and the large views (`views/`), and archives full-size originals in the release `archive`.
+- **Every night** the GitHub Action "Daily NFT update" (`.github/workflows/update-nfts.yml`) reads the wallet from the Ethereum blockchain through public nodes (`scripts/chain.mjs`, no key needed), refreshes `data/nfts.json`, the thumbnails (`thumbs/`) and the large views (`views/`), and archives full-size originals in the release `archive`. On a night when no node answers it leaves the data as it is and only warns; it fails, and GitHub sends an email, when the data is more than 3 days old. Until December 2026 it read Blockscout, which now refuses automated requests.
 - **Live works.** Some NFTs are code that runs in the browser. Their sheet has a "Run live" button. `data/live.json` lists the works whose page is kept in `live/`, so they run without depending on an IPFS gateway.
 - **Daily sales and weekly data** are added from `inbox/` with the scripts in `scripts/` (run by Claude Code).
