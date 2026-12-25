@@ -1653,10 +1653,37 @@
    "image": "6c348a9b-0-image.png",
    "imageBytes": 4850386,
    "imageSource": "https://gateway.pinata.cloud/ipfs/bafybeicwzyvacevf55oeswroxxo6rmzofhtatclcbeuhndqz2incan77qi"
+  },
+  "0x5d1875c96ff78db66a076863cd8623f2a8dc0bab:3": {
+   "title": "They are everywhere",
+   "image": "5d1875c9-3-image.jpg",
+   "imageBytes": 10523099,
+   "imageSource": "https://ipfs.filebase.io/ipfs/bafybeiadck3qwvl2m2bqjqsd7mv4xmor4qi3dkq4dtyomhtjfojihc72ny/media"
+  },
+  "0x5d48a0a0472414874ac45f2e499b4d96355f9eb1:162": {
+   "title": "GLiF Original #162",
+   "image": "5d48a0a0-162-image.gif",
+   "imageBytes": 114909,
+   "imageSource": "https://ipfs.filebase.io/ipfs/bafybeieybrd6dtdgwcaztqdteeugudpw2cz4bqad63dvuqfilsouitntxe/media",
+   "animation": "5d48a0a0-162-animation.gif",
+   "animationBytes": 114909,
+   "animationSource": "https://ipfs.filebase.io/ipfs/bafybeieybrd6dtdgwcaztqdteeugudpw2cz4bqad63dvuqfilsouitntxe/media"
+  },
+  "0xcd1abbbca10710f750a59cee9cc31ca106e33e77:59": {
+   "title": "Heaven #59/75",
+   "image": "cd1abbbc-59-image.jpg",
+   "imageBytes": 6791924,
+   "imageSource": "https://media.niftygateway.com/image/upload/v1653346069/AA/Efdot/May/Efdot_Heaven_u0ql99.jpg"
+  },
+  "0xf30ce5330ec4216034432fe79fa39061c38ee1c6:2744": {
+   "title": "GLiF #2744",
+   "image": "f30ce533-2744-image.gif",
+   "imageBytes": 330481,
+   "imageSource": "https://ipfs.filebase.io/ipfs/QmZP9zPdbgAn78EPqn6kYnCmX942CEKGQA7oRG8aedhRwh/2744.gif"
   }
  },
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-19T09:28:03.332Z"
+ "updated": "2026-12-25T11:04:51.451Z"
 }

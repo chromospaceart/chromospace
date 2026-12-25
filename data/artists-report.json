@@ -1,4 +1,54 @@
 {
+ "0x5d1875c96ff78db66a076863cd8623f2a8dc0bab": {
+  "collection": "1DK Regenesis Editions",
+  "opensea_collection": "",
+  "slug": "",
+  "owner": "",
+  "owner_username": "",
+  "artist_on_site": "1dontknows",
+  "works": 1,
+  "examples": [
+   "They are everywhere"
+  ]
+ },
+ "0x5d48a0a0472414874ac45f2e499b4d96355f9eb1": {
+  "collection": "GLiFS Originals",
+  "opensea_collection": "GLiFS Originals",
+  "slug": "glifs-originals",
+  "owner": "0xcdd99ee657a33b1da6802f4117d7e5cb2ffa5d79",
+  "owner_username": "Efdot",
+  "artist_on_site": "Efdot",
+  "works": 1,
+  "examples": [
+   "GLiF Original #162"
+  ]
+ },
+ "0xcd1abbbca10710f750a59cee9cc31ca106e33e77": {
+  "collection": "Hidden Parks by Efdot",
+  "opensea_collection": "Efdot x NiftyGateway",
+  "slug": "efdot-x-niftygateway",
+  "owner": "0xcdd99ee657a33b1da6802f4117d7e5cb2ffa5d79",
+  "owner_username": "Efdot",
+  "artist_on_site": "Efdot",
+  "works": 1,
+  "examples": [
+   "Heaven #59/75"
+  ]
+ },
+ "0xf30ce5330ec4216034432fe79fa39061c38ee1c6": {
+  "collection": "GLiFS by Efdot",
+  "opensea_collection": "GLiFS by Efdot",
+  "slug": "glifs",
+  "owner": "0xcdd99ee657a33b1da6802f4117d7e5cb2ffa5d79",
+  "owner_username": "Efdot",
+  "artist_on_site": "Efdot",
+  "works": 3,
+  "examples": [
+   "GLiF #2744",
+   "GLiF #178",
+   "GLiF #177"
+  ]
+ },
  "0x6c348a9b2596b1260218af7becbcc8c6d76492f9": {
   "collection": "letter to self 1",
   "opensea_collection": "letter to self 1 by Jiwa",
@@ -89,19 +139,6 @@
    "Left Behind #272"
   ]
  },
- "0xf30ce5330ec4216034432fe79fa39061c38ee1c6": {
-  "collection": "GLiFS by Efdot",
-  "opensea_collection": "GLiFS by Efdot",
-  "slug": "glifs",
-  "owner": "0xcdd99ee657a33b1da6802f4117d7e5cb2ffa5d79",
-  "owner_username": "Efdot",
-  "artist_on_site": "Efdot",
-  "works": 2,
-  "examples": [
-   "GLiF #178",
-   "GLiF #177"
-  ]
- },
  "0x52caee4275765dde6f47f874e7cf8181f5b5e5da": {
   "collection": "Still Alive",
   "opensea_collection": "Still Alive",
@@ -171,7 +208,7 @@
  },
  "0xb66c43eb647c31758678dd858bbce82b071c1eb9": {
   "collection": "",
-  "opensea_collection": "1dontknows editions",
+  "opensea_collection": "1dontknows editions | 2022 - present",
   "slug": "1dontknows-editions",
   "owner": "0x47c553e889f7bfa75cf3775473180a04e9effcfa",
   "owner_username": "1dontknows_",

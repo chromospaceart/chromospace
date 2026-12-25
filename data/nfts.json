@@ -1,9 +1,91 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
- "source": "Blockscout (eth.blockscout.com) + OpenSea",
- "updated": "2026-12-19T09:28:03.328Z",
+ "source": "Ethereum blockchain (public nodes) + OpenSea",
+ "updated": "2026-12-25T11:04:51.447Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
+ "block": 26706946,
  "items": [
+  {
+   "id": "CS-N284",
+   "key": "0x5d1875c96ff78db66a076863cd8623f2a8dc0bab:3",
+   "category": "nft",
+   "title": "They are everywhere",
+   "artist": "1dontknows",
+   "by": "1dontknows",
+   "collection": "1DK Regenesis Editions",
+   "contract": "0x5d1875c96ff78db66a076863cd8623f2a8dc0bab",
+   "tokenId": "3",
+   "standard": "ERC-1155",
+   "acquired": "2026-12-24",
+   "thumb": "thumbs/5d1875c9-3.webp",
+   "thumbSource": "https://ipfs.filebase.io/ipfs/bafybeiadck3qwvl2m2bqjqsd7mv4xmor4qi3dkq4dtyomhtjfojihc72ny/media",
+   "image": "https://ipfs.io/ipfs/bafybeiadck3qwvl2m2bqjqsd7mv4xmor4qi3dkq4dtyomhtjfojihc72ny/media",
+   "animation": "",
+   "opensea": "",
+   "slug": "",
+   "note": "I saw them in my dream, suspended in the sky, silently watching the world below.",
+   "view": "views/5d1875c9-3.webp"
+  },
+  {
+   "id": "CS-N285",
+   "key": "0x5d48a0a0472414874ac45f2e499b4d96355f9eb1:162",
+   "category": "nft",
+   "title": "GLiF Original #162",
+   "artist": "Efdot",
+   "collection": "GLiFS Originals",
+   "contract": "0x5d48a0a0472414874ac45f2e499b4d96355f9eb1",
+   "tokenId": "162",
+   "standard": "ERC-721",
+   "acquired": "2026-12-20",
+   "thumb": "thumbs/5d48a0a0-162.webp",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x5d48a0a0472414874ac45f2e499b4d96355f9eb1/46af9e34c804cdb4a721be16b190e9/e846af9e34c804cdb4a721be16b190e9.gif?w=1600",
+   "image": "https://i2c.seadn.io/ethereum/0x5d48a0a0472414874ac45f2e499b4d96355f9eb1/46af9e34c804cdb4a721be16b190e9/e846af9e34c804cdb4a721be16b190e9.gif?w=1600",
+   "animation": "",
+   "opensea": "https://opensea.io/assets/ethereum/0x5d48a0a0472414874ac45f2e499b4d96355f9eb1/162",
+   "slug": "glifs-originals",
+   "note": "One of 300 individual 1/1 symbols that form the source characters of the GLiFS visual language. \n\nEach symbol began as a series of simple marks before being brought to life through color and frame-by-frame animation.  \n\nThese hand-drawn motion loops became the building blocks used by collectors to create 3,000 unique GLiFS compositions. \n\nFully onchain. Created by Efdot, 2020-2026.",
+   "noView": "animated"
+  },
+  {
+   "id": "CS-N286",
+   "key": "0xcd1abbbca10710f750a59cee9cc31ca106e33e77:59",
+   "category": "nft",
+   "title": "Heaven #59/75",
+   "artist": "Efdot",
+   "collection": "Hidden Parks by Efdot",
+   "contract": "0xcd1abbbca10710f750a59cee9cc31ca106e33e77",
+   "tokenId": "59",
+   "standard": "ERC-721",
+   "acquired": "2026-12-20",
+   "thumb": "thumbs/cd1abbbc-59.webp",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0xcd1abbbca10710f750a59cee9cc31ca106e33e77/8f81df3b8f697d0f45f894dcb422ef/398f81df3b8f697d0f45f894dcb422ef.jpeg?w=1600",
+   "image": "https://i2c.seadn.io/ethereum/0xcd1abbbca10710f750a59cee9cc31ca106e33e77/8f81df3b8f697d0f45f894dcb422ef/398f81df3b8f697d0f45f894dcb422ef.jpeg?w=1600",
+   "animation": "",
+   "opensea": "https://opensea.io/assets/ethereum/0xcd1abbbca10710f750a59cee9cc31ca106e33e77/59",
+   "slug": "efdot-x-niftygateway",
+   "note": "Blue skies and limitless heights. No worries in sight when you’re in the clouds. Hurling upward to see an undiscovered park full of unique Blobstacles. A new level of skill and creativity is unlocked in this magical place. ",
+   "view": "views/cd1abbbc-59.webp"
+  },
+  {
+   "id": "CS-N287",
+   "key": "0xf30ce5330ec4216034432fe79fa39061c38ee1c6:2744",
+   "category": "nft",
+   "title": "GLiF #2744",
+   "artist": "Efdot",
+   "collection": "GLiFS by Efdot",
+   "contract": "0xf30ce5330ec4216034432fe79fa39061c38ee1c6",
+   "tokenId": "2744",
+   "standard": "ERC-721",
+   "acquired": "2026-12-20",
+   "thumb": "thumbs/f30ce533-2744.webp",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0xf30ce5330ec4216034432fe79fa39061c38ee1c6/5ab88c753edbae1ff00a23a9895cd0/535ab88c753edbae1ff00a23a9895cd0.gif?w=1600",
+   "image": "https://i2c.seadn.io/ethereum/0xf30ce5330ec4216034432fe79fa39061c38ee1c6/5ab88c753edbae1ff00a23a9895cd0/535ab88c753edbae1ff00a23a9895cd0.gif?w=1600",
+   "animation": "",
+   "opensea": "https://opensea.io/assets/ethereum/0xf30ce5330ec4216034432fe79fa39061c38ee1c6/2744",
+   "slug": "glifs",
+   "note": "GLiFS is a collection of 3,000 animated compositions, co-authored by the collectors. Each one holds up to 16 looping symbols from an original set of 300.\n\nThe symbols draw from ancient languages to modern pictograms. They refuse single definitions. Meaning emerges through repetition, motion, and how each one is read in context. Every GLiF adds to the record.\n\nWhat do you see in yours?",
+   "noView": "animated"
+  },
   {
    "id": "CS-N283",
    "key": "0x6c348a9b2596b1260218af7becbcc8c6d76492f9:0",
@@ -4852,5 +4934,167 @@
    "note": "This was the Holiday print design given to friends, family, and colleagues in December of 2023. This NFT released on January 1st, 2024 was exclusively available to holders of Shepard Fairey's Degenerate/Regenerate, OG Obey and Archive NFT collections.",
    "view": "views/65d252ec-3.webp"
   }
- ]
+ ],
+ "hidden": {
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:5377": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:3992": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:6318": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4942": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:730": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:2277": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:3446": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4642": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4776": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:6429": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:1618": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:930": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:2759": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4590": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:2527": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4044": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:3022": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:5674": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4123": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:5645": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x45d9ae3755f759450917f8fe3462f947278e7cc5:4152": {
+   "collection": "Ruyui",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0xa3f7250306dbb856d8d312f93029be73343939af:92": {
+   "collection": "TheSadTimesBirthCertificate",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0xa3f7250306dbb856d8d312f93029be73343939af:697": {
+   "collection": "TheSadTimesBirthCertificate",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0xa3f7250306dbb856d8d312f93029be73343939af:735": {
+   "collection": "TheSadTimesBirthCertificate",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0xa3f7250306dbb856d8d312f93029be73343939af:808": {
+   "collection": "TheSadTimesBirthCertificate",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0xa3f7250306dbb856d8d312f93029be73343939af:1557": {
+   "collection": "TheSadTimesBirthCertificate",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x3b3ee1931dc30c1957379fac9aba94d1c48a5405:81629": {
+   "collection": "Foundation",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x495f947276749ce646f68ac8c248420045cb7b5e:39834863250545058516374666826499351476090135721838603327516324048502089842689": {
+   "collection": "OpenSea Shared Storefront",
+   "standard": "ERC-1155",
+   "acquired": null
+  },
+  "0x3b3ee1931dc30c1957379fac9aba94d1c48a5405:78082": {
+   "collection": "Foundation",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x3b3ee1931dc30c1957379fac9aba94d1c48a5405:70295": {
+   "collection": "Foundation",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x3b3ee1931dc30c1957379fac9aba94d1c48a5405:109919": {
+   "collection": "Foundation",
+   "standard": "ERC-721",
+   "acquired": null
+  },
+  "0x3b3ee1931dc30c1957379fac9aba94d1c48a5405:90244": {
+   "collection": "Foundation",
+   "standard": "ERC-721",
+   "acquired": null
+  }
+ }
 }
