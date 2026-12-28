@@ -1,9 +1,9 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Ethereum blockchain (public nodes) + OpenSea",
- "updated": "2026-12-27T10:31:52.259Z",
+ "updated": "2026-12-28T11:51:12.320Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
- "block": 26721070,
+ "block": 26728617,
  "items": [
   {
    "id": "CS-N284",
