@@ -1685,5 +1685,5 @@
  "release": "archive",
  "base": "https://github.com/chromospaceart/chromospace/releases/download/archive/",
  "_readme": "Full-resolution originals, kept as assets of the GitHub release \"archive\". Download link = base + file name. Written automatically.",
- "updated": "2026-12-28T11:51:12.324Z"
+ "updated": "2026-12-29T11:19:05.484Z"
 }
