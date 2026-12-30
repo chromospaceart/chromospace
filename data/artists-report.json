@@ -1,10 +1,10 @@
 {
  "0x5d1875c96ff78db66a076863cd8623f2a8dc0bab": {
   "collection": "1DK Regenesis Editions",
-  "opensea_collection": "",
-  "slug": "",
-  "owner": "",
-  "owner_username": "",
+  "opensea_collection": "1DK Regenesis Editions | Transient lab",
+  "slug": "1dk-regenesis-editions",
+  "owner": "0x47c553e889f7bfa75cf3775473180a04e9effcfa",
+  "owner_username": "1dontknows_",
   "artist_on_site": "1dontknows",
   "works": 1,
   "examples": [
@@ -237,7 +237,7 @@
   "opensea_collection": "Pephistory of Art Vol. II - From Ukiyo-e to Manga: A Pepe Monogatari",
   "slug": "pephistory-of-art-vol-ii-from-ukiyo-e-to-manga-a-pepe-monogatari",
   "owner": "0xa90d7b4b51aaac2f2a92cb70966ddb7c03fc1fac",
-  "owner_username": "Carlothecurator",
+  "owner_username": "Cthecminter",
   "artist_on_site": "Carlothecurator",
   "works": 1,
   "examples": [
@@ -301,7 +301,7 @@
   "opensea_collection": "Pephistory of Art Editions",
   "slug": "pephistory-of-art-editions",
   "owner": "0xa90d7b4b51aaac2f2a92cb70966ddb7c03fc1fac",
-  "owner_username": "Carlothecurator",
+  "owner_username": "Cthecminter",
   "artist_on_site": "Carlothecurator",
   "works": 1,
   "examples": [
@@ -313,7 +313,7 @@
   "opensea_collection": "Pephistory of Art",
   "slug": "pephistory-of-art",
   "owner": "0xa90d7b4b51aaac2f2a92cb70966ddb7c03fc1fac",
-  "owner_username": "Carlothecurator",
+  "owner_username": "Cthecminter",
   "artist_on_site": "Carlothecurator",
   "works": 1,
   "examples": [

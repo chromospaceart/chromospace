@@ -1,9 +1,9 @@
 {
  "_readme": "Generated every day by scripts/update-nfts.mjs. Do not edit by hand: change data/artists.json or data/exclude.json instead.",
  "source": "Ethereum blockchain (public nodes) + OpenSea",
- "updated": "2026-12-29T11:19:05.481Z",
+ "updated": "2026-12-30T10:58:09.821Z",
  "wallet": "0xb884ad7ab6af74693fec7f364eb8bfb31fc7ecea",
- "block": 26735612,
+ "block": 26742651,
  "items": [
   {
    "id": "CS-N284",
@@ -18,11 +18,11 @@
    "standard": "ERC-1155",
    "acquired": "2026-12-24",
    "thumb": "thumbs/5d1875c9-3.webp",
-   "thumbSource": "https://ipfs.filebase.io/ipfs/bafybeiadck3qwvl2m2bqjqsd7mv4xmor4qi3dkq4dtyomhtjfojihc72ny/media",
-   "image": "https://ipfs.io/ipfs/bafybeiadck3qwvl2m2bqjqsd7mv4xmor4qi3dkq4dtyomhtjfojihc72ny/media",
+   "thumbSource": "https://i2c.seadn.io/ethereum/0x5d1875c96ff78db66a076863cd8623f2a8dc0bab/db1263645151b9498135fc75fc2221/ffdb1263645151b9498135fc75fc2221.jpeg?w=1600",
+   "image": "https://i2c.seadn.io/ethereum/0x5d1875c96ff78db66a076863cd8623f2a8dc0bab/db1263645151b9498135fc75fc2221/ffdb1263645151b9498135fc75fc2221.jpeg?w=1600",
    "animation": "",
-   "opensea": "",
-   "slug": "",
+   "opensea": "https://opensea.io/assets/ethereum/0x5d1875c96ff78db66a076863cd8623f2a8dc0bab/3",
+   "slug": "1dk-regenesis-editions",
    "note": "I saw them in my dream, suspended in the sky, silently watching the world below.",
    "view": "views/5d1875c9-3.webp"
   },
